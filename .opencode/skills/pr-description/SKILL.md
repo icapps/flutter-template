@@ -1,65 +1,123 @@
 ---
 name: pr-description
-description: "PR description preparation: builds `.ai/pr-descriptions/<TICKET>.md` from the branch, the Jira ticket and the diff, using `.bitbucket/pull_request_template.md`, and reports gaps for the author. Use when a branch is ready for a pull request, or when the PR description must be refreshed after more commits."
+description: "PR description workflow: configures repo PR rules, drafts an evidence-backed PR description in `.ai/artifacts/`, and optionally opens or updates the PR via CLI. Use when setting up PR templates for a repo, preparing or refreshing a branch PR description, or publishing a finished description to Bitbucket, GitHub, or GitLab."
 metadata:
-  domain: "delivery"
-  version: "0.2"
+  domain: "implementation"
 ---
 
-# PR description
+# PR Description
 
-Prepare the pull request description so the reviewer can spend time on what matters. The skill fills what the repository can prove and leaves what only the author knows as `TODO`. It never presents a guess as evidence.
+Prepare a pull request description so the reviewer spends time on what matters. Fill only what repository evidence proves and leave what only the author owns as `TODO`.
 
-`.bitbucket/pull_request_template.md` is the single source of the structure: a risk size (S, M, L), "What changed and why", and an evidence table. Read it every run; never copy its sections into this skill or into a generated file from memory. The `tool/hooks/pre-push` hook and the pipeline check the finished file.
+Requires: the `ai-artifacts` skill | the `tracker` skill
 
-## 1. Resolve the ticket and the output path
+Optional: the `architecture-decision-records` skill | the `e2e-test-generation` skill | the `visual-review` skill
 
-1. Read the branch with `git branch --show-current`.
-2. Take the first match of `[A-Z][A-Z0-9]+-[0-9]+` (uppercase only, so `fix/dark-mode-2` is not a ticket).
-3. The output path is `.ai/pr-descriptions/<TICKET>.md`.
+## Branches
 
-No match, or a detached HEAD: stop and ask the author for the ticket key and to rename the branch. Do not invent one.
+- **Configure**: `.ai/config/pr-description.json` is missing, or the user asks to set up or change PR rules, templates, or hooks for a repository. Read [pr-description-config.md](./references/pr-description-config.md) and [stack-presets.md](./references/stack-presets.md).
+- **Draft**: a branch is ready for review, or new commits require refreshing the PR description.
+- **Publish**: the user explicitly asks to open or update the remote pull request from a finished PR description. Read [pr-cli-setup.md](./references/pr-cli-setup.md).
 
-Done when the ticket key and the output path are known.
+## Configure
 
-## 2. Gather evidence
+1. Detect repository defaults:
+   - Remote host from `git remote -v` (`bitbucket`, `github`, or `gitlab`) and existing PR template path.
+   - Stack from project manifests using [stack-presets.md](./references/stack-presets.md) (mobile presets: Flutter, iOS, Android; extensible to Web and Backend).
+   - Existing git hook manager (`lefthook.yml`, `.lefthook.yml`, `.husky/`, `.pre-commit-config.yaml`, or configured `core.hooksPath`) and CI config (`bitbucket-pipelines.yml`, `.github/workflows/`, `.gitlab-ci.yml`).
+2. Propose `.ai/config/pr-description.json` matching [pr-description-config.md](./references/pr-description-config.md), combining the kit's universal risk list with the detected stack preset's `riskTriggers.L` paths.
+3. Propose scaffolding the host's PR template from [pull_request_template.md](./assets/pull_request_template.md) (when absent or when updating it) and wiring [validate-pr-description.sh](./scripts/validate-pr-description.sh) into the detected hook manager (or `tool/hooks/` when none is configured).
+4. <gate>Show the config file and every file to create or modify, and wait for user confirmation before writing.</gate>
+5. Write `.ai/config/pr-description.json` and the approved template or hook files. Report the resolved values and note whether an existing CI check needs its path updated to `.ai/artifacts/tickets/<TICKET>/pr-description.md`.
 
-- **Diff**: base is `git merge-base HEAD origin/<default-branch>`; read the commit list and `git diff --stat` for the range.
-- **Ticket**: the description and acceptance criteria from Jira through the `tracker` skill when it is configured. Otherwise ask the author to paste the acceptance criteria. Do not reconstruct criteria from the diff.
-- **Tests**: the test files the diff adds or changes, with the test names (`test(`, `testWidgets(`, `group(`).
+Done when `.ai/config/pr-description.json` exists with every required field for the chosen host and stack, every approved template or hook file is on disk, and the resolved values are reported.
 
-Done when each of the three is read, or marked unavailable with the reason.
+## Draft
 
-## 3. Propose the risk size
+### 1. Resolve config, target, and output path
 
-Apply the criteria in the template's risk comment to the diff. State the size and the criterion that decided it. One **L** criterion makes it L, whatever the line count. The author may raise the size, never lower it below what a criterion demands.
+1. Read `.ai/config/pr-description.json`. When missing, run the **Configure** branch or apply the detected defaults for this run only without writing config silently.
+2. Read the active PR template at `templatePath`. Treat that file as the single source of section structure on every run.
+3. Resolve the branch with `git branch --show-current` and match `ticketPattern` (default `[A-Z][A-Z0-9]+-[0-9]+`, uppercase only).
+   - Ticket matched: output path is `.ai/artifacts/tickets/<TICKET>/pr-description.md`.
+   - No ticket matched and `requireTicket` is `true` (and branch is not in `exemptBranches`): stop and ask the author for the ticket key and to rename the branch.
+   - No ticket matched and `requireTicket` is `false`: derive a kebab-case slug from the branch and write to `.ai/artifacts/runs/<slug>/pr-description.md`.
 
-## 4. Fill the template
+Done when the config (or single-run defaults), the template path, the ticket or slug, and the exact output path are resolved.
 
-Fill only what the evidence supports. Everything else keeps its `TODO`.
+### 2. Gather evidence
+
+Collect evidence from the repository and the `ai-artifacts` corpus before inspecting raw code:
+
+1. **Run-folder artifacts**: check `.ai/artifacts/tickets/<TICKET>/` (or `runs/<slug>/`) and `.ai/artifacts/decisions/` through the find steps of the `ai-artifacts` skill for:
+   - `STATE.md` (track `full`/`short`, fixed point SHA, acceptance criteria)
+   - `02-build/build-log.md` (RED/GREEN commits, mutation proof, CI run results)
+   - `03-review/code-review.md` and `05-e2e-review/final-review.md` (Spec pass AC-to-`file:line` mapping, Standards pass)
+   - `03-review/security-report.md` (when risk-list code changed)
+   - `reports/e2e-*.md` from the `e2e-test-generation` skill (Maestro, XCUITest, Compose UI, Playwright) and any `visual-review` packet
+   - `decisions/NNNN-*.md` from the `architecture-decision-records` skill added or updated on this branch
+2. **Diff**: base is `STATE.md`'s fixed point when present, otherwise `git merge-base HEAD origin/<default-branch>`; read the commit list and `git diff --stat`.
+3. **Ticket**: read the description, URL, and acceptance criteria through `resolve(id)` of the `tracker` skill when configured; otherwise ask the author to paste the acceptance criteria.
+4. **Tests in diff**: list test files added or changed in the diff using the stack preset's test patterns from [stack-presets.md](./references/stack-presets.md).
+
+Done when each of the four sources is read, or explicitly marked unavailable with its reason.
+
+### 3. Propose the risk size
+
+Evaluate the diff against both the kit's universal risk list (auth/authorisation, personal data, API or event contract, database schema or migration, payment, shared infra or pipeline, added or upgraded dependency) and the project's `riskTriggers.L` globs:
+
+- **L**: matches any universal risk item, any `riskTriggers.L` path, or a `full` track run in `STATE.md`. One **L** trigger sets the size to **L** regardless of line count.
+- **M**: new behaviour, a new user flow within one feature, or platform-specific behaviour.
+- **S**: copy, styling, internal refactor covered by existing tests, or a small bugfix with a regression test.
+
+The author or reviewer may raise the size, never lower it below what a criterion demands.
+
+Done when the proposed size (`S`, `M`, or `L`) and the exact deciding criterion or matched path are stated.
+
+### 4. Write the PR description artifact
+
+Fill only what the gathered evidence proves. Leave every author-owned field as `TODO`:
 
 | Field | Rule |
 |---|---|
-| Risk and "Why this size?" | The proposal from step 3, naming the criterion. |
-| "Where should the reviewer look, and what am I unsure about?" | Keep `TODO`. You may add one `<!-- hint: ... -->` comment naming the largest or most unusual change. |
-| Jira | The ticket link. |
-| What changed and why | Keep `TODO`. It must be the author's own words. |
-| Acceptance criteria rows | Copy each criterion verbatim. Fill "Evidence" with a test file and test name only when a test in the diff covers it, and mark "Covered?" **Yes** only then. Otherwise keep `TODO`. |
-| Edge cases, "Tested on", recordings, Maestro | Keep `TODO`. Only the author ran them. |
+| Risk size and "Why this size?" | Proposed size from step 3, naming the deciding criterion or matched path. |
+| "Where should the reviewer look, and what am I unsure about?" | Keep `TODO`. Optionally add one `<!-- hint: ... -->` comment naming the largest or most unusual diff area. |
+| Jira / Ticket | Ticket URL or key from the `tracker` skill. |
+| ADR | Link any `decisions/NNNN-*.md` added or updated on this branch. Otherwise keep `TODO` on **L** (or when a new dependency or architectural choice is in the diff) and suggest the `architecture-decision-records` skill; write `None` on **S** and **M** when no architectural choice occurred. |
+| What changed and why | Keep `TODO`. Must be written in the author's own words. |
+| Acceptance criteria rows | Copy each criterion verbatim. Fill "Evidence" and mark **Yes** only when a test in the diff, a Spec pass row in `code-review.md` / `final-review.md`, an `e2e` report, or a `visual-review` packet proves it. Otherwise keep `TODO`. |
+| Edge cases tested, "Tested on", manual recordings | Pre-fill only from a verified `e2e` report or `visual-review` packet that names the device/OS or viewport; otherwise keep `TODO`. |
+| AI artifacts (optional links) | Link the run-folder review, security, E2E, or visual-review artifacts when present. |
 
-For size S, the evidence minimum is a test or screenshot per criterion; for M and L the template asks for more. Do not weaken the template's minimum.
+If the output file already exists, preserve every line the author edited and update only evidence-derived fields; show the author what changed.
 
-If the output file already exists, keep every line the author changed and update only the lines derived from evidence. Show the author what changed.
+Write the file with `ai-artifacts` frontmatter (`type: pr-description`, `status: draft` while `TODO`s remain or `active` when complete, `source: pr-description`, `ticket: <TICKET>`) and run the secret redaction check from the `ai-artifacts` skill before finishing.
 
-Done when the file exists at the output path and every remaining `TODO` is a field only the author can answer.
+<forbidden>Fabricating test results, removing author-owned TODOs, or running Maestro/Playwright suites from inside this skill. Target: report missing E2E or visual evidence as gaps and route test execution to the `e2e-test-generation` or `visual-review` skill.</forbidden>
 
-## 5. Report the gaps
+Done when the file exists at the output path with complete frontmatter, passes the `ai-artifacts` secret redaction check, and every remaining `TODO` is a field only the author can supply.
 
-End with a short list in the chat, not only in the file:
+### 5. Validate and report gaps
 
-- acceptance criteria no test in the diff covers
-- remaining `TODO` fields, grouped by section
-- evidence the chosen size still requires (recording, Maestro flow, second platform)
-- a diff that is unusually large or mixes unrelated changes; suggest splitting it
+Run [validate-pr-description.sh](./scripts/validate-pr-description.sh) against the drafted file to verify structure, then report in chat:
 
-Do not push, open the pull request, or edit the ticket.
+- acceptance criteria with no proving test, E2E report, or review evidence yet
+- remaining `TODO` fields grouped by section
+- size-specific evidence still required (for example: Maestro/Playwright flow or recording for **M**/**L**, both platforms for Flutter **L**, or an ADR for an **L** design decision)
+- unusually large or mixed-concern diffs with a suggestion to split
+
+<forbidden>Pushing the branch, opening a pull request, or editing the ticket during the Draft branch. Target: end with the gaps list and hand control back to the author.</forbidden>
+
+Done when the validator output and all four gap categories are reported to the author.
+
+## Publish (optional)
+
+Run only when the user explicitly asks to open or update the pull request from the terminal.
+
+1. Read [pr-cli-setup.md](./references/pr-cli-setup.md) and check whether the configured CLI (`bkt`, `gh`, or `glab`) is installed and authenticated. If not, print the exact setup steps from that reference and stop.
+2. Run [validate-pr-description.sh](./scripts/validate-pr-description.sh) on the PR description artifact. Stop if validation fails; never publish an incomplete description.
+3. Strip YAML frontmatter and show the user the exact PR title, source branch, target branch, and CLI command.
+4. <gate>Wait for explicit user confirmation before pushing or running the PR create/edit command.</gate>
+5. Run the confirmed command and return the PR URL.
+
+Done when the validator passed, the user confirmed the exact command, and the created or updated PR URL is returned (or the missing CLI setup steps are shown).
