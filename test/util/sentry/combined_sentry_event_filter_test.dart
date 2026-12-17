@@ -125,5 +125,17 @@ void main() {
       expect(filter.beforeSend(backgroundEvent, Hint()), same(backgroundEvent));
       expect(filter.beforeSend(generalEvent, Hint()), same(generalEvent));
     });
+
+    test('drops the debug test exception regardless of lifecycle', () {
+      final filter = CombinedSentryEventFilter();
+      final event =
+          SentryEvent(throwable: StateError('This is a test exception'));
+
+      setAppLifecycleState(AppLifecycleState.resumed);
+      expect(filter.beforeSend(event, Hint()), isNull);
+
+      setAppLifecycleState(AppLifecycleState.paused);
+      expect(filter.beforeSend(event, Hint()), isNull);
+    });
   });
 }

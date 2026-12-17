@@ -1,7 +1,7 @@
 <!--
-Compact PR template (pilot: flutter-template)
+Compact PR template (icapps SDLC — Flutter mobile preset)
 1. Pick your risk size first (section 1). It decides how much evidence you provide.
-2. Replace every TODO. Not applicable? Write "n/a" with a short reason.
+2. Replace every TODO. Not applicable? Write "n/a — <short reason>".
 3. Do not remove these comment blocks; they are invisible in the rendered PR.
 -->
 
@@ -11,11 +11,12 @@ Compact PR template (pilot: flutter-template)
 L: at least one of
    - auth, sessions, secure storage or tokens
    - payments or personal data
+   - API or event contract
    - database schema or migration (lib/database)
    - navigation, routes or deeplinks (lib/navigator)
-   - new dependency in pubspec, or new permission (Info.plist, AndroidManifest)
+   - new or upgraded dependency in pubspec, or new permission (Info.plist, AndroidManifest)
    - shared core: lib/styles, lib/widget, lib/di, lib/webservice
-   - flavors, signing or fastlane
+   - flavors, signing, CI/pipeline or fastlane
 M: new behaviour or a new flow inside one feature, or platform-specific behaviour
 S: copy, styling, internal refactor with existing tests, small bugfix with a regression test
 The reviewer may raise the size, never lower it.
@@ -29,16 +30,18 @@ The reviewer may raise the size, never lower it.
 
 **Jira:** TODO (link)
 
+**ADR (L, or new dependency / architecture choice):** TODO ("None" or link to `.ai/artifacts/decisions/NNNN-<slug>.md`)
+
 TODO (2 to 4 sentences, in your own words. What changes for the user, what changes in the code, and why this way?)
 
 ## 3. Evidence: Flow / Proof of Delivery
 
 <!--
-One row per acceptance criterion from the ticket. "Evidence" is a link or a test name, not a claim.
+One row per acceptance criterion from the ticket. "Evidence" is a link, test name, or artifact path — not a claim.
 Minimum evidence per size:
   S: a test or screenshot per criterion
   M: S + a screen recording or Maestro flow of the main flow + the key edge cases
-  L: M + tested on both iOS and Android (device/emulator + OS version)
+  L: M + tested on both iOS and Android (device/emulator + OS version) + ADR when a design choice was made
 -->
 
 | Acceptance criterion | Evidence (test / screenshot / recording / Maestro) | Covered? |
@@ -51,4 +54,4 @@ Minimum evidence per size:
 
 **Does anything deviate from the ticket?** TODO (if not: "No")
 
-<!-- Ready for review when every field is filled in. The pre-push hook and the pipeline check this. -->
+<!-- Ready for review when every field is filled in. Validated by local hook and CI. -->

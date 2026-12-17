@@ -1,0 +1,45 @@
+{
+  "host": "github",
+  "templatePath": ".bitbucket/pull_request_template.md",
+  "stack": "flutter",
+  "artifactPath": ".ai/artifacts/tickets/<TICKET>/pr-description.md",
+  "legacyPaths": [
+    ".ai/pr-descriptions/<TICKET>.md"
+  ],
+  "ticketPattern": "[A-Z][A-Z0-9]+-[0-9]+",
+  "requireTicket": true,
+  "exemptBranches": [
+    "main",
+    "master",
+    "develop",
+    "release/*"
+  ],
+  "riskTriggers": {
+    "L": [
+      "lib/database/**",
+      "lib/navigator/**",
+      "lib/main*.dart",
+      "pubspec.yaml",
+      "ios/**/Info.plist",
+      "android/**/AndroidManifest.xml",
+      "lib/styles/**",
+      "lib/widget/**",
+      "lib/di/**",
+      "lib/webservice/**",
+      "fastlane/**"
+    ]
+  },
+  "evidence": {
+    "S": ["test-or-screenshot"],
+    "M": ["S", "recording-or-e2e", "edge-cases"],
+    "L": ["M", "both-platforms-ios-android", "adr-when-design-choice"]
+  },
+  "enforcement": {
+    "ci": "github-actions",
+    "hookManager": "auto"
+  },
+  "cli": {
+    "tool": "gh",
+    "enabled": false
+  }
+}

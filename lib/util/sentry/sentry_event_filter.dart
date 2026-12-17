@@ -1,3 +1,4 @@
+import 'package:flutter_template/util/logging/flutter_template_logger.dart';
 import 'package:flutter_template/util/sentry/sentry_drop_rule.dart';
 import 'package:flutter_template/util/sentry/combined_sentry_event_filter.dart';
 import 'package:injectable/injectable.dart';
@@ -11,10 +12,10 @@ abstract class SentryEventFilter {
   SentryEventFilter.shared({
     required List<SentryDropRule> defaultRules,
     SentryLevel? minimumLevelToKeep,
-  }) : _rules = [
-         ...defaultRules,
-       ],
-       _minimumLevelToKeep = minimumLevelToKeep;
+  })  : _rules = [
+          ...defaultRules,
+        ],
+        _minimumLevelToKeep = minimumLevelToKeep;
 
   final List<SentryDropRule> _rules;
   SentryLevel? _minimumLevelToKeep;
@@ -41,6 +42,7 @@ abstract class SentryEventFilter {
         return event;
       }
 
+      FlutterTemplateLogger.logDebug('Skipping event due to filter rule: ${rule.toString()}');
       return null;
     }
 

@@ -14,4 +14,9 @@ final class SentryDropRule {
 
   final String id;
   final SentryDropRuleMatcher matcher;
+
+  @override
+  String toString() {
+    return id;
+  }
 }

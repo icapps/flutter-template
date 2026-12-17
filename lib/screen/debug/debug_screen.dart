@@ -134,6 +134,18 @@ class DebugScreenState extends State<DebugScreen> {
               ),
             ],
           ),
+          const SizedBox(height: 24),
+          DebugSection(
+            title: 'Sentry',
+            icon: IcappsIcons.listBullets,
+            children: [
+              DebugRowItem(
+                key: Keys.debugPermissionAnalyticsReset,
+                title: 'Force crash',
+                onClick: viewModel.onForceCrashTapped,
+              ),
+            ],
+          ),
         ],
       ),
     );
