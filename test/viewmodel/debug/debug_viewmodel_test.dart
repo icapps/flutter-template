@@ -80,6 +80,15 @@ void main() {
       verifyZeroInteractions(debugRepo);
     });
 
+    test('DebugViewModel onForceCrashTapped', () {
+      expect(
+        () => sut.onForceCrashTapped(),
+        throwsA(isA<StateError>().having((e) => e.message, 'message', 'This is a test exception')),
+      );
+      verifyZeroInteractions(navigator);
+      verifyZeroInteractions(debugRepo);
+    });
+
     group('onSlowAnimationsChanged', () {
       test('DebugViewModel onSlowAnimationsChanged with false', () async {
         when(debugRepo.isSlowAnimationsEnabled()).thenAnswer((_) => false);

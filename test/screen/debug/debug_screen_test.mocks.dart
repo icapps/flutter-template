@@ -157,6 +157,15 @@ class MockDebugViewModel extends _i1.Mock implements _i2.DebugViewModel {
       );
 
   @override
+  void onForceCrashTapped() => super.noSuchMethod(
+        Invocation.method(
+          #onForceCrashTapped,
+          [],
+        ),
+        returnValueForMissingStub: null,
+      );
+
+  @override
   void dispose() => super.noSuchMethod(
         Invocation.method(
           #dispose,

@@ -52,4 +52,8 @@ class DebugViewModel with ChangeNotifierEx {
   void resetAnalyticsPermission() => _localStorage.updateHasAnalyticsPermission(null);
 
   void onLogsTapped() => _navigator.goToLogsScreen();
+
+  void onForceCrashTapped() {
+    throw StateError('This is a test exception');
+  }
 }
