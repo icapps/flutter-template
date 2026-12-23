@@ -22,9 +22,11 @@ abstract class TodoDaoStorage {
   Future<void> updateTodo({required int id, required bool completed});
 }
 
-@DriftAccessor(tables: [
-  DbTodoTable,
-])
+@DriftAccessor(
+  tables: [
+    DbTodoTable,
+  ],
+)
 class _TodoDaoStorage extends DatabaseAccessor<FlutterTemplateDatabase> with _$_TodoDaoStorageMixin implements TodoDaoStorage {
   _TodoDaoStorage(super.db);
 

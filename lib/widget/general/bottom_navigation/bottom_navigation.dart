@@ -30,13 +30,15 @@ class BottomNavigation extends StatelessWidget {
                 top: false,
                 child: Row(
                   children: BottomNavigationTab.values
-                      .map((tab) => BottomNavigationItem(
-                            isSelected: selectedTab == tab,
-                            iconActive: tab.iconActive,
-                            iconInactive: tab.iconInactive,
-                            labelKey: tab.labelKey,
-                            onTap: () => onItemTapped(tab),
-                          ))
+                      .map(
+                        (tab) => BottomNavigationItem(
+                          isSelected: selectedTab == tab,
+                          iconActive: tab.iconActive,
+                          iconInactive: tab.iconInactive,
+                          labelKey: tab.labelKey,
+                          onTap: () => onItemTapped(tab),
+                        ),
+                      )
                       .toList(),
                 ),
               ),

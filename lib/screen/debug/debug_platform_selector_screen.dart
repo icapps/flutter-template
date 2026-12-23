@@ -40,7 +40,7 @@ class DebugPlatformSelectorScreenState extends State<DebugPlatformSelectorScreen
             title: localization.generalLabelIos,
             onClick: viewModel.setSelectedPlatformToIOS,
             selected: viewModel.selectedPlatform == TargetPlatform.iOS,
-          )
+          ),
         ],
       ),
     );

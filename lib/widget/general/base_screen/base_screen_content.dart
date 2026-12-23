@@ -47,7 +47,7 @@ class BaseScreenContent extends StatelessWidget {
           children: children,
         );
       }
-      
+
       return Padding(
         padding: padding,
         child: Column(

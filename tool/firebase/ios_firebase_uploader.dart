@@ -52,9 +52,9 @@ class IosGoogleServiceData {
   });
 
   static IosGoogleServiceData parseGoogleServicePlist(String jsonData) => IosGoogleServiceData._(
-        appId: _getStringValue('GOOGLE_APP_ID', jsonData),
-        bundleId: _getStringValue('BUNDLE_ID', jsonData),
-      );
+    appId: _getStringValue('GOOGLE_APP_ID', jsonData),
+    bundleId: _getStringValue('BUNDLE_ID', jsonData),
+  );
 
   static String _getStringValue(String key, String input) {
     final regex = RegExp('<key>$key</key>\\n.*<string>(.*)</string>');

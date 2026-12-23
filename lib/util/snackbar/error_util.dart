@@ -54,12 +54,11 @@ class ErrorUtil {
   void _showError({
     required String message,
     String? title,
-  }) =>
-      getIt.get<MainNavigator>().showCustomSnackBar(
-            message: message,
-            title: title,
-            style: SnackBarStyle.error,
-          );
+  }) => getIt.get<MainNavigator>().showCustomSnackBar(
+    message: message,
+    title: title,
+    style: SnackBarStyle.error,
+  );
 
   void showErrorWithLocaleKey({
     required String messageKey,

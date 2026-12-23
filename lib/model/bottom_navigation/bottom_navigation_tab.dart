@@ -31,7 +31,7 @@ enum BottomNavigationTab {
 
 extension BottomNavigationExtension on BottomNavigationTab {
   Widget childBuilder(BuildContext context) => switch (this) {
-        BottomNavigationTab.todo => const TodoListScreen(),
-        BottomNavigationTab.settings => const DebugScreen(),
-      };
+    BottomNavigationTab.todo => const TodoListScreen(),
+    BottomNavigationTab.settings => const DebugScreen(),
+  };
 }

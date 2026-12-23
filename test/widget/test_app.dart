@@ -27,7 +27,7 @@ class TestApp extends StatelessWidget {
         debugShowCheckedModeBanner: false,
         localizationsDelegates: [
           if (localeDelegate == null && viewModel.localeDelegate != null) ...[
-            viewModel.localeDelegate!
+            viewModel.localeDelegate!,
           ] else if (localeDelegate != null) ...[
             localeDelegate!,
           ],

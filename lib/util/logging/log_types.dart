@@ -14,6 +14,6 @@ enum LogType {
 
 extension LogTypeExtension on LogType {
   SentryAttribute get sentryAttribute => SentryAttribute.string(
-        name.toUpperCase(),
-      );
+    name.toUpperCase(),
+  );
 }

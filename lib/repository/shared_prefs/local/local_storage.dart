@@ -41,9 +41,9 @@ class _LocalStorage implements LocalStorage {
 
   @override
   Future<void> updateThemeMode(ThemeMode themeMode) async => _sharedPreferences.saveString(
-        key: _appearanceThemeKey,
-        value: themeMode.stringValue,
-      );
+    key: _appearanceThemeKey,
+    value: themeMode.stringValue,
+  );
 
   @override
   ThemeMode? getThemeMode() {

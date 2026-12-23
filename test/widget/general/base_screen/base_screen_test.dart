@@ -11,7 +11,9 @@ void main() {
     final sut = Builder(
       builder: (context) => TextButton(
         onPressed: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(builder: (context) => BaseScreen.child(title: 'Title', child: child)),
+          MaterialPageRoute<void>(
+            builder: (context) => BaseScreen.child(title: 'Title', child: child),
+          ),
         ),
         child: const Text('Open'),
       ),
@@ -36,7 +38,16 @@ void main() {
   testWidgets('BaseScreen removes the focus when tapping outside the input field', (tester) async {
     final focusNode = FocusNode();
     addTearDown(focusNode.dispose);
-    await loadPushedScreen(tester, Column(children: [TextField(focusNode: focusNode), const SizedBox(height: 100), const Text('Outside')]));
+    await loadPushedScreen(
+      tester,
+      Column(
+        children: [
+          TextField(focusNode: focusNode),
+          const SizedBox(height: 100),
+          const Text('Outside'),
+        ],
+      ),
+    );
 
     await tester.tap(find.byType(TextField));
     await tester.pumpAndSettle();

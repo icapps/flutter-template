@@ -52,7 +52,7 @@ class LogsScreenState extends State<LogsScreen> {
                           Icon(
                             IcappsIcons.chevronRight,
                             color: theme.bodyNeutralFaded,
-                          )
+                          ),
                         ],
                       ),
                     ),

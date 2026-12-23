@@ -4,10 +4,7 @@ import 'package:material_ui/material_ui.dart';
 class FlavorBanner extends StatelessWidget {
   final Widget child;
 
-  const FlavorBanner({
-    required this.child,
-    super.key
-  });
+  const FlavorBanner({required this.child, super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -26,11 +23,12 @@ class FlavorBanner extends StatelessWidget {
       height: 50,
       child: CustomPaint(
         painter: BannerPainter(
-            message: FlavorConfig.instance.name,
-            textDirection: Directionality.of(context),
-            layoutDirection: Directionality.of(context),
-            location: BannerLocation.topStart,
-            color: FlavorConfig.instance.color),
+          message: FlavorConfig.instance.name,
+          textDirection: Directionality.of(context),
+          layoutDirection: Directionality.of(context),
+          location: BannerLocation.topStart,
+          color: FlavorConfig.instance.color,
+        ),
       ),
     );
   }

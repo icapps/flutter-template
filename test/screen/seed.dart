@@ -26,9 +26,11 @@ void seedDebugViewModel() {
 
 void seedTodoListViewModel() {
   final viewModel = getIt<TodoListViewModel>();
-  when(viewModel.dataStream).thenAnswer((_) => Stream.value([
-        for (var i = 0; i < 100; ++i) Todo(id: i, title: 'title $i', completed: false),
-      ]));
+  when(viewModel.dataStream).thenAnswer(
+    (_) => Stream.value([
+      for (var i = 0; i < 100; ++i) Todo(id: i, title: 'title $i', completed: false),
+    ]),
+  );
   when(viewModel.isLoading).thenReturn(false);
   when(viewModel.errorKey).thenReturn(null);
   when(viewModel.onAddClicked()).thenAnswer((realInvocation) {});

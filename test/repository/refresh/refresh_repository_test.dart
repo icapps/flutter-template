@@ -187,9 +187,9 @@ void main() {
         error = e;
       }
       expect(error is UnimplementedError, true);
-//      expect(error, isNull); TODO remove after implemenation
-//      expect(error is UnAuthorizedError, false); TODO remove after implemenation
-//      expect(logoutCallbackCalled, false); TODO remove after implemenation
+      //      expect(error, isNull); TODO remove after implemenation
+      //      expect(error is UnAuthorizedError, false); TODO remove after implemenation
+      //      expect(logoutCallbackCalled, false); TODO remove after implemenation
       verify(authStorage.getAccessToken()).calledTwice();
       verify(authStorage.getRefreshToken()).calledOnce();
       // TODO remove after implemenation

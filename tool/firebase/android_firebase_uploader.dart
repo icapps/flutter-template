@@ -15,9 +15,11 @@ const _packageNamesForFlavors = {
 Future<void> checkIfFirebaseCliIsInstalled() async {
   final result = await Process.run('which', ['firebase']);
   if (result.stdout.toString().contains('not found')) {
-    throw Exception('Firebase CLI is required for to upload the android symbols.\n'
-        'Make sure this is installed `https://firebase.google.com/docs/cli#install_the_firebase_cli`\n\n'
-        'Run command to install firebase cli: `type firebase || curl -sL https://firebase.tools | bash`\n');
+    throw Exception(
+      'Firebase CLI is required for to upload the android symbols.\n'
+      'Make sure this is installed `https://firebase.google.com/docs/cli#install_the_firebase_cli`\n\n'
+      'Run command to install firebase cli: `type firebase || curl -sL https://firebase.tools | bash`\n',
+    );
   }
   print('firebase cli is installed');
 }

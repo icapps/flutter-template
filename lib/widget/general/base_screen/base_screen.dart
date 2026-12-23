@@ -39,9 +39,9 @@ class BaseScreen extends StatelessWidget {
     this.padding = const EdgeInsets.all(16),
     this.background,
     super.key,
-  })  : child = null,
-        itemBuilder = null,
-        itemCount = null;
+  }) : child = null,
+       itemBuilder = null,
+       itemCount = null;
 
   const BaseScreen.builder({
     required this.itemBuilder,
@@ -57,10 +57,10 @@ class BaseScreen extends StatelessWidget {
     this.padding = const EdgeInsets.all(16),
     this.background,
     super.key,
-  })  : children = const [],
-        child = null,
-        useSlivers = false,
-        isScrollable = true;
+  }) : children = const [],
+       child = null,
+       useSlivers = false,
+       isScrollable = true;
 
   const BaseScreen.slivers({
     required this.children,
@@ -75,11 +75,11 @@ class BaseScreen extends StatelessWidget {
     this.padding = const EdgeInsets.all(16),
     this.background,
     super.key,
-  })  : child = null,
-        useSlivers = true,
-        isScrollable = true,
-        itemBuilder = null,
-        itemCount = null;
+  }) : child = null,
+       useSlivers = true,
+       isScrollable = true,
+       itemBuilder = null,
+       itemCount = null;
 
   const BaseScreen.child({
     required this.child,
@@ -93,12 +93,12 @@ class BaseScreen extends StatelessWidget {
     this.padding = const EdgeInsets.all(16),
     this.background,
     super.key,
-  })  : children = const [],
-        isScrollable = false,
-        useSlivers = false,
-        itemBuilder = null,
-        itemCount = null,
-        reversed = false;
+  }) : children = const [],
+       isScrollable = false,
+       useSlivers = false,
+       itemBuilder = null,
+       itemCount = null,
+       reversed = false;
 
   @override
   Widget build(BuildContext context) {

@@ -18,7 +18,6 @@ class SplashScreen extends StatefulWidget {
 
 @visibleForTesting
 class SplashScreenState extends State<SplashScreen> {
-  
   @override
   void initState() {
     super.initState();

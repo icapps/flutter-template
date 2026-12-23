@@ -46,7 +46,7 @@ class DebugRowItem extends StatelessWidget {
               Icon(
                 IcappsIcons.chevronRight,
                 color: theme.bodyNeutralFaded,
-              )
+              ),
             ],
           ),
         ),

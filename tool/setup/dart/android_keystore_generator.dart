@@ -4,13 +4,15 @@ void main(List<String> args) {
   final type = args[0];
   final alias = args[1];
   final password = args[2];
-  final originalContent = '''    $type {
+  final originalContent =
+      '''    $type {
       storeFile file("../keystore/$type.keystore")
       storePassword "your-store-alias"
       keyAlias "your-key-alias"
       keyPassword "your-key-password"
     }''';
-  final newContent = '''    $type {
+  final newContent =
+      '''    $type {
       storeFile file("../keystore/$type.keystore")
       storePassword "$password"
       keyAlias "$alias"

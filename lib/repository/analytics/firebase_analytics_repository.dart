@@ -28,9 +28,9 @@ class _FireBaseAnalyticsRepository with WidgetsBindingObserver implements FireBa
 
   @override
   void trackEvent(String name, {Map<String, Object?>? arguments}) => _analytics.logEvent(
-        name: name,
-        parameters: _parseParameters(arguments),
-      );
+    name: name,
+    parameters: _parseParameters(arguments),
+  );
 
   Map<String, Object>? _parseParameters(Map<String, Object?>? options) {
     if (options == null) return null;

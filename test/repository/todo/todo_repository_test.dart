@@ -38,10 +38,12 @@ void main() {
       verify(todoDao.getAllTodosStream()).calledOnce();
     });
     test('getTodos stream with some data', () async {
-      when(todoDao.getAllTodosStream()).thenAnswer((_) => Stream.value(<Todo>[
-            const Todo(id: 1, title: 'todo1', completed: true),
-            const Todo(id: 2, title: 'todo2', completed: false),
-          ]));
+      when(todoDao.getAllTodosStream()).thenAnswer(
+        (_) => Stream.value(<Todo>[
+          const Todo(id: 1, title: 'todo1', completed: true),
+          const Todo(id: 2, title: 'todo2', completed: false),
+        ]),
+      );
       final stream = sut.getTodos();
       final result = await stream.first;
       expect(result.isNotEmpty, true);
@@ -60,10 +62,12 @@ void main() {
       verifyZeroInteractions(todoDao);
     });
     test('fetchTodos', () async {
-      when(todoService.getTodos()).thenAnswer((_) async => [
-            const Todo(id: 1, title: '2', completed: true),
-            const Todo(id: 3, title: '3', completed: false),
-          ]);
+      when(todoService.getTodos()).thenAnswer(
+        (_) async => [
+          const Todo(id: 1, title: '2', completed: true),
+          const Todo(id: 3, title: '3', completed: false),
+        ],
+      );
       final data = await sut.fetchTodos();
       expect(data.isNotEmpty, true);
       expect(data.length, 2);

@@ -22,9 +22,11 @@ class MyApp extends StatelessWidget {
       DeviceOrientation.portraitUp,
       DeviceOrientation.portraitDown,
     ]);
-    SystemChrome.setSystemUIOverlayStyle(const SystemUiOverlayStyle(
-      systemNavigationBarColor: Colors.transparent,
-    ));
+    SystemChrome.setSystemUIOverlayStyle(
+      const SystemUiOverlayStyle(
+        systemNavigationBarColor: Colors.transparent,
+      ),
+    );
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge);
 
     // init logger
@@ -38,9 +40,7 @@ class InternalApp extends StatelessWidget {
   final Widget? home;
   final bool _isInTest;
 
-  const InternalApp({super.key})
-      : home = null,
-        _isInTest = false;
+  const InternalApp({super.key}) : home = null, _isInTest = false;
 
   @visibleForTesting
   const InternalApp.test({
@@ -75,12 +75,12 @@ class InternalApp extends StatelessWidget {
         home: home,
         builder: home == null
             ? (context, child) => SdkMaterialTheme(
-                  child: FlavorBanner(
-                    child: TextScaleFactor(
-                      child: child ?? const SizedBox.shrink(),
-                    ),
+                child: FlavorBanner(
+                  child: TextScaleFactor(
+                    child: child ?? const SizedBox.shrink(),
                   ),
-                )
+                ),
+              )
             : null,
       ),
     );

@@ -35,7 +35,10 @@ void main() {
   group('GeneralError', () {
     test('NetworkErrorInterceptorTest parse general error', () async {
       final requestOptions = RequestOptions(path: '/todo');
-      final dioError = DioException(response: Response<void>(statusCode: 4686845, requestOptions: requestOptions), requestOptions: requestOptions);
+      final dioError = DioException(
+        response: Response<void>(statusCode: 4686845, requestOptions: requestOptions),
+        requestOptions: requestOptions,
+      );
       final dynamic newError = await sut.onError(dioError);
       expect(newError is LocalizedError, true);
       expect(newError is DioException, true);
@@ -52,7 +55,10 @@ void main() {
   group('UnAuthorizedError', () {
     test('NetworkErrorInterceptorTest parse 401 error', () async {
       final requestOptions = RequestOptions(path: '/todo');
-      final dioError = DioException(response: Response<void>(statusCode: 401, requestOptions: requestOptions), requestOptions: requestOptions);
+      final dioError = DioException(
+        response: Response<void>(statusCode: 401, requestOptions: requestOptions),
+        requestOptions: requestOptions,
+      );
       final dynamic newError = await sut.onError(dioError);
       expect(newError is LocalizedError, true);
       expect(newError is DioException, true);
@@ -69,7 +75,10 @@ void main() {
   group('InternalServerError', () {
     test('NetworkErrorInterceptorTest parse 500 error', () async {
       final requestOptions = RequestOptions(path: '/todo');
-      final dioError = DioException(response: Response<void>(statusCode: 500, requestOptions: requestOptions), requestOptions: requestOptions);
+      final dioError = DioException(
+        response: Response<void>(statusCode: 500, requestOptions: requestOptions),
+        requestOptions: requestOptions,
+      );
       final dynamic newError = await sut.onError(dioError);
       expect(newError is LocalizedError, true);
       expect(newError is DioException, true);
@@ -86,7 +95,10 @@ void main() {
   group('Forbidden Error', () {
     test('NetworkErrorInterceptorTest parse 403 error', () async {
       final requestOptions = RequestOptions(path: '/todo');
-      final dioError = DioException(response: Response<void>(statusCode: 403, requestOptions: requestOptions), requestOptions: requestOptions);
+      final dioError = DioException(
+        response: Response<void>(statusCode: 403, requestOptions: requestOptions),
+        requestOptions: requestOptions,
+      );
       final dynamic newError = await sut.onError(dioError);
       expect(newError is LocalizedError, true);
       expect(newError is DioException, true);
@@ -103,7 +115,10 @@ void main() {
       final data = <String, dynamic>{};
       data['code'] = '45648';
       final requestOptions = RequestOptions(path: '/todo');
-      final dioError = DioException(response: Response<void>(statusCode: 403, requestOptions: requestOptions), requestOptions: requestOptions);
+      final dioError = DioException(
+        response: Response<void>(statusCode: 403, requestOptions: requestOptions),
+        requestOptions: requestOptions,
+      );
       final dynamic newError = await sut.onError(dioError);
       expect(newError is LocalizedError, true);
       expect(newError is DioException, true);
@@ -119,7 +134,10 @@ void main() {
   group('BadRequestError', () {
     test('NetworkErrorInterceptorTest parse 400 error', () async {
       final requestOptions = RequestOptions(path: '/todo');
-      final dioError = DioException(response: Response<void>(statusCode: 400, requestOptions: requestOptions), requestOptions: requestOptions);
+      final dioError = DioException(
+        response: Response<void>(statusCode: 400, requestOptions: requestOptions),
+        requestOptions: requestOptions,
+      );
       final dynamic newError = await sut.onError(dioError);
       expect(newError is LocalizedError, true);
       expect(newError is DioException, true);

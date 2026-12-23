@@ -89,48 +89,57 @@ void executeCommand(String cmd, List<String> params) {
 
 void removeBoilerplateDirectories(Directory dir) {
   if (!dir.existsSync()) return;
-  dir.listSync(recursive: true).where((element) {
-    if (element.path.endsWith('.png')) return false;
-    if (element.path.contains('.DS_Store')) return false;
-    if (File(element.path).existsSync()) return false;
-    return true;
-  }).forEach((element) {
-    removeDirectories.forEach((removeDir) {
-      if (element.path == removeDir) {
-        element.deleteSync(recursive: true);
-      }
-    });
-  });
+  dir
+      .listSync(recursive: true)
+      .where((element) {
+        if (element.path.endsWith('.png')) return false;
+        if (element.path.contains('.DS_Store')) return false;
+        if (File(element.path).existsSync()) return false;
+        return true;
+      })
+      .forEach((element) {
+        removeDirectories.forEach((removeDir) {
+          if (element.path == removeDir) {
+            element.deleteSync(recursive: true);
+          }
+        });
+      });
 }
 
 void removeBoilerplateFiles(Directory dir) {
   if (!dir.existsSync()) return;
-  dir.listSync(recursive: true).where((element) {
-    if (element.path.endsWith('.png')) return false;
-    if (element.path.contains('.DS_Store')) return false;
-    if (Directory(element.path).existsSync()) return false;
-    return true;
-  }).forEach((element) {
-    removeFiles.forEach((removeDir) {
-      if (element.path == removeDir) {
-        element.deleteSync(recursive: true);
-      }
-    });
-  });
+  dir
+      .listSync(recursive: true)
+      .where((element) {
+        if (element.path.endsWith('.png')) return false;
+        if (element.path.contains('.DS_Store')) return false;
+        if (Directory(element.path).existsSync()) return false;
+        return true;
+      })
+      .forEach((element) {
+        removeFiles.forEach((removeDir) {
+          if (element.path == removeDir) {
+            element.deleteSync(recursive: true);
+          }
+        });
+      });
 }
 
 void replaceBoilerplateReferences(Directory dir) {
   if (!dir.existsSync()) return;
-  dir.listSync(recursive: true).where((element) {
-    if (element.path.endsWith('.png')) return false;
-    if (element.path.contains('.DS_Store')) return false;
-    if (Directory(element.path).existsSync()) return false;
-    return true;
-  }).forEach((element) {
-    removeCodeLines.forEach((import) {
-      _replaceInFile(element.path, '$import\n', '');
-    });
-  });
+  dir
+      .listSync(recursive: true)
+      .where((element) {
+        if (element.path.endsWith('.png')) return false;
+        if (element.path.contains('.DS_Store')) return false;
+        if (Directory(element.path).existsSync()) return false;
+        return true;
+      })
+      .forEach((element) {
+        removeCodeLines.forEach((import) {
+          _replaceInFile(element.path, '$import\n', '');
+        });
+      });
 }
 
 void _replaceHomeScreenLine() {

@@ -29,11 +29,11 @@ class MainNavigator with BaseNavigator {
   Future<void> goToDatabase(GeneratedDatabase db) async => _navigator.push<void>(MaterialPageRoute(builder: (context) => DriftDbViewer(db)));
 
   void showErrorWithLocaleKey({required String messageKey, String? titleKey, List<dynamic>? args}) => _errorUtil.showErrorWithLocaleKey(
-        context: navigatorKey.currentContext!,
-        messageKey: messageKey,
-        titleKey: titleKey,
-        args: args,
-      );
+    context: navigatorKey.currentContext!,
+    messageKey: messageKey,
+    titleKey: titleKey,
+    args: args,
+  );
 
   void showError(dynamic error) => _errorUtil.showError(error: error, context: navigatorKey.currentContext!);
 
@@ -41,11 +41,10 @@ class MainNavigator with BaseNavigator {
     required String message,
     String? title,
     SnackBarStyle style = SnackBarStyle.neutral,
-  }) async =>
-      SnackBarUtil.showSnackbar(
-        context: navigatorKey.currentContext!,
-        title: title,
-        message: message,
-        style: style,
-      );
+  }) async => SnackBarUtil.showSnackbar(
+    context: navigatorKey.currentContext!,
+    title: title,
+    message: message,
+    style: style,
+  );
 }

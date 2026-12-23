@@ -13,10 +13,10 @@ class DbTodoTable extends Table {
 
 extension DbTodoExtension on DbTodo {
   Todo getModel() => Todo(
-        id: id,
-        title: title,
-        completed: completed,
-      );
+    id: id,
+    title: title,
+    completed: completed,
+  );
 }
 
 extension TodoExtension on Todo {

@@ -108,41 +108,53 @@ void _renameAndroidPackageName(String androidPackageName) {
   Logger.info('Replace the android package name ...');
   _replaceInFile('android/app/build.gradle', originalAndroidPackageName, androidPackageName);
   _replaceInFile('tool/dart_tool/firebase/android_firebase_uploader.dart', originalAndroidPackageName, androidPackageName);
-  Directory('android/app/src/main').listSync(recursive: true).where((element) {
-    if (element.path.endsWith('.png')) return false;
-    if (element.path.endsWith('.DS_Store')) return false;
-    if (Directory(element.path).existsSync()) return false;
-    return true;
-  }).forEach((element) {
-    _replaceInFile(element.path, originalAndroidPackageName, androidPackageName);
-  });
-  Directory('android/app/src/main/kotlin').listSync(recursive: true).where((element) {
-    if (element.path.endsWith('.png')) return false;
-    if (element.path.endsWith('.DS_Store')) return false;
-    if (Directory(element.path).existsSync()) return false;
-    return true;
-  }).forEach((element) {
-    _renameKotlinFile(element.path, androidPackageName);
-  });
+  Directory('android/app/src/main')
+      .listSync(recursive: true)
+      .where((element) {
+        if (element.path.endsWith('.png')) return false;
+        if (element.path.endsWith('.DS_Store')) return false;
+        if (Directory(element.path).existsSync()) return false;
+        return true;
+      })
+      .forEach((element) {
+        _replaceInFile(element.path, originalAndroidPackageName, androidPackageName);
+      });
+  Directory('android/app/src/main/kotlin')
+      .listSync(recursive: true)
+      .where((element) {
+        if (element.path.endsWith('.png')) return false;
+        if (element.path.endsWith('.DS_Store')) return false;
+        if (Directory(element.path).existsSync()) return false;
+        return true;
+      })
+      .forEach((element) {
+        _renameKotlinFile(element.path, androidPackageName);
+      });
   _deleteOldKotlinFiles(androidPackageName);
-  Directory('lib').listSync(recursive: true).where((element) {
-    if (element.path.endsWith('.png')) return false;
-    if (element.path.endsWith('.DS_Store')) return false;
-    if (Directory(element.path).existsSync()) return false;
-    return true;
-  }).forEach((element) {
-    _replaceInFile(element.path, originalAndroidPackageName, androidPackageName);
-  });
+  Directory('lib')
+      .listSync(recursive: true)
+      .where((element) {
+        if (element.path.endsWith('.png')) return false;
+        if (element.path.endsWith('.DS_Store')) return false;
+        if (Directory(element.path).existsSync()) return false;
+        return true;
+      })
+      .forEach((element) {
+        _replaceInFile(element.path, originalAndroidPackageName, androidPackageName);
+      });
   final testDir = Directory('test');
   if (testDir.existsSync()) {
-    testDir.listSync(recursive: true).where((element) {
-      if (element.path.endsWith('.png')) return false;
-      if (element.path.endsWith('.DS_Store')) return false;
-      if (Directory(element.path).existsSync()) return false;
-      return true;
-    }).forEach((element) {
-      _replaceInFile(element.path, originalAndroidPackageName, androidPackageName);
-    });
+    testDir
+        .listSync(recursive: true)
+        .where((element) {
+          if (element.path.endsWith('.png')) return false;
+          if (element.path.endsWith('.DS_Store')) return false;
+          if (Directory(element.path).existsSync()) return false;
+          return true;
+        })
+        .forEach((element) {
+          _replaceInFile(element.path, originalAndroidPackageName, androidPackageName);
+        });
   }
 }
 
@@ -163,39 +175,51 @@ void _renameiOSBundleIdentifier(String iosBundleIdentifier) {
   Logger.info('Replace the ios bundle identifier ...');
   _replaceInFile('fastlane/Fastfile', originalIOSBundleIdentifier, iosBundleIdentifier);
   _replaceInFile('tool/dart_tool/firebase/ios_firebase_uploader.dart', originalIOSBundleIdentifier, iosBundleIdentifier);
-  Directory('ios/Configuration').listSync(recursive: true).where((element) {
-    if (element.path.endsWith('.DS_Store')) return false;
-    if (Directory(element.path).existsSync()) return false;
-    return true;
-  }).forEach((element) {
-    _replaceInFile(element.path, originalIOSBundleIdentifier, iosBundleIdentifier);
-  });
-  Directory('ios/Runner').listSync(recursive: true).where((element) {
-    if (element.path.endsWith('.png')) return false;
-    if (element.path.endsWith('.DS_Store')) return false;
-    if (Directory(element.path).existsSync()) return false;
-    return true;
-  }).forEach((element) {
-    _replaceInFile(element.path, originalIOSBundleIdentifier, iosBundleIdentifier);
-  });
-  Directory('lib').listSync(recursive: true).where((element) {
-    if (element.path.endsWith('.png')) return false;
-    if (element.path.endsWith('.DS_Store')) return false;
-    if (Directory(element.path).existsSync()) return false;
-    return true;
-  }).forEach((element) {
-    _replaceInFile(element.path, originalIOSBundleIdentifier, iosBundleIdentifier);
-  });
+  Directory('ios/Configuration')
+      .listSync(recursive: true)
+      .where((element) {
+        if (element.path.endsWith('.DS_Store')) return false;
+        if (Directory(element.path).existsSync()) return false;
+        return true;
+      })
+      .forEach((element) {
+        _replaceInFile(element.path, originalIOSBundleIdentifier, iosBundleIdentifier);
+      });
+  Directory('ios/Runner')
+      .listSync(recursive: true)
+      .where((element) {
+        if (element.path.endsWith('.png')) return false;
+        if (element.path.endsWith('.DS_Store')) return false;
+        if (Directory(element.path).existsSync()) return false;
+        return true;
+      })
+      .forEach((element) {
+        _replaceInFile(element.path, originalIOSBundleIdentifier, iosBundleIdentifier);
+      });
+  Directory('lib')
+      .listSync(recursive: true)
+      .where((element) {
+        if (element.path.endsWith('.png')) return false;
+        if (element.path.endsWith('.DS_Store')) return false;
+        if (Directory(element.path).existsSync()) return false;
+        return true;
+      })
+      .forEach((element) {
+        _replaceInFile(element.path, originalIOSBundleIdentifier, iosBundleIdentifier);
+      });
   final testDir = Directory('test');
   if (testDir.existsSync()) {
-    testDir.listSync(recursive: true).where((element) {
-      if (element.path.endsWith('.png')) return false;
-      if (element.path.endsWith('.DS_Store')) return false;
-      if (Directory(element.path).existsSync()) return false;
-      return true;
-    }).forEach((element) {
-      _replaceInFile(element.path, originalIOSBundleIdentifier, iosBundleIdentifier);
-    });
+    testDir
+        .listSync(recursive: true)
+        .where((element) {
+          if (element.path.endsWith('.png')) return false;
+          if (element.path.endsWith('.DS_Store')) return false;
+          if (Directory(element.path).existsSync()) return false;
+          return true;
+        })
+        .forEach((element) {
+          _replaceInFile(element.path, originalIOSBundleIdentifier, iosBundleIdentifier);
+        });
   }
 }
 
@@ -203,22 +227,28 @@ void _renameAppName(String appName) {
   Logger.info('Replace the app name ...');
   _replaceInFile('fastlane/Fastfile', originalAppName, appName);
   _replaceInFile('ios/Runner/ExportOptions.plist', originalAppName, appName);
-  Directory('ios/Configuration').listSync(recursive: true).where((element) {
-    if (element.path.endsWith('.png')) return false;
-    if (element.path.contains('.DS_Store')) return false;
-    if (Directory(element.path).existsSync()) return false;
-    return true;
-  }).forEach((element) {
-    _replaceInFile(element.path, originalAppName, appName);
-  });
-  Directory('android/app/src').listSync(recursive: true).where((element) {
-    if (element.path.endsWith('.png')) return false;
-    if (element.path.contains('.DS_Store')) return false;
-    if (Directory(element.path).existsSync()) return false;
-    return true;
-  }).forEach((element) {
-    _replaceInFile(element.path, originalAppName, appName);
-  });
+  Directory('ios/Configuration')
+      .listSync(recursive: true)
+      .where((element) {
+        if (element.path.endsWith('.png')) return false;
+        if (element.path.contains('.DS_Store')) return false;
+        if (Directory(element.path).existsSync()) return false;
+        return true;
+      })
+      .forEach((element) {
+        _replaceInFile(element.path, originalAppName, appName);
+      });
+  Directory('android/app/src')
+      .listSync(recursive: true)
+      .where((element) {
+        if (element.path.endsWith('.png')) return false;
+        if (element.path.contains('.DS_Store')) return false;
+        if (Directory(element.path).existsSync()) return false;
+        return true;
+      })
+      .forEach((element) {
+        _replaceInFile(element.path, originalAppName, appName);
+      });
 }
 
 void _renameNiddlerPackageName(String androidPackageName, String iosBundleIdentifier, String appName) {
@@ -237,57 +267,69 @@ void _renamePackage(String packageName, String description, String classNamePref
   _replaceInFile('tool/test_coverage_create_helper.dart', originalProjectName, packageName);
 
   Logger.info('Replace the package names & class names in lib ...');
-  Directory('lib').listSync(recursive: true).where((element) {
-    if (element.path.endsWith('.png')) return false;
-    if (element.path.contains('.DS_Store')) return false;
-    if (Directory(element.path).existsSync()) return false;
-    return true;
-  }).forEach((element) {
-    _replaceInFile(element.path, originalProjectName, packageName);
-    _replaceInFile(element.path, originalClassNamePrefix, classNamePrefix);
-    _renameDartFile(element.path, packageName);
-  });
+  Directory('lib')
+      .listSync(recursive: true)
+      .where((element) {
+        if (element.path.endsWith('.png')) return false;
+        if (element.path.contains('.DS_Store')) return false;
+        if (Directory(element.path).existsSync()) return false;
+        return true;
+      })
+      .forEach((element) {
+        _replaceInFile(element.path, originalProjectName, packageName);
+        _replaceInFile(element.path, originalClassNamePrefix, classNamePrefix);
+        _renameDartFile(element.path, packageName);
+      });
 
   Logger.info('Replace the package names & class names in test ...');
   final testDir = Directory('test');
   if (testDir.existsSync()) {
-    testDir.listSync(recursive: true).where((element) {
-      if (element.path.endsWith('.png')) return false;
-      if (element.path.contains('.DS_Store')) return false;
-      if (Directory(element.path).existsSync()) return false;
-      return true;
-    }).forEach((element) {
-      _replaceInFile(element.path, originalProjectName, packageName);
-      _replaceInFile(element.path, originalClassNamePrefix, classNamePrefix);
-      _renameDartFile(element.path, packageName);
-    });
+    testDir
+        .listSync(recursive: true)
+        .where((element) {
+          if (element.path.endsWith('.png')) return false;
+          if (element.path.contains('.DS_Store')) return false;
+          if (Directory(element.path).existsSync()) return false;
+          return true;
+        })
+        .forEach((element) {
+          _replaceInFile(element.path, originalProjectName, packageName);
+          _replaceInFile(element.path, originalClassNamePrefix, classNamePrefix);
+          _renameDartFile(element.path, packageName);
+        });
 
     Logger.info('Rename snapshot files ...');
-    testDir.listSync(recursive: true).where((element) {
-      return element.path.endsWith('.png');
-    }).forEach((element) {
-      _renameDartFile(element.path, packageName);
-    });
+    testDir
+        .listSync(recursive: true)
+        .where((element) {
+          return element.path.endsWith('.png');
+        })
+        .forEach((element) {
+          _renameDartFile(element.path, packageName);
+        });
   }
 }
 
 void _renameTools(String dartPackageName, String description, String classNamePrefix, String appName, String iosBundleIdentifier, String androidPackageName, {bool force = false}) {
   Logger.info('Replace the package names in the tools folder ...');
-  Directory('tool').listSync(recursive: true).where((element) {
-    if (element.path.endsWith('.png')) return false;
-    if (element.path.contains('.DS_Store')) return false;
-    if (Directory(element.path).existsSync()) return false;
-    return true;
-  }).forEach((element) {
-    if (force == false && element.path == './tool/dart_tool/rename_project.dart') return;
-    _replaceInFile(element.path, originalDescription, description);
-    _replaceInFile(element.path, originalAppName, appName);
-    _replaceInFile(element.path, originalProjectName, dartPackageName);
-    _replaceInFile(element.path, originalClassNamePrefix, classNamePrefix);
-    _replaceInFile(element.path, originalIOSBundleIdentifier, iosBundleIdentifier);
-    _replaceInFile(element.path, originalAndroidPackageName, androidPackageName);
-    _replaceInFile(element.path, originalAndroidFolderPath, androidPackageName.replaceAll('.', '/'));
-  });
+  Directory('tool')
+      .listSync(recursive: true)
+      .where((element) {
+        if (element.path.endsWith('.png')) return false;
+        if (element.path.contains('.DS_Store')) return false;
+        if (Directory(element.path).existsSync()) return false;
+        return true;
+      })
+      .forEach((element) {
+        if (force == false && element.path == './tool/dart_tool/rename_project.dart') return;
+        _replaceInFile(element.path, originalDescription, description);
+        _replaceInFile(element.path, originalAppName, appName);
+        _replaceInFile(element.path, originalProjectName, dartPackageName);
+        _replaceInFile(element.path, originalClassNamePrefix, classNamePrefix);
+        _replaceInFile(element.path, originalIOSBundleIdentifier, iosBundleIdentifier);
+        _replaceInFile(element.path, originalAndroidPackageName, androidPackageName);
+        _replaceInFile(element.path, originalAndroidFolderPath, androidPackageName.replaceAll('.', '/'));
+      });
 }
 
 void _renameReadMe(bool replaceAll, String dartPackageName, String description, String classNamePrefix, String appName, String iosBundleIdentifier, String androidPackageName) {
@@ -313,63 +355,69 @@ void _packagesGet() {
 void _performFinalCheck() {
   Logger.debug('Starting the final path reference check...');
   var valid = true;
-  Directory('.').listSync(recursive: true).where((element) {
-    if (element.path.startsWith('./.git/')) return false;
-    if (element.path.startsWith('./build/')) return false;
-    if (element.path.startsWith('./.dart_tool/')) return false;
-    if (element.path.startsWith('./.fvm/')) return false;
-    if (element.path.startsWith('./.idea/')) return false;
-    if (element.path.startsWith('./.DS_STORE')) return false;
-    if (element.path.startsWith('./widgetbook/')) return false;
-    if (element.path.startsWith('./coverage/')) return false;
-    return true;
-  }).forEach((element) {
-    if (element.path.contains(originalProjectName) ||
-        element.path.contains(originalClassNamePrefix) ||
-        element.path.contains(originalIOSBundleIdentifier) ||
-        element.path.contains(originalAndroidPackageName) ||
-        element.path.contains(originalAndroidFolderPath) ||
-        element.path.contains(originalAppName)) {
-      Logger.debug('${element.path} path still contains some template references');
-      valid = false;
-    }
-  });
+  Directory('.')
+      .listSync(recursive: true)
+      .where((element) {
+        if (element.path.startsWith('./.git/')) return false;
+        if (element.path.startsWith('./build/')) return false;
+        if (element.path.startsWith('./.dart_tool/')) return false;
+        if (element.path.startsWith('./.fvm/')) return false;
+        if (element.path.startsWith('./.idea/')) return false;
+        if (element.path.startsWith('./.DS_STORE')) return false;
+        if (element.path.startsWith('./widgetbook/')) return false;
+        if (element.path.startsWith('./coverage/')) return false;
+        return true;
+      })
+      .forEach((element) {
+        if (element.path.contains(originalProjectName) ||
+            element.path.contains(originalClassNamePrefix) ||
+            element.path.contains(originalIOSBundleIdentifier) ||
+            element.path.contains(originalAndroidPackageName) ||
+            element.path.contains(originalAndroidFolderPath) ||
+            element.path.contains(originalAppName)) {
+          Logger.debug('${element.path} path still contains some template references');
+          valid = false;
+        }
+      });
   Logger.debug('Final path reference check finished');
   Logger.debug('');
   Logger.debug('Starting the final content reference check...');
-  Directory('.').listSync(recursive: true).where((element) {
-    if (element.path.startsWith('./.git/')) return false;
-    if (element.path.startsWith('./build/')) return false;
-    if (element.path.startsWith('./.idea/')) return false;
-    if (element.path.startsWith('./.dart_tool/')) return false;
-    if (element.path.startsWith('./.fvm/')) return false;
-    if (element.path.startsWith('./.DS_STORE')) return false;
-    if (element.path.startsWith('./android/app/src/dev/')) return false;
-    if (element.path.endsWith('.png')) return false;
-    if (element.path.endsWith('.ttf')) return false;
-    if (element.path.endsWith('lcov.info')) return false;
-    if (element.path.endsWith('tool/dart_tool/rename_project.dart')) return false;
-    if (element.path.endsWith('./ios/Flutter/App.framework/flutter_assets/NOTICES')) return false;
-    if (element.path.startsWith('./widgetbook/')) return false;
-    if (Directory(element.path).existsSync()) return false;
-    return true;
-  }).forEach((element) {
-    if (element.path == './tool/dart_tool/rename_project.dart' || element.path == './tool/travis/rename_project.dart') {
-      return;
-    }
-    try {
-      final content = File(element.path).readAsStringSync();
-      if (content.contains(originalProjectName) ||
-          content.contains(originalClassNamePrefix) ||
-          content.contains(originalIOSBundleIdentifier) ||
-          content.contains(originalAndroidPackageName) ||
-          content.contains(originalAndroidFolderPath) ||
-          content.contains(originalAppName)) {
-        Logger.debug('${element.path} content still contains some template references');
-        valid = false;
-      }
-    } on FileSystemException catch (_) {}
-  });
+  Directory('.')
+      .listSync(recursive: true)
+      .where((element) {
+        if (element.path.startsWith('./.git/')) return false;
+        if (element.path.startsWith('./build/')) return false;
+        if (element.path.startsWith('./.idea/')) return false;
+        if (element.path.startsWith('./.dart_tool/')) return false;
+        if (element.path.startsWith('./.fvm/')) return false;
+        if (element.path.startsWith('./.DS_STORE')) return false;
+        if (element.path.startsWith('./android/app/src/dev/')) return false;
+        if (element.path.endsWith('.png')) return false;
+        if (element.path.endsWith('.ttf')) return false;
+        if (element.path.endsWith('lcov.info')) return false;
+        if (element.path.endsWith('tool/dart_tool/rename_project.dart')) return false;
+        if (element.path.endsWith('./ios/Flutter/App.framework/flutter_assets/NOTICES')) return false;
+        if (element.path.startsWith('./widgetbook/')) return false;
+        if (Directory(element.path).existsSync()) return false;
+        return true;
+      })
+      .forEach((element) {
+        if (element.path == './tool/dart_tool/rename_project.dart' || element.path == './tool/travis/rename_project.dart') {
+          return;
+        }
+        try {
+          final content = File(element.path).readAsStringSync();
+          if (content.contains(originalProjectName) ||
+              content.contains(originalClassNamePrefix) ||
+              content.contains(originalIOSBundleIdentifier) ||
+              content.contains(originalAndroidPackageName) ||
+              content.contains(originalAndroidFolderPath) ||
+              content.contains(originalAppName)) {
+            Logger.debug('${element.path} content still contains some template references');
+            valid = false;
+          }
+        } on FileSystemException catch (_) {}
+      });
   Logger.debug('Final content reference check finished');
   Logger.debug('');
   if (!valid) {

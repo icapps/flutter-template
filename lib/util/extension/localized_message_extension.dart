@@ -6,7 +6,7 @@ extension LocalizedMessageExtension on LocalizedMessage {
   String? localized(BuildContext context) {
     final locale = Localization.of(context).locale;
     if (locale == null) return en;
-    
+
     final languageCode = locale.languageCode;
     if (languageCode.contains('en')) return en;
     return en;

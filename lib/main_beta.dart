@@ -14,7 +14,7 @@ Future<void> main() async {
     const values = FlavorValues(
       baseUrl: 'https://jsonplaceholder.typicode.com/',
       logNetworkInfo: false,
-      showFullErrorMessages: true,  
+      showFullErrorMessages: true,
       dsn: '',
     );
     FlavorConfig(
