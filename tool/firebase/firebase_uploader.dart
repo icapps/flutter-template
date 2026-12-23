@@ -1,6 +1,5 @@
 // ignore_for_file: avoid_print
 import 'dart:async';
-import 'dart:convert';
 import 'dart:io';
 
 import 'android_firebase_uploader.dart';
@@ -30,18 +29,7 @@ Future<void> main(List<String> args) async {
 
 Future<void> runProcess(String command, List<String> args) async {
   print('\n  $command ${args.join(' ')}\n');
-  final completer = Completer<void>();
-  final result = await Process.start(
-    command,
-    args,
-    mode: ProcessStartMode.detachedWithStdio,
-  );
-  print('======================================================================');
-  final subscription = result.stdout.listen((codeUnits) => stdout.write(utf8.decode(codeUnits)));
-  subscription.onDone(() {
-    print('======================================================================');
-    completer.complete();
-  });
-  subscription.onError((dynamic error) => completer.completeError('Failed to complete process run: $error'));
-  return completer.future;
+  final process = await Process.start(command, args, mode: ProcessStartMode.inheritStdio);
+  final exitCode = await process.exitCode;
+  if (exitCode != 0) throw Exception('`$command` failed with exit code $exitCode');
 }
