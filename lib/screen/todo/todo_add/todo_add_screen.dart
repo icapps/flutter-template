@@ -32,6 +32,7 @@ class TodoAddScreenState extends State<TodoAddScreen> {
           ),
           title: Text(localization.todoAddTitle),
           backgroundColor: theme.main,
+          foregroundColor: theme.pureWhite,
         ),
         body: ScrollConfiguration(
           behavior: ScrollWhenNeededBehavior(),

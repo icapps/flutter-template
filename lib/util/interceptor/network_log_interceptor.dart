@@ -15,7 +15,7 @@ class NetworkLogInterceptor extends SimpleInterceptor {
   }
 
   @override
-  Future<Object?> onResponse(Response response) async {
+  Future<Object?> onResponse(Response<dynamic> response) async {
     FlutterTemplateLogger.logNetworkResponse(response);
     return super.onResponse(response);
   }

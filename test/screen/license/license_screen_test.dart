@@ -34,6 +34,14 @@ void main() {
     getIt.reset();
   });
 
+  for (final themeMode in [ThemeMode.light, ThemeMode.dark]) {
+    testWidgets('meets the accessibility guidelines in ${themeMode.name} mode', (tester) async {
+      await TestUtil.loadScreen(tester, const LicenseScreen(), themeMode: themeMode);
+
+      await TestUtil.expectMeetsAccessibilityGuidelines(tester);
+    });
+  }
+
   testWidgets('Test license screen initial state', (tester) async {
     const sut = LicenseScreen();
     final testWidget = await TestUtil.loadScreen(tester, sut);

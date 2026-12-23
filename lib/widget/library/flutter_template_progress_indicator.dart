@@ -23,9 +23,11 @@ class FlutterTemplateProgressIndicator extends StatelessWidget {
             color: theme.accentThink,
             height: 50,
             width: 50,
-            child: const Text(
-              'CircularProgressIndicator',
-              style: TextStyle(fontSize: 8),
+            child: const ExcludeSemantics(
+              child: Text(
+                'CircularProgressIndicator',
+                style: TextStyle(fontSize: 8),
+              ),
             ),
           );
         }

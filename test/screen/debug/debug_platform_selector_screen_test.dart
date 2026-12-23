@@ -27,6 +27,15 @@ void main() {
     await getIt.reset();
   });
 
+  for (final themeMode in [ThemeMode.light, ThemeMode.dark]) {
+    testWidgets('meets the accessibility guidelines in ${themeMode.name} mode', (tester) async {
+      when(platformViewModel.selectedPlatform).thenReturn(TargetPlatform.android);
+      await TestUtil.loadScreen(tester, const DebugPlatformSelectorScreen(), themeMode: themeMode);
+
+      await TestUtil.expectMeetsAccessibilityGuidelines(tester);
+    });
+  }
+
   testWidgets('Test debug select platform screen initial state light mode', (tester) async {
     when(platformViewModel.selectedPlatform).thenReturn(TargetPlatform.android);
 

@@ -2,6 +2,7 @@ import 'package:flutter_template/di/injectable.dart';
 import 'package:flutter_template/screen/splash/splash_screen.dart';
 import 'package:flutter_template/viewmodel/splash/splash_viewmodel.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 
@@ -24,6 +25,14 @@ void main() {
     verifySplashViewModel();
     await getIt.reset();
   });
+
+  for (final themeMode in [ThemeMode.light, ThemeMode.dark]) {
+    testWidgets('meets the accessibility guidelines in ${themeMode.name} mode', (tester) async {
+      await TestUtil.loadScreen(tester, const SplashScreen(), themeMode: themeMode);
+
+      await TestUtil.expectMeetsAccessibilityGuidelines(tester);
+    });
+  }
 
   testWidgets('Test splash screen initial state', (tester) async {
     const sut = SplashScreen();

@@ -130,6 +130,22 @@ class TestUtil {
     );
   }
 
+  // Checks tap target sizes, tap target labels and text contrast. Load the screen before calling this.
+  static Future<void> expectMeetsAccessibilityGuidelines(WidgetTester tester) async {
+    tester.view.physicalSize = ScreenType.iPhone11.size;
+    addTearDown(tester.view.resetPhysicalSize);
+    final semantics = tester.ensureSemantics();
+    try {
+      await tester.pumpAndSettle();
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+    } finally {
+      semantics.dispose();
+    }
+  }
+
   static Future<void> pumpAndSettleWithDuration(WidgetTester tester) async {
     await tester.pumpAndSettle(const Duration(seconds: 2));
   }

@@ -31,6 +31,14 @@ void main() {
     getIt.reset();
   });
 
+  for (final themeMode in [ThemeMode.light, ThemeMode.dark]) {
+    testWidgets('meets the accessibility guidelines in ${themeMode.name} mode', (tester) async {
+      await TestUtil.loadScreen(tester, const TodoAddScreen(), themeMode: themeMode);
+
+      await TestUtil.expectMeetsAccessibilityGuidelines(tester);
+    });
+  }
+
   testWidgets('Test todo add screen initial state', (tester) async {
     const sut = TodoAddScreen();
     final testWidget = await TestUtil.loadScreen(tester, sut);

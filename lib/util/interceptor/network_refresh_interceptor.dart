@@ -24,7 +24,7 @@ class NetworkRefreshInterceptor extends SimpleInterceptor {
   );
 
   @override
-  Future<Object?> onResponse(Response response) {
+  Future<Object?> onResponse(Response<dynamic> response) {
     _refreshRepo.resetFailure();
     return super.onResponse(response);
   }

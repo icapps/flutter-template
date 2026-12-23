@@ -30,6 +30,14 @@ void main() {
     await getIt.reset();
   });
 
+  for (final themeMode in [ThemeMode.light, ThemeMode.dark]) {
+    testWidgets('meets the accessibility guidelines in ${themeMode.name} mode', (tester) async {
+      await TestUtil.loadScreen(tester, const LoginScreen(), themeMode: themeMode);
+
+      await TestUtil.expectMeetsAccessibilityGuidelines(tester);
+    });
+  }
+
   testWidgets('Test login screen initial state', (tester) async {
     const sut = LoginScreen();
     final testWidget = await TestUtil.loadScreen(tester, sut);

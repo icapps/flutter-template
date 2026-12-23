@@ -16,7 +16,7 @@ class _FireBaseAnalyticsRepository with WidgetsBindingObserver implements FireBa
   final FirebaseAnalytics _analytics;
 
   @override
-  RouteObserver<Route> get routeObserver => FirebaseAnalyticsObserver(analytics: _analytics);
+  RouteObserver<Route<dynamic>> get routeObserver => FirebaseAnalyticsObserver(analytics: _analytics);
 
   _FireBaseAnalyticsRepository(this._analytics);
 

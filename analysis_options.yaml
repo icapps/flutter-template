@@ -7,7 +7,7 @@ analyzer:
     todo: ignore
   language:
     strict-casts: true
-    strict-raw-types: false
+    strict-raw-types: true
   exclude:
     - '**.g.dart'
     - '**.config.dart'
@@ -15,6 +15,7 @@ analyzer:
     - '**.mocks.dart'
     - 'lib/util/license.dart'
     - 'test/coverage_helper_test.dart'
+    - 'test/database/schema_versions/'
     - 'tool/'
     - 'widgetbook/'
     - 'build/**'

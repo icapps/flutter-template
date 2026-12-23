@@ -31,6 +31,14 @@ void main() {
     await getIt.reset();
   });
 
+  for (final themeMode in [ThemeMode.light, ThemeMode.dark]) {
+    testWidgets('meets the accessibility guidelines in ${themeMode.name} mode', (tester) async {
+      await TestUtil.loadScreen(tester, const TodoListScreen(), themeMode: themeMode);
+
+      await TestUtil.expectMeetsAccessibilityGuidelines(tester);
+    });
+  }
+
   testWidgets('Test splash screen initial state', (tester) async {
     const sut = TodoListScreen();
     final testWidget = await TestUtil.loadScreen(tester, sut);

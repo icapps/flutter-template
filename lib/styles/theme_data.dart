@@ -261,8 +261,8 @@ class FlutterTemplateTheme {
     bodySystemInformativeDark: ThemeColors.systemInfo24,
     bodyNeutralDefault: ThemeColors.neutral20,
     bodyNeutralSubtle: ThemeColors.neutral36,
-    bodyNeutralFaded: ThemeColors.neutral48,
-    actionDefault: ThemeColors.accentThink32,
+    bodyNeutralFaded: ThemeColors.neutral44,
+    actionDefault: ThemeColors.accentThink28,
     effects: FlutterTemplateThemeEffects(
       elevationDefault1: ThemeColors.main16.withValues(alpha: 0.04),
       elevationDefault2: ThemeColors.main16.withValues(alpha: 0.08),
@@ -316,8 +316,8 @@ class FlutterTemplateTheme {
     bodySystemInformativeDark: ThemeColors.systemInfo24,
     bodyNeutralDefault: ThemeColors.neutral20,
     bodyNeutralSubtle: ThemeColors.neutral36,
-    bodyNeutralFaded: ThemeColors.neutral48,
-    actionDefault: ThemeColors.accentThink32,
+    bodyNeutralFaded: ThemeColors.neutral44,
+    actionDefault: ThemeColors.accentThink28,
     effects: FlutterTemplateThemeEffects(
       elevationDefault1: ThemeColors.main16.withValues(alpha: 0.04),
       elevationDefault2: ThemeColors.main16.withValues(alpha: 0.08),

@@ -76,5 +76,5 @@ class FlutterTemplateLogger {
 
   static void logNetworkError(NetworkError error) => staticLogger.logNetworkError(error);
 
-  static void logNetworkResponse(Response response) => staticLogger.logNetworkResponse(response);
+  static void logNetworkResponse(Response<dynamic> response) => staticLogger.logNetworkResponse(response);
 }

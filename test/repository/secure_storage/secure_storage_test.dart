@@ -28,6 +28,12 @@ void main() {
     verifyNoMoreInteractions(secureStorage);
   });
 
+  test('SecureStorage keeps the values on this device', () {
+    sut.write(key: 'Key', value: 'Value');
+    final options = verify(secureStorage.write(key: anyNamed('key'), value: anyNamed('value'), iOptions: captureAnyNamed('iOptions'))).captured.single as IOSOptions;
+    expect(options.toMap()['accessibility'], KeychainAccessibility.unlocked_this_device.name);
+  });
+
   test('SecureStorage should read', () {
     sut.read(key: 'key');
     verify(secureStorage.read(key: anyNamed('key'), iOptions: anyNamed('iOptions'))).calledOnce();
