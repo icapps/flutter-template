@@ -32,4 +32,18 @@ void main() {
     expect(tappableNodes, findsOne);
     expect(tappableNodes.evaluate().single, containsSemantics(label: LocalizationKeys.semanticBack, isButton: true));
   });
+
+  testWidgets('BaseScreen removes the focus when tapping outside the input field', (tester) async {
+    final focusNode = FocusNode();
+    addTearDown(focusNode.dispose);
+    await loadPushedScreen(tester, Column(children: [TextField(focusNode: focusNode), const SizedBox(height: 100), const Text('Outside')]));
+
+    await tester.tap(find.byType(TextField));
+    await tester.pumpAndSettle();
+    expect(focusNode.hasFocus, true);
+
+    await tester.tap(find.text('Outside'));
+    await tester.pumpAndSettle();
+    expect(focusNode.hasFocus, false);
+  });
 }
