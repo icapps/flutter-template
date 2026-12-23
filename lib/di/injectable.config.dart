@@ -243,12 +243,6 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i726.LoginRepository>(),
       ),
     );
-    gh.factory<_i527.AnalyticsPermissionViewModel>(
-      () => _i527.AnalyticsPermissionViewModel(
-        gh<_i76.OnboardingNavigator>(),
-        gh<_i855.LocalStorage>(),
-      ),
-    );
     gh.factory<_i317.DebugViewModel>(
       () => _i317.DebugViewModel(
         gh<_i380.DebugRepository>(),
@@ -290,6 +284,14 @@ extension GetItInjectableX on _i174.GetIt {
         gh<_i726.LoginRepository>(),
         gh<_i861.MainNavigator>(),
         gh<_i76.OnboardingNavigator>(),
+      ),
+    );
+    gh.factory<_i527.AnalyticsPermissionViewModel>(
+      () => _i527.AnalyticsPermissionViewModel(
+        gh<_i76.OnboardingNavigator>(),
+        gh<_i855.LocalStorage>(),
+        gh<_i398.FirebaseAnalytics>(),
+        gh<_i141.FirebaseCrashlytics>(),
       ),
     );
     gh.singleton<_i738.TodoService>(

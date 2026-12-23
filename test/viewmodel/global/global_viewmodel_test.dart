@@ -1,6 +1,7 @@
 import 'package:flutter_template/repository/debug/debug_repository.dart';
 import 'package:flutter_template/repository/locale/locale_repository.dart';
 import 'package:flutter_template/repository/shared_prefs/local/local_storage.dart';
+import 'package:flutter_template/util/locale/localization.dart';
 import 'package:flutter_template/util/locale/localization_keys.dart';
 import 'package:flutter_template/util/locale/localization_overrides.dart';
 import 'package:flutter_template/util/theme/theme_config.dart';
@@ -197,6 +198,44 @@ void main() {
           expect(sut.getCurrentPlatform(), LocalizationKeys.generalLabelSystemDefault);
         });
       });
+    });
+
+    test('GlobalViewModel locales', () {
+      expect(sut.locale, isNull);
+      expect(sut.localeDelegate, isNotNull);
+      expect(sut.supportedLocales, unorderedEquals(const [Locale('en'), Locale('nl')]));
+    });
+
+    test('GlobalViewModel isLanguageSelected', () async {
+      expect(sut.isLanguageSelected(null), true);
+      expect(sut.isLanguageSelected('nl'), false);
+
+      await sut.onSwitchToDutch();
+      verify(localeRepo.setCustomLocale(const Locale('nl'))).calledOnce();
+
+      expect(sut.isLanguageSelected('nl'), true);
+      expect(sut.isLanguageSelected('en'), false);
+      expect(sut.isLanguageSelected(null), false);
+    });
+
+    test('GlobalViewModel overrideLocalizations keeps the saved locale', () {
+      when(localeRepo.getCustomLocale()).thenReturn(const Locale('nl'));
+
+      sut.overrideLocalizations();
+
+      expect(sut.locale, const Locale('nl'));
+      verify(localeRepo.getCustomLocale()).calledOnce();
+    });
+
+    test('GlobalViewModel getAppearanceValue', () async {
+      TestWidgetsFlutterBinding.ensureInitialized();
+      final localization = await Localization.load(locale: const Locale('en'));
+
+      for (final MapEntry(key: themeMode, value: label) in {ThemeMode.dark: 'Dark', ThemeMode.light: 'Light', ThemeMode.system: 'System default'}.entries) {
+        when(themeConfigUtil.themeMode).thenReturn(themeMode);
+        expect(sut.getAppearanceValue(localization), label);
+      }
+      verify(themeConfigUtil.themeMode).called3Times();
     });
   });
 }

@@ -41,4 +41,14 @@ void main() {
     await sut.updateThemeMode(ThemeMode.system);
     verify(globalViewModel.updateThemeMode(ThemeMode.system)).calledOnce();
   });
+
+  test('DebugThemeSelectorViewmodel themeMode', () {
+    when(globalViewModel.themeMode).thenReturn(ThemeMode.dark);
+    expect(sut.themeMode, ThemeMode.dark);
+  });
+
+  test('DebugThemeSelectorViewmodel onBackClicked', () {
+    sut.onBackClicked();
+    verify(navigator.goBack()).calledOnce();
+  });
 }

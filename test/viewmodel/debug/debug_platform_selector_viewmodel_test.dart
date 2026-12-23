@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_template/navigator/main_navigator.dart';
 import 'package:flutter_template/viewmodel/debug/debug_platform_selector_viewmodel.dart';
 import 'package:flutter_template/viewmodel/global/global_viewmodel.dart';
@@ -36,5 +37,23 @@ void main() {
       verify(navigator.goBack()).calledOnce();
       verifyNoMoreInteractions(navigator);
     });
+  });
+
+  test('DebugPlatformSelectorViewModel selectedPlatform', () {
+    when(globalViewModel.targetPlatform).thenReturn(TargetPlatform.iOS);
+    expect(sut.selectedPlatform, TargetPlatform.iOS);
+  });
+
+  test('DebugPlatformSelectorViewModel changes the platform', () {
+    sut
+      ..setSelectedPlatformToAndroid()
+      ..setSelectedPlatformToIOS()
+      ..setSelectedPlatformToDefault();
+
+    verifyInOrder([
+      globalViewModel.setSelectedPlatformToAndroid(),
+      globalViewModel.setSelectedPlatformToIOS(),
+      globalViewModel.setSelectedPlatformToDefault(),
+    ]);
   });
 }

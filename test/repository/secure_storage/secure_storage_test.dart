@@ -57,4 +57,17 @@ void main() {
     verify(secureStorage.containsKey(key: 'KEY', iOptions: anyNamed('iOptions'))).calledOnce();
     verifyNoMoreInteractions(secureStorage);
   });
+
+  test('SecureStorage as key value storage', () async {
+    when(secureStorage.read(key: 'key', iOptions: anyNamed('iOptions'))).thenAnswer((_) async => 'value');
+    when(secureStorage.containsKey(key: 'key', iOptions: anyNamed('iOptions'))).thenAnswer((_) async => true);
+
+    await sut.setValue(key: 'key', value: 'value');
+    verify(secureStorage.write(key: 'key', value: 'value', iOptions: anyNamed('iOptions'))).calledOnce();
+    expect(await sut.getValue(key: 'key'), 'value');
+    expect(await sut.hasValue(key: 'key'), true);
+
+    await sut.removeValue(key: 'key');
+    verify(secureStorage.delete(key: 'key', iOptions: anyNamed('iOptions'))).calledOnce();
+  });
 }
