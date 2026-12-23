@@ -38,12 +38,12 @@ class SnackBarUtil {
         );
       case SnackBarStyle.success:
         return SnackBarStyleData(
-          textColor: theme.pureWhite,
+          textColor: theme.bodySystemPositiveDark,
           backgroundColor: theme.systemPositive,
         );
       case SnackBarStyle.error:
         return SnackBarStyleData(
-          textColor: theme.pureWhite,
+          textColor: theme.bodySystemNegativeDark,
           backgroundColor: theme.systemNegative,
         );
     }

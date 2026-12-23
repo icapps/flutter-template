@@ -68,7 +68,7 @@ class ErrorUtil {
   }) {
     final localization = Localization.of(context);
     _showError(
-      message: localization.getTranslation(messageKey),
+      message: localization.getTranslation(messageKey, args: args),
       title: titleKey == null ? null : localization.getTranslation(titleKey),
     );
   }

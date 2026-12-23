@@ -263,5 +263,5 @@ class ThemeColors {
   static const systemNegative84 = Color(0xFFF2BBBB);
   static const systemNegative88 = Color(0xFFF5CCCC);
   static const systemNegative92 = Color(0xFFF8DDDD);
-  static const systemNegative96 = Color(0xFFFCFEEE);
+  static const systemNegative96 = Color(0xFFFCEEEE);
 }
