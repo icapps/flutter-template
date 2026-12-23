@@ -378,42 +378,21 @@ class LocalizationKeys {
   ///
   /// nl:  **'Download todo's'**
   ///
-  /// en:  **'Download todo's'**
+  /// en:  **'Download todos'**
   static const semanticTodoListScreenDownloadAction = 'semantic_todo_list_screen_download_action';
 
   /// Translations:
   ///
-  /// nl:  **'Add todo'**
+  /// nl:  **'Voeg todo toe'**
   ///
-  /// en:  **'Voeg todo toe'**
+  /// en:  **'Add todo'**
   static const semanticTodoListScreenAddAction = 'semantic_todo_list_screen_add_action';
 
   /// Translations:
   ///
-  /// nl:  **'Toggle $1%s'**
+  /// nl:  **'Navigatie-item %1$s'**
   ///
-  /// en:  **'Toggle $1%s'**
-  static const semanticToggle = 'semantic_toggle';
-
-  /// Translations:
-  ///
-  /// nl:  **'On'**
-  ///
-  /// en:  **'Aan'**
-  static const semanticToggleOn = 'semantic_toggle_on';
-
-  /// Translations:
-  ///
-  /// nl:  **'Uit'**
-  ///
-  /// en:  **'Off'**
-  static const semanticToggleOff = 'semantic_toggle_off';
-
-  /// Translations:
-  ///
-  /// nl:  **'Bottom navigation item $1%s'**
-  ///
-  /// en:  **'Bottom navigation item $1%s'**
+  /// en:  **'Bottom navigation item %1$s'**
   static const semanticBottomNavigationItem = 'semantic_bottom_navigation_item';
 
   /// Translations:

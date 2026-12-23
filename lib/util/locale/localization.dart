@@ -432,42 +432,21 @@ class Localization {
   ///
   /// nl:  **'Download todo's'**
   ///
-  /// en:  **'Download todo's'**
+  /// en:  **'Download todos'**
   String get semanticTodoListScreenDownloadAction => _t(LocalizationKeys.semanticTodoListScreenDownloadAction);
 
   /// Translations:
   ///
-  /// nl:  **'Add todo'**
+  /// nl:  **'Voeg todo toe'**
   ///
-  /// en:  **'Voeg todo toe'**
+  /// en:  **'Add todo'**
   String get semanticTodoListScreenAddAction => _t(LocalizationKeys.semanticTodoListScreenAddAction);
 
   /// Translations:
   ///
-  /// nl:  **'Toggle $1%s'**
+  /// nl:  **'Navigatie-item %1$s'**
   ///
-  /// en:  **'Toggle $1%s'**
-  String semanticToggle(String arg1) => _t(LocalizationKeys.semanticToggle, args: <dynamic>[arg1]);
-
-  /// Translations:
-  ///
-  /// nl:  **'On'**
-  ///
-  /// en:  **'Aan'**
-  String get semanticToggleOn => _t(LocalizationKeys.semanticToggleOn);
-
-  /// Translations:
-  ///
-  /// nl:  **'Uit'**
-  ///
-  /// en:  **'Off'**
-  String get semanticToggleOff => _t(LocalizationKeys.semanticToggleOff);
-
-  /// Translations:
-  ///
-  /// nl:  **'Bottom navigation item $1%s'**
-  ///
-  /// en:  **'Bottom navigation item $1%s'**
+  /// en:  **'Bottom navigation item %1$s'**
   String semanticBottomNavigationItem(String arg1) => _t(LocalizationKeys.semanticBottomNavigationItem, args: <dynamic>[arg1]);
 
   /// Translations:
