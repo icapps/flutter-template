@@ -17,25 +17,28 @@ class FlutterTemplateSwitch extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DataProviderWidget(
-      childBuilderTheme: (context, theme) => TouchFeedBack(
-        onTapped: () => onChanged(!value),
-        child: Container(
-          height: 24,
-          width: 42,
-          decoration: BoxDecoration(
-            color: value ? theme.accentThink : theme.level2,
-            borderRadius: ThemeDimens.circularBorderRadius,
-          ),
-          child: AnimatedAlign(
-            duration: ThemeDurations.shortAnimationDuration,
-            alignment: value ? Alignment.centerRight : Alignment.centerLeft,
-            child: Container(
-              margin: const EdgeInsets.all(2),
-              height: 20,
-              width: 20,
-              decoration: BoxDecoration(
-                color: theme.pureWhite,
-                borderRadius: ThemeDimens.circularBorderRadius,
+      childBuilderTheme: (context, theme) => Semantics(
+        toggled: value,
+        child: TouchFeedBack(
+          onTapped: () => onChanged(!value),
+          child: Container(
+            height: 24,
+            width: 42,
+            decoration: BoxDecoration(
+              color: value ? theme.accentThink : theme.level2,
+              borderRadius: ThemeDimens.circularBorderRadius,
+            ),
+            child: AnimatedAlign(
+              duration: ThemeDurations.shortAnimationDuration,
+              alignment: value ? Alignment.centerRight : Alignment.centerLeft,
+              child: Container(
+                margin: const EdgeInsets.all(2),
+                height: 20,
+                width: 20,
+                decoration: BoxDecoration(
+                  color: theme.pureWhite,
+                  borderRadius: ThemeDimens.circularBorderRadius,
+                ),
               ),
             ),
           ),

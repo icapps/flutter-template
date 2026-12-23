@@ -1,3 +1,4 @@
+import 'package:flutter/semantics.dart';
 import 'package:flutter_template/widget/debug/debug_switch_row_item.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -124,5 +125,42 @@ void main() {
       await tester.pumpAndSettle();
       expect(newValue, true);
     });
+  });
+
+  group('Semantics', () {
+    for (final value in [true, false]) {
+      testWidgets('DebugRowSwitchItem is announced as one switch with value: $value', (tester) async {
+        bool? newValue;
+        final widget = DebugRowSwitchItem(
+          title: 'Title',
+          subTitle: 'SubTitle',
+          value: value,
+          onChanged: (value) {
+            newValue = value;
+          },
+        );
+
+        await TestUtil.loadWidgetWithText(tester, widget);
+
+        // Nodes merged into their parent are not reachable by a screen reader.
+        final tappableNodes = find.semantics.byPredicate(
+          (node) => !node.isMergedIntoParent && node.getSemanticsData().hasAction(SemanticsAction.tap),
+        );
+        expect(tappableNodes, findsOne);
+        expect(
+          tappableNodes.evaluate().single,
+          containsSemantics(
+            label: 'Title\nSubTitle',
+            hasToggledState: true,
+            isToggled: value,
+            hasTapAction: true,
+          ),
+        );
+
+        tester.semantics.tap(tappableNodes);
+        await tester.pumpAndSettle();
+        expect(newValue, !value);
+      });
+    }
   });
 }

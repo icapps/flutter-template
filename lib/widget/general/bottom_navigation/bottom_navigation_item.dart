@@ -67,13 +67,14 @@ class BottomNavigationItem extends StatelessWidget {
         child: DataProviderWidget(
           childBuilderLocalization: (context, localization) => Semantics(
             button: true,
-            label: 'Bottom navigation item ${localization.getTranslation(labelKey)}',
+            selected: isSelected,
+            label: localization.semanticBottomNavigationItem(localization.getTranslation(labelKey)),
             child: GestureDetector(
               onTap: onTap,
               child: Container(
                 color: Colors.transparent,
                 height: _itemHeight,
-                child: child,
+                child: ExcludeSemantics(child: child),
               ),
             ),
           ),
@@ -92,6 +93,7 @@ class BottomNavigationItem extends StatelessWidget {
               child: ClipOval(
                 child: Semantics(
                   button: true,
+                  selected: isSelected,
                   label: localization.semanticBottomNavigationItem(localization.getTranslation(labelKey)),
                   child: SizedBox(
                     height: 128,
@@ -99,7 +101,7 @@ class BottomNavigationItem extends StatelessWidget {
                       color: Colors.transparent,
                       child: InkWell(
                         onTap: onTap,
-                        child: child,
+                        child: ExcludeSemantics(child: child),
                       ),
                     ),
                   ),

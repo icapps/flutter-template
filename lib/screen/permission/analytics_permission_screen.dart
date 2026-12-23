@@ -28,14 +28,11 @@ class AnalyticsPermissionScreen extends StatelessWidget {
                   const Spacer(),
                   Expanded(
                     flex: 5,
-                    child: Semantics(
-                      label: localization.semanticAnalyticsScreenImage,
-                      image: true,
-                      child: SvgPicture.asset(
-                        ThemeAssets.analyticsImage,
-                        alignment: Alignment.center,
-                        fit: BoxFit.scaleDown,
-                      ),
+                    child: SvgPicture.asset(
+                      ThemeAssets.analyticsImage,
+                      semanticsLabel: localization.semanticAnalyticsScreenImage,
+                      alignment: Alignment.center,
+                      fit: BoxFit.scaleDown,
                     ),
                   ),
                   const Spacer(),

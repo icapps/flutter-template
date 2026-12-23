@@ -1,5 +1,7 @@
+import 'package:flutter/semantics.dart';
 import 'package:flutter_template/di/injectable.dart';
 import 'package:flutter_template/screen/permission/analytics_permission_screen.dart';
+import 'package:flutter_template/util/locale/localization_keys.dart';
 import 'package:flutter_template/viewmodel/permission/analytics_permission_viewmodel.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mockito/annotations.dart';
@@ -34,6 +36,16 @@ void main() {
     final testWidget = await TestUtil.loadScreen(tester, sut);
 
     await TestUtil.takeScreenshotForAllSizes(tester, testWidget, 'analytics_permission_screen_initial_state_dark_mode');
+  });
+
+  testWidgets('Test analyticsPermissionScreen announces the image once', (tester) async {
+    await TestUtil.loadScreen(tester, const AnalyticsPermissionScreen());
+
+    expect(find.semantics.byFlag(SemanticsFlag.isImage), findsOne);
+    expect(
+      tester.getSemantics(find.bySemanticsLabel(LocalizationKeys.semanticAnalyticsScreenImage)),
+      containsSemantics(label: LocalizationKeys.semanticAnalyticsScreenImage, isImage: true),
+    );
   });
 }
 
