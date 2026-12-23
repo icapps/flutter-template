@@ -30,11 +30,12 @@ ONE_PASSWORD_VAULT = 'Certificates'
 ONE_PASSWORD_FIREBASE_DOCUMENT = 'FlutterTemplateFirebaseUploadCredentials'
 ONE_PASSWORD_PLAY_STORE_DOCUMENT = 'FlutterTemplateGooglePlayUploadCredentials'
 
+# The names are the same as PROVISIONING_PROFILE_SPECIFIER in ios/Configuration/<flavor>.xcconfig.
 PROVISIONING_PROFILES = {
-  'com.icapps.fluttertemplate.dev' => 'Flutter Template Debug',
+  'com.icapps.fluttertemplate.dev' => 'Flutter Template Dev',
   'com.icapps.fluttertemplate.alpha' => 'Flutter Template Alpha',
   'com.icapps.fluttertemplate.beta' => 'Flutter Template Beta',
-  'com.icapps.fluttertemplate' => 'Flutter Template Production'
+  'com.icapps.fluttertemplate' => 'Flutter Template'
 }
 
 # The build number of a new Jenkins job starts at 1. Raise this when the stores already have higher build numbers.
