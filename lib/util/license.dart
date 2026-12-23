@@ -1166,7 +1166,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ''',
-        version: r'1.1.0',
+        version: r'^2.0.0',
         homepage: r'https://github.com/icapps/log_to_secure_file',
         repository: null,
       ),

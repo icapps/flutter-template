@@ -567,12 +567,11 @@ packages:
   flutter_secure_file_storage:
     dependency: transitive
     description:
-      path: "."
-      ref: "feature/swift-package-manager"
-      resolved-ref: "8faa6a8078302829930f686c6834e6f0392733ec"
-      url: "https://github.com/robbe-jansens-icapps/flutter_secure_file_storage.git"
-    source: git
-    version: "1.3.0"
+      name: flutter_secure_file_storage
+      sha256: "94f90d9ee202f76de56620b5c5f8f5e840e8b354caa12ad0149c531d18e28300"
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.0.0"
   flutter_secure_storage:
     dependency: "direct main"
     description:
@@ -890,12 +889,11 @@ packages:
   log_to_secure_file:
     dependency: "direct main"
     description:
-      path: "."
-      ref: "6f47b219c2a9202f1e7377bb9f85363ef8a69ab4"
-      resolved-ref: "6f47b219c2a9202f1e7377bb9f85363ef8a69ab4"
-      url: "https://github.com/robbe-jansens-icapps/log_to_secure_file.git"
-    source: git
-    version: "1.1.0"
+      name: log_to_secure_file
+      sha256: df83406d8857b4e6135a324781ac5055285aeaa228e1b756a7725458d2a032dd
+      url: "https://pub.dev"
+    source: hosted
+    version: "2.0.0"
   logger:
     dependency: transitive
     description:

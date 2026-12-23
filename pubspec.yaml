@@ -39,10 +39,7 @@ dependencies:
   injectable: ^3.0.0
   intl: ^0.20.3
   json_annotation: ^4.12.0
-  log_to_secure_file:
-    git:
-      url: https://github.com/robbe-jansens-icapps/log_to_secure_file.git
-      ref: 6f47b219c2a9202f1e7377bb9f85363ef8a69ab4
+  log_to_secure_file: ^2.0.0
   material_ui: ^1.14.0
   niddler_dart: ^1.6.0
   path: ^1.9.1
