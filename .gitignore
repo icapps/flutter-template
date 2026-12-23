@@ -83,7 +83,7 @@ pubspec_overrides.yaml
 
 # Test Coverage
 /coverage/lcov.info
-/coverage/coverage.xml
+/coverage/diff-coverage.info
 /coverage/html/**
 
 # Test Golden files
@@ -94,7 +94,16 @@ pubspec_overrides.yaml
 
 #Fastlane
 Gemfile.lock
+fastlane/report.xml
+AndroidSymbols.zip
+iOSSymbols.zip
+
+# Downloaded from 1Password
+**credentials.json
+**google_playstore_api.json
 
 # Fvm
 .fvm/
+
+# Generated before the tests, so the coverage counts the files that no test imports
 /test/coverage_helper_test.dart

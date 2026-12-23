@@ -1,0 +1,12 @@
+name: Setup
+description: Installs the Flutter version of .fvmrc and the packages
+
+runs:
+  using: composite
+  steps:
+    - uses: subosito/flutter-action@v2
+      with:
+        channel: stable
+        cache: true
+    - run: ./tool/install_fvm.sh
+      shell: bash

@@ -1,36 +1,17 @@
 #!/bin/bash
+# Installs fvm, the Flutter version of .fvmrc, and the packages.
+set -e
+cd "$(dirname "$0")/.."
 
-regex='"flutter": "(.*)"'
-version=""
-
-flutter pub global activate fvm
-fvmFlutterConfig=`cat .fvmrc`
-
-if [[ $fvmFlutterConfig =~ $regex ]]; then
-  version="${BASH_REMATCH[1]}"
-  echo "Flutter version: $version"
+if command -v fvm > /dev/null; then
+  echo "fvm is already installed"
+elif command -v flutter > /dev/null; then
+  flutter pub global activate fvm
+else
+  dart pub global activate fvm
 fi
 
-if [ "$version" == "" ]; then
-  echo "fvm flutter version could be fetched"
-  exit -1;
-fi
-
-echo "Removing the old flutter sdk reference"
-rm .fvm/flutter_sdk
-
-echo "fvm --version"
 fvm --version
-
-echo "fvm install $version"
-fvm install $version
-
-if [ "$version" == "stable" ] || [ "$version" == "beta" ] || [ "$version" == "dev" ] || [ "$version" == "master" ]; then
-    echo "fvm flutter upgrade $version"
-fi
-
-echo "fvm use $version"
-fvm use $version
-
-echo "fvm flutter pub get"
+fvm install --skip-pub-get
+fvm use --skip-pub-get --force
 fvm flutter pub get

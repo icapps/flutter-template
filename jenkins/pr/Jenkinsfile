@@ -1,0 +1,65 @@
+git_repository = '{gitRepository}'
+git_credentials = '{jenkinsCredentialsId}'
+git_source_branch = "${BITBUCKET_SOURCE_BRANCH}"
+git_target_branch = "${BITBUCKET_TARGET_BRANCH}"
+
+pipeline {
+    agent {
+        label 'pr'
+    }
+    options {
+        skipDefaultCheckout(true)
+    }
+    stages {
+        stage('Initialize') {
+            steps {
+                bitbucketStatusNotify(buildState: 'INPROGRESS')
+                git branch: git_source_branch, credentialsId: git_credentials, url: git_repository
+            }
+        }
+        stage('Testing') {
+            steps {
+                sh 'fastlane pr'
+            }
+        }
+        stage('Extract Diff Coverage') {
+            steps {
+                withEnv(["TARGET=${git_target_branch}"]) {
+                    sh './coverage/diff_coverage.sh "origin/$TARGET"'
+                }
+            }
+        }
+    }
+    post {
+        success {
+            bitbucketStatusNotify(buildState: 'SUCCESSFUL')
+        }
+        unsuccessful {
+            bitbucketStatusNotify(buildState: 'FAILED')
+        }
+        always {
+            script {
+                if (fileExists('coverage/lcov.info')) {
+                    recordCoverage(
+                        tools: [[parser: 'LCOV', pattern: 'coverage/lcov.info']],
+                        id: 'coverage',
+                        name: 'Coverage',
+                        qualityGates: []
+                    )
+                }
+                if (fileExists('coverage/diff-coverage.info')) {
+                    recordCoverage(
+                        tools: [[parser: 'LCOV', pattern: 'coverage/diff-coverage.info']],
+                        id: 'diff-coverage',
+                        name: 'Diff coverage',
+                        qualityGates: [
+                            [threshold: 80.0, metric: 'LINE', baseline: 'PROJECT'],
+                        ]
+                    )
+                } else {
+                    echo 'No changed lib files - skipping diff coverage quality gate'
+                }
+            }
+        }
+    }
+}

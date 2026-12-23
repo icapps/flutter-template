@@ -1,0 +1,62 @@
+git_repository = '{gitRepository}'
+git_credentials = '{jenkinsCredentialsId}'
+
+xcode_version = 'Xcode27.2'
+
+pipeline {
+    agent none
+    parameters {
+        booleanParam name: 'alpha', defaultValue: true
+        booleanParam name: 'beta', defaultValue: true
+        booleanParam name: 'prod', defaultValue: false
+        booleanParam name: 'android', defaultValue: true
+        booleanParam name: 'ios', defaultValue: true
+        gitParameter branchFilter: 'origin/(.*)', defaultValue: 'develop', name: 'branch', type: 'PT_BRANCH', selectedValue: 'DEFAULT', sortMode: 'ASCENDING_SMART', listSize: '0'
+    }
+    stages {
+        stage('Build') {
+            steps {
+                script {
+                    def environments = []
+                    // Determine which build tasks to create based on parameters
+                    if (params.alpha) environments << 'alpha'
+                    if (params.beta) environments << 'beta'
+                    if (params.prod) environments << 'prod'
+
+                    def buildTasks = environments.collectEntries { env ->
+                        ["${env}" : generateBuildTask(env)]
+                    }
+                    // Start parallel execution of build tasks
+                    parallel buildTasks
+                }
+            }
+        }
+    }
+}
+
+def generateBuildTask(env) {
+    return {
+        node(xcode_version) {
+            if (params.android) {
+                stage("Android ${env}") {
+                    timeout(time: 90, unit: 'MINUTES') {
+                        cleanWs()
+                        git branch: params.branch, credentialsId: git_credentials, url: git_repository
+                        sh "fastlane ${env}_android"
+                        archiveArtifacts artifacts: '**/mapping.txt, build/app/outputs/flutter-apk/*.apk, build/app/outputs/bundle/**/*.aab, AndroidSymbols.zip', allowEmptyArchive: true
+                    }
+                }
+            }
+            if (params.ios) {
+                stage("iOS ${env}") {
+                    timeout(time: 90, unit: 'MINUTES') {
+                        cleanWs()
+                        git branch: params.branch, credentialsId: git_credentials, url: git_repository
+                        sh "fastlane ${env}_ios"
+                        archiveArtifacts artifacts: '*.ipa, *.dSYM.zip, iOSSymbols.zip', allowEmptyArchive: true
+                    }
+                }
+            }
+        }
+    }
+}
