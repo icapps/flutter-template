@@ -43,10 +43,15 @@ Iterable<File> projectFiles([Directory? directory]) sync* {
     final path = entity.path.replaceFirst('./', '');
     if (entity is File) {
       yield File(path);
-    } else if (entity is Directory && path != 'widgetbook' && path != 'tool/setup' && !_ignoredFolders.contains(path.split('/').last)) {
+    } else if (entity is Directory && !_isIgnored(path)) {
       yield* projectFiles(Directory(path));
     }
   }
+}
+
+bool _isIgnored(String path) {
+  if (path == 'jenkins/build') return false;
+  return path == 'widgetbook' || path == 'tool/setup' || _ignoredFolders.contains(path.split('/').last);
 }
 
 /// The content of a text file, or null for an image or a font.
