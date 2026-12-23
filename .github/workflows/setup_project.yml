@@ -25,6 +25,9 @@ jobs:
       - run: ./tool/format.sh --check
       - run: fvm flutter analyze
       - run: fvm flutter test
+      # The setup removes .github, and GitHub needs this action again to finish the job
+      - if: always()
+        run: git checkout -- .github/actions
 
   without_tests:
     runs-on: ubuntu-latest
@@ -40,3 +43,6 @@ jobs:
       - run: ./tool/format.sh --check
       - run: fvm flutter analyze
       - run: fvm flutter build apk --debug --flavor dev -t lib/main.dart
+      # The setup removes .github, and GitHub needs this action again to finish the job
+      - if: always()
+        run: git checkout -- .github/actions
