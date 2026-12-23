@@ -86,7 +86,10 @@ class FlutterTemplateButton extends StatelessWidget {
               child: AnimatedDefaultTextStyle(
                 style: isEnabled ? _enabledTextStyle(theme) : _disabledTextStyle(theme),
                 duration: ThemeDurations.shortAnimationDuration,
-                child: Text(text),
+                child: Semantics(
+                  enabled: isEnabled,
+                  child: Text(text),
+                ),
               ),
             ),
           ],

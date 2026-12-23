@@ -17,21 +17,24 @@ class FlutterTemplateCheckBox extends StatelessWidget {
   Widget build(BuildContext context) {
     if (context.isIOSTheme) {
       return DataProviderWidget(
-        childBuilderTheme: (context, theme) => GestureDetector(
-          onTap: () => onChanged(!value),
-          child: Container(
-            color: Colors.transparent,
-            height: 48,
-            width: 48,
-            child: value
-                ? Center(
-                    child: Icon(
-                      IcappsIcons.checkmark,
-                      color: theme.accentThink,
-                      size: 24,
-                    ),
-                  )
-                : Container(),
+        childBuilderTheme: (context, theme) => Semantics(
+          checked: value,
+          child: GestureDetector(
+            onTap: () => onChanged(!value),
+            child: Container(
+              color: Colors.transparent,
+              height: 48,
+              width: 48,
+              child: value
+                  ? Center(
+                      child: Icon(
+                        IcappsIcons.checkmark,
+                        color: theme.accentThink,
+                        size: 24,
+                      ),
+                    )
+                  : Container(),
+            ),
           ),
         ),
       );

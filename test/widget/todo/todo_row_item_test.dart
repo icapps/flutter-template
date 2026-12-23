@@ -1,3 +1,5 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter_template/widget/todo/todo_row_item.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -58,5 +60,40 @@ void main() {
       await tester.pumpAndSettle();
       expect(newValue, true);
     });
+  });
+
+  group('Semantics', () {
+    for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
+      for (final value in [true, false]) {
+        testWidgets('TodoRowItem is announced as one checkbox on ${platform.name} with value: $value', (tester) async {
+          bool? newValue;
+          final sut = Theme(
+            data: ThemeData(platform: platform),
+            child: TodoRowItem(
+              title: 'Title',
+              value: value,
+              onChanged: (value) {
+                newValue = value;
+              },
+            ),
+          );
+          await TestUtil.loadWidgetWithText(tester, sut);
+
+          // Nodes merged into their parent are not reachable by a screen reader.
+          final tappableNodes = find.semantics.byPredicate(
+            (node) => !node.isMergedIntoParent && node.getSemanticsData().hasAction(SemanticsAction.tap),
+          );
+          expect(tappableNodes, findsOne);
+          expect(
+            tappableNodes.evaluate().single,
+            containsSemantics(label: 'Title', hasCheckedState: true, isChecked: value, hasTapAction: true),
+          );
+
+          tester.semantics.tap(tappableNodes);
+          await tester.pumpAndSettle();
+          expect(newValue, !value);
+        });
+      }
+    }
   });
 }

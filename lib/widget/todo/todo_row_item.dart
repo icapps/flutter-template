@@ -18,27 +18,29 @@ class TodoRowItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DataProviderWidget(
-      childBuilderTheme: (context, theme) => GestureDetector(
-        onTap: () => onChanged(!value),
-        child: Container(
-          color: Colors.transparent,
-          padding: const EdgeInsets.symmetric(
-            horizontal: 16,
-            vertical: 8,
-          ),
-          child: Row(
-            children: [
-              Expanded(
-                child: Text(
-                  title,
-                  style: theme.bodyNeutralDefault.paragraphM,
+      childBuilderTheme: (context, theme) => MergeSemantics(
+        child: GestureDetector(
+          onTap: () => onChanged(!value),
+          child: Container(
+            color: Colors.transparent,
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16,
+              vertical: 8,
+            ),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    title,
+                    style: theme.bodyNeutralDefault.paragraphM,
+                  ),
                 ),
-              ),
-              FlutterTemplateCheckBox(
-                value: value,
-                onChanged: onChanged,
-              ),
-            ],
+                FlutterTemplateCheckBox(
+                  value: value,
+                  onChanged: onChanged,
+                ),
+              ],
+            ),
           ),
         ),
       ),

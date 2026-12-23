@@ -62,4 +62,22 @@ void main() {
       expect(clicked, true);
     });
   });
+
+  group('Semantics', () {
+    for (final selected in [true, false]) {
+      testWidgets('SelectorItem announces selected: $selected', (tester) async {
+        final widget = SelectorItem(
+          title: 'Title',
+          selected: selected,
+          onClick: () {},
+        );
+
+        await TestUtil.loadWidgetWithText(tester, widget);
+        expect(
+          tester.getSemantics(find.bySemanticsLabel('Title')),
+          containsSemantics(label: 'Title', isButton: true, hasSelectedState: true, isSelected: selected, hasTapAction: true),
+        );
+      });
+    }
+  });
 }
