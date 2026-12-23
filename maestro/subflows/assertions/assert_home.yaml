@@ -1,0 +1,8 @@
+appId: ${APP_ID}
+---
+- extendedWaitUntil:
+    visible:
+      text: "Bottom navigation item Todo"
+      selected: true
+    timeout: 30000
+- assertVisible: "Bottom navigation item Settings"

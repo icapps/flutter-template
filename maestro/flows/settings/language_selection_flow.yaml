@@ -1,0 +1,40 @@
+appId: ${APP_ID}
+name: Language selection
+tags:
+  - settings
+---
+- runFlow: ../../subflows/auth/ensure_authenticated_home.yaml
+- tapOn: "Bottom navigation item Settings"
+- runFlow: ../../subflows/assertions/assert_settings.yaml
+
+# Switch to Dutch
+- tapOn: ".*Select your language.*"
+- extendedWaitUntil:
+    visible: "Nederlands"
+    timeout: 10000
+- assertVisible: "System default"
+- assertVisible: "English"
+- tapOn: "Nederlands"
+- extendedWaitUntil:
+    visible: ".*Selecteer uw taal.*"
+    timeout: 10000
+- assertVisible: "Navigatie-item Instellingen"
+
+# The choice survives a relaunch
+- stopApp
+- launchApp
+- extendedWaitUntil:
+    visible: "Navigatie-item Todo"
+    timeout: 30000
+
+# And back to English
+- tapOn: "Navigatie-item Instellingen"
+- extendedWaitUntil:
+    visible: ".*Selecteer uw taal.*"
+    timeout: 10000
+- tapOn: ".*Selecteer uw taal.*"
+- extendedWaitUntil:
+    visible: "English"
+    timeout: 10000
+- tapOn: "English"
+- runFlow: ../../subflows/assertions/assert_settings.yaml

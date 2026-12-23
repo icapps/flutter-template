@@ -105,5 +105,10 @@ iOSSymbols.zip
 # Fvm
 .fvm/
 
+# Maestro
+/maestro/tools/
+/maestro/output/
+/maestro/junit.xml
+
 # Generated before the tests, so the coverage counts the files that no test imports
 /test/coverage_helper_test.dart

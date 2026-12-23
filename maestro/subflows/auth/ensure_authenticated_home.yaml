@@ -1,0 +1,27 @@
+appId: ${APP_ID}
+# The template accepts any text. Pass a real account with -e once the project has a backend.
+env:
+  EMAIL: ${EMAIL || "e2e@example.com"}
+  PASSWORD: ${PASSWORD || "maestro"}
+---
+# Starts clean, so a flow never depends on what an earlier flow left behind
+- runFlow: ../launch/clean_launch_to_login.yaml
+- tapOn: "Email"
+- inputText: ${EMAIL}
+- runFlow: ../common/hide_keyboard.yaml
+- tapOn: "Password"
+- inputText: ${PASSWORD}
+- runFlow: ../common/hide_keyboard.yaml
+# The title of the screen is also "Login"
+- tapOn:
+    text: "Login"
+    below: "Just fill in some text.*"
+# Google offers to save the password. Close it: "Not now" becomes "Never" after the first time, which blocks the app for good.
+# On iOS, disable_password_saving.sh turns this off.
+- runFlow:
+    when:
+      platform: Android
+      visible: "Save password.*"
+    commands:
+      - tapOn: "Close"
+- runFlow: ../assertions/assert_home.yaml

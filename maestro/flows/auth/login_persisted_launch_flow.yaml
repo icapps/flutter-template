@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+name: Login survives a relaunch
+tags:
+  - smoke
+  - auth
+---
+- runFlow: ../../subflows/auth/ensure_authenticated_home.yaml
+- stopApp
+- launchApp
+- runFlow: ../../subflows/assertions/assert_home.yaml
+- assertNotVisible: "Just fill in some text.*"

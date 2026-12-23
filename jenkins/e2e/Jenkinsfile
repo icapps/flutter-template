@@ -1,0 +1,86 @@
+git_repository = '{gitRepository}'
+maestro_tools_repository = '{maestroToolsRepository}'
+git_credentials = '{jenkinsCredentialsId}'
+
+xcode_version = 'Xcode27.2'
+
+bundle_id = 'com.icapps.fluttertemplate.dev'
+bundle_path = 'build/ios/iphonesimulator/Runner.app'
+
+pipeline {
+    agent {
+        label xcode_version
+    }
+    parameters {
+        gitParameter branchFilter: 'origin/(.*)', defaultValue: 'develop', name: 'branch', type: 'PT_BRANCH', selectedValue: 'DEFAULT', sortMode: 'ASCENDING_SMART', listSize: '0'
+    }
+    stages {
+        stage('Git') {
+            steps {
+                script {
+                    cleanWs()
+                    git branch: params.branch, credentialsId: git_credentials, url: git_repository
+                    dir('maestro/tools') {
+                        git branch: 'master', credentialsId: git_credentials, url: maestro_tools_repository
+                    }
+                }
+            }
+        }
+        stage('Build') {
+            steps {
+                sh 'fastlane e2e_build_ios'
+            }
+        }
+        stage('Prepare Simulator') {
+            steps {
+                script {
+                    def step = load 'maestro/tools/prepare_simulator.groovy'
+                    simulator_udid = step.prepareSimulator()
+                }
+                sh "maestro/disable_password_saving.sh ${simulator_udid}"
+            }
+        }
+        stage('Install') {
+            steps {
+                script {
+                    def step = load 'maestro/tools/install_app.groovy'
+                    step.installApp(
+                        simulator_udid: simulator_udid,
+                        bundle_id: bundle_id,
+                        app_path: bundle_path
+                    )
+                }
+            }
+        }
+        stage('Test') {
+            steps {
+                sh """
+                    maestro test maestro \
+                        --device ${simulator_udid} \
+                        --format junit \
+                        --output maestro/junit.xml \
+                        -e APP_ID=${bundle_id}
+                """
+            }
+        }
+    }
+    post {
+        always {
+            script {
+                if (fileExists('maestro/tools/cleanup.groovy')) {
+                    def cleanStep = load 'maestro/tools/cleanup.groovy'
+                    cleanStep.cleanup()
+                }
+            }
+            junit(
+                allowEmptyResults: true,
+                testResults: 'maestro/junit.xml'
+            )
+            archiveArtifacts(
+                artifacts: 'maestro/output/tests/**',
+                allowEmptyArchive: true,
+                fingerprint: false
+            )
+        }
+    }
+}
