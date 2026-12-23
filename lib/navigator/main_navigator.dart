@@ -1,16 +1,17 @@
 import 'package:drift/drift.dart';
 import 'package:drift_db_viewer/drift_db_viewer.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter_navigation_generator_annotations/flutter_navigation_generator_annotations.dart';
 import 'package:flutter_template/model/snackbar/snackbar_data.dart';
+import 'package:flutter_template/navigator/app_page_route.dart';
 import 'package:flutter_template/navigator/main_navigator.navigator.dart';
 import 'package:flutter_template/util/env/flavor_config.dart';
 import 'package:flutter_template/util/snackbar/error_util.dart';
 import 'package:flutter_template/util/snackbar/snackbar_util.dart';
 import 'package:injectable/injectable.dart';
+import 'package:material_ui/material_ui.dart';
 
 @lazySingleton
-@flutterNavigator
+@FlutterNavigator(pageType: AppPageRoute)
 class MainNavigator with BaseNavigator {
   late final _navigator = navigatorKey.currentState!;
   final ErrorUtil _errorUtil;

@@ -10,6 +10,7 @@
 // **************************************************************************
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+
 import 'package:flutter_template/widgetbook/widgetbook_widgets/use_cases.dart'
     as _flutter_template_widgetbook_widgetbook_widgets_use_cases;
 import 'package:widgetbook/widgetbook.dart' as _widgetbook;
@@ -18,24 +19,29 @@ final directories = <_widgetbook.WidgetbookNode>[
   _widgetbook.WidgetbookFolder(
     name: 'widget',
     children: [
-      _widgetbook.WidgetbookLeafComponent(
+      _widgetbook.WidgetbookComponent(
         name: 'Icon',
-        useCase: _widgetbook.WidgetbookUseCase(
-          name: 'Default',
-          builder:
-              _flutter_template_widgetbook_widgetbook_widgets_use_cases.icons,
-        ),
+        useCases: [
+          _widgetbook.WidgetbookUseCase(
+            name: 'Default',
+            builder:
+                _flutter_template_widgetbook_widgetbook_widgets_use_cases.icons,
+          ),
+        ],
       ),
       _widgetbook.WidgetbookFolder(
         name: 'library',
         children: [
-          _widgetbook.WidgetbookLeafComponent(
+          _widgetbook.WidgetbookComponent(
             name: 'FlutterTemplateBackButton',
-            useCase: _widgetbook.WidgetbookUseCase(
-              name: 'Default',
-              builder: _flutter_template_widgetbook_widgetbook_widgets_use_cases
-                  .backButton,
-            ),
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Default',
+                builder:
+                    _flutter_template_widgetbook_widgetbook_widgets_use_cases
+                        .backButton,
+              ),
+            ],
           ),
           _widgetbook.WidgetbookComponent(
             name: 'FlutterTemplateButton',
@@ -54,32 +60,41 @@ final directories = <_widgetbook.WidgetbookNode>[
               ),
             ],
           ),
-          _widgetbook.WidgetbookLeafComponent(
+          _widgetbook.WidgetbookComponent(
             name: 'FlutterTemplateCheckBox',
-            useCase: _widgetbook.WidgetbookUseCase(
-              name: 'Default',
-              builder: _flutter_template_widgetbook_widgetbook_widgets_use_cases
-                  .checkBox,
-            ),
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Default',
+                builder:
+                    _flutter_template_widgetbook_widgetbook_widgets_use_cases
+                        .checkBox,
+              ),
+            ],
           ),
-          _widgetbook.WidgetbookLeafComponent(
+          _widgetbook.WidgetbookComponent(
             name: 'FlutterTemplateProgressIndicator',
-            useCase: _widgetbook.WidgetbookUseCase(
-              name: 'Default',
-              builder: _flutter_template_widgetbook_widgetbook_widgets_use_cases
-                  .progressIndicator,
-            ),
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Default',
+                builder:
+                    _flutter_template_widgetbook_widgetbook_widgets_use_cases
+                        .progressIndicator,
+              ),
+            ],
           ),
-          _widgetbook.WidgetbookLeafComponent(
+          _widgetbook.WidgetbookComponent(
             name: 'FlutterTemplateSwitch',
-            useCase: _widgetbook.WidgetbookUseCase(
-              name: 'Default',
-              builder: _flutter_template_widgetbook_widgetbook_widgets_use_cases
-                  .switchWidget,
-            ),
+            useCases: [
+              _widgetbook.WidgetbookUseCase(
+                name: 'Default',
+                builder:
+                    _flutter_template_widgetbook_widgetbook_widgets_use_cases
+                        .switchWidget,
+              ),
+            ],
           ),
         ],
       ),
     ],
-  )
+  ),
 ];

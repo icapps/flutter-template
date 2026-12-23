@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_template/styles/theme_colors.dart';
+import 'package:material_ui/material_ui.dart';
 
 class WidgetBookScreen extends StatelessWidget {
   final Widget child;

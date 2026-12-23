@@ -17,6 +17,10 @@ analyzer:
     - 'test/coverage_helper_test.dart'
     - 'tool/'
     - 'widgetbook/'
+    - 'build/**'
+    - 'android/**'
+    - 'ios/**'
+    - 'web/**'
 
 linter:
   rules:

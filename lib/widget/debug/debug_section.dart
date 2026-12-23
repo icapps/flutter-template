@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_template/widget/debug/debug_row_title.dart';
 import 'package:flutter_template/widget/provider/data_provider_widget.dart';
 import 'package:icapps_architecture/icapps_architecture.dart';
+import 'package:material_ui/material_ui.dart';
 
 class DebugSection extends StatelessWidget {
   final String title;

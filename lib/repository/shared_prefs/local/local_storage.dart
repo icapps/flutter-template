@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_template/repository/secure_storage/auth/auth_storage.dart';
 import 'package:flutter_template/util/extension/theme_mode_extension.dart';
 import 'package:icapps_architecture/icapps_architecture.dart';
 import 'package:injectable/injectable.dart';
+import 'package:material_ui/material_ui.dart';
 
 @lazySingleton
 abstract class LocalStorage {

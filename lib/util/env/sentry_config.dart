@@ -2,13 +2,16 @@ import 'package:flutter_template/util/env/flavor_config.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 
 final class SentryConfig {
+  // Sentry's default, stream, ignores Sentry.startTransaction, which SentryPerformanceLogger uses.
+  static const _traceLifecycle = SentryTraceLifecycle.static;
+
   static SentryFlutterOptions development(SentryFlutterOptions options) {
     options
       ..dsn = FlavorConfig.instance.values.dsn
       ..debug = true
-      ..enableLogs = true
       ..diagnosticLevel = SentryLevel.debug
       ..environment = FlavorConfig.instance.flavor.name
+      ..traceLifecycle = _traceLifecycle
       ..tracesSampleRate = 1.0;
     return options;
   }
@@ -17,7 +20,7 @@ final class SentryConfig {
     options
       ..dsn = FlavorConfig.instance.values.dsn
       ..debug = false
-      ..beforeSendLog = (event) {
+      ..beforeSendLog = (event, hint) {
         if (event.level == SentryLogLevel.debug || event.level == SentryLogLevel.info) {
           return null;
         }
@@ -25,6 +28,7 @@ final class SentryConfig {
       }
       ..diagnosticLevel = SentryLevel.error
       ..environment = FlavorConfig.instance.flavor.name
+      ..traceLifecycle = _traceLifecycle
       ..tracesSampleRate = 1.0;
     return options;
   }
@@ -33,7 +37,7 @@ final class SentryConfig {
     options
       ..dsn = FlavorConfig.instance.values.dsn
       ..debug = false
-      ..beforeSendLog = (event) {
+      ..beforeSendLog = (event, hint) {
         if (event.level == SentryLogLevel.debug || event.level == SentryLogLevel.info) {
           return null;
         }
@@ -41,6 +45,7 @@ final class SentryConfig {
       }
       ..diagnosticLevel = SentryLevel.error
       ..environment = FlavorConfig.instance.flavor.name
+      ..traceLifecycle = _traceLifecycle
       ..tracesSampleRate = 1.0;
     return options;
   }
@@ -49,7 +54,7 @@ final class SentryConfig {
     options
       ..dsn = FlavorConfig.instance.values.dsn
       ..debug = false
-      ..beforeSendLog = (event) {
+      ..beforeSendLog = (event, hint) {
         if (event.level == SentryLogLevel.debug || event.level == SentryLogLevel.info) {
           return null;
         }
@@ -57,6 +62,7 @@ final class SentryConfig {
       }
       ..diagnosticLevel = SentryLevel.error
       ..environment = FlavorConfig.instance.flavor.name
+      ..traceLifecycle = _traceLifecycle
       ..tracesSampleRate = 1.0;
     return options;
   }

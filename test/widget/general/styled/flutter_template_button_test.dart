@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_template/widget/library/flutter_template_button.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../util/test_util.dart';
 
@@ -185,7 +185,7 @@ void main() {
           await TestUtil.loadWidgetWithText(tester, sut);
           expect(
             tester.getSemantics(find.bySemanticsLabel('Text')),
-            containsSemantics(label: 'Text', isButton: true, hasEnabledState: true, isEnabled: isEnabled),
+            isSemantics(label: 'Text', isButton: true, hasEnabledState: true, isEnabled: isEnabled),
           );
         });
       }

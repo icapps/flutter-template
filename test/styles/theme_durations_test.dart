@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_template/styles/theme_durations.dart';
 import 'package:flutter_template/util/env/flavor_config.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   group('IsInTest', () {

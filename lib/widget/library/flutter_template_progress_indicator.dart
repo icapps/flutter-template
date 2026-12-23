@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_template/util/env/flavor_config.dart';
 import 'package:flutter_template/widget/provider/data_provider_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FlutterTemplateProgressIndicator extends StatelessWidget {
   final bool dark;

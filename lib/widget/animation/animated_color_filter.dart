@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_template/styles/theme_durations.dart';
+import 'package:material_ui/material_ui.dart';
 
 class AnimatedColorFilter extends StatelessWidget {
   final Color color;
@@ -16,7 +16,7 @@ class AnimatedColorFilter extends StatelessWidget {
     return TweenAnimationBuilder(
       tween: ColorTween(begin: Colors.white, end: color),
       duration: ThemeDurations.shortAnimationDuration,
-      builder: (_, color, __) => builder(context, color ?? Colors.transparent),
+      builder: (_, color, _) => builder(context, color ?? Colors.transparent),
     );
   }
 }

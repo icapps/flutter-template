@@ -75,7 +75,7 @@ void main() {
         await TestUtil.loadWidgetWithText(tester, widget);
         expect(
           tester.getSemantics(find.bySemanticsLabel('Title')),
-          containsSemantics(label: 'Title', isButton: true, hasSelectedState: true, isSelected: selected, hasTapAction: true),
+          isSemantics(label: 'Title', isButton: true, hasSelectedState: true, isSelected: selected, hasTapAction: true),
         );
       });
     }

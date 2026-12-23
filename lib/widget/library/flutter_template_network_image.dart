@@ -2,11 +2,11 @@ import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
 import 'package:flutter_template/di/injectable.dart';
 import 'package:flutter_template/util/cache/cache_controlling.dart';
 import 'package:flutter_template/util/env/flavor_config.dart';
 import 'package:flutter_template/util/logging/flutter_template_logger.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FlutterTemplateNetworkImage extends StatelessWidget {
   final String? url;

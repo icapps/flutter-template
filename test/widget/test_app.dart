@@ -1,11 +1,12 @@
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart' as sdk show GlobalMaterialLocalizations; // ignore: deprecated_member_use
+import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:flutter_template/di/injectable.dart';
 import 'package:flutter_template/styles/theme_data.dart';
 import 'package:flutter_template/util/locale/localization_delegate.dart';
 import 'package:flutter_template/util/locale/localization_fallback_cupertino_delegate.dart';
 import 'package:flutter_template/viewmodel/global/global_viewmodel.dart';
 import 'package:flutter_template/widget/provider/provider_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 class TestApp extends StatelessWidget {
   final Widget home;
@@ -31,6 +32,8 @@ class TestApp extends StatelessWidget {
             localeDelegate!,
           ],
           ...GlobalMaterialLocalizations.delegates,
+          // Packages still on the SDK's Material need its localizations.
+          ...sdk.GlobalMaterialLocalizations.delegates, // ignore: deprecated_member_use
           GlobalWidgetsLocalizations.delegate,
           FallbackCupertinoLocalisationsDelegate.delegate,
         ],

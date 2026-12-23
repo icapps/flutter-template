@@ -44,7 +44,7 @@ void main() {
     expect(find.semantics.byFlag(SemanticsFlag.isImage), findsOne);
     expect(
       tester.getSemantics(find.bySemanticsLabel(LocalizationKeys.semanticAnalyticsScreenImage)),
-      containsSemantics(label: LocalizationKeys.semanticAnalyticsScreenImage, isImage: true),
+      isSemantics(label: LocalizationKeys.semanticAnalyticsScreenImage, isImage: true),
     );
   });
 }

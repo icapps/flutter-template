@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart' as sdk show GlobalMaterialLocalizations; // ignore: deprecated_member_use
+import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:flutter_template/di/injectable.dart';
 import 'package:flutter_template/navigator/main_navigator.dart';
 import 'package:flutter_template/repository/logging/logging_repository.dart';
@@ -8,8 +8,10 @@ import 'package:flutter_template/styles/theme_data.dart';
 import 'package:flutter_template/util/locale/localization_fallback_cupertino_delegate.dart';
 import 'package:flutter_template/viewmodel/global/global_viewmodel.dart';
 import 'package:flutter_template/widget/general/flavor_banner.dart';
+import 'package:flutter_template/widget/general/sdk_material_theme.dart';
 import 'package:flutter_template/widget/general/text_scale_factor.dart';
 import 'package:flutter_template/widget/provider/provider_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -58,6 +60,8 @@ class InternalApp extends StatelessWidget {
         localizationsDelegates: [
           if (viewModel.localeDelegate != null) viewModel.localeDelegate!,
           ...GlobalMaterialLocalizations.delegates,
+          // Packages still on the SDK's Material need its localizations.
+          ...sdk.GlobalMaterialLocalizations.delegates, // ignore: deprecated_member_use
           GlobalWidgetsLocalizations.delegate,
           FallbackCupertinoLocalisationsDelegate.delegate,
         ],
@@ -70,9 +74,11 @@ class InternalApp extends StatelessWidget {
         onGenerateRoute: mainNavigator.onGenerateRoute,
         home: home,
         builder: home == null
-            ? (context, child) => FlavorBanner(
-                  child: TextScaleFactor(
-                    child: child ?? const SizedBox.shrink(),
+            ? (context, child) => SdkMaterialTheme(
+                  child: FlavorBanner(
+                    child: TextScaleFactor(
+                      child: child ?? const SizedBox.shrink(),
+                    ),
                   ),
                 )
             : null,

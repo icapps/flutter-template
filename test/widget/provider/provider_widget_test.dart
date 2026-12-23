@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_template/widget/provider/provider_widget.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../util/test_util.dart';
 
@@ -26,7 +26,7 @@ void main() {
   testWidgets('ProviderWidget should show childbuilder with viewmodel', (tester) async {
     final sut = ProviderWidget<TestViewModel>(
       create: () => TestViewModel(),
-      childBuilderWithViewModel: (context, item, _, __) => const Material(child: Text('Test')),
+      childBuilderWithViewModel: (context, item, _, _) => const Material(child: Text('Test')),
     );
 
     await TestUtil.loadWidgetWithText(tester, sut);
@@ -53,7 +53,7 @@ void main() {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             const Text('Hello'),
-            if (child != null) child,
+            ?child,
           ],
         ),
       ),

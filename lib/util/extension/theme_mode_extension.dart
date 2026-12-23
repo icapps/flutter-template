@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 extension ThemeModeExtension on ThemeMode {
   String get stringValue => switch (this) {

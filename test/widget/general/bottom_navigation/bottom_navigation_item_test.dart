@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_template/util/locale/localization_keys.dart';
 import 'package:flutter_template/widget/general/bottom_navigation/bottom_navigation_item.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:icapps_icons/icapps_icons.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../util/test_util.dart';
 
@@ -34,7 +34,7 @@ void main() {
           expect(find.semantics.byLabel(RegExp(LocalizationKeys.todoTitle)), findsNothing);
           expect(
             tester.getSemantics(find.bySemanticsLabel(LocalizationKeys.semanticBottomNavigationItem)),
-            containsSemantics(
+            isSemantics(
               label: LocalizationKeys.semanticBottomNavigationItem,
               isButton: true,
               isSelected: isSelected,

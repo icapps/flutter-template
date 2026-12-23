@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_template/architecture.dart';
 import 'package:flutter_template/di/injectable.dart';
 import 'package:flutter_template/styles/theme_data.dart';
@@ -6,6 +5,7 @@ import 'package:flutter_template/util/env/flavor_config.dart';
 import 'package:flutter_template/util/theme/theme_config.dart';
 import 'package:flutter_template/widgetbook/widgetbook.directories.g.dart';
 import 'package:icapps_architecture/icapps_architecture.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:widgetbook/widgetbook.dart';
 import 'package:widgetbook_annotation/widgetbook_annotation.dart' as widgetbook;
 

@@ -12,26 +12,39 @@ class $DbTodoTableTable extends DbTodoTable
   static const VerificationMeta _idMeta = const VerificationMeta('id');
   @override
   late final GeneratedColumn<int> id = GeneratedColumn<int>(
-      'id', aliasedName, false,
-      hasAutoIncrement: true,
-      type: DriftSqlType.int,
-      requiredDuringInsert: false,
-      defaultConstraints:
-          GeneratedColumn.constraintIsAlways('PRIMARY KEY AUTOINCREMENT'));
+    'id',
+    aliasedName,
+    false,
+    hasAutoIncrement: true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'PRIMARY KEY AUTOINCREMENT',
+    ),
+  );
   static const VerificationMeta _titleMeta = const VerificationMeta('title');
   @override
   late final GeneratedColumn<String> title = GeneratedColumn<String>(
-      'title', aliasedName, false,
-      type: DriftSqlType.string, requiredDuringInsert: true);
-  static const VerificationMeta _completedMeta =
-      const VerificationMeta('completed');
+    'title',
+    aliasedName,
+    false,
+    type: DriftSqlType.string,
+    requiredDuringInsert: true,
+  );
+  static const VerificationMeta _completedMeta = const VerificationMeta(
+    'completed',
+  );
   @override
   late final GeneratedColumn<bool> completed = GeneratedColumn<bool>(
-      'completed', aliasedName, false,
-      type: DriftSqlType.bool,
-      requiredDuringInsert: true,
-      defaultConstraints:
-          GeneratedColumn.constraintIsAlways('CHECK ("completed" IN (0, 1))'));
+    'completed',
+    aliasedName,
+    false,
+    type: DriftSqlType.bool,
+    requiredDuringInsert: true,
+    defaultConstraints: GeneratedColumn.constraintIsAlways(
+      'CHECK ("completed" IN (0, 1))',
+    ),
+  );
   @override
   List<GeneratedColumn> get $columns => [id, title, completed];
   @override
@@ -40,8 +53,10 @@ class $DbTodoTableTable extends DbTodoTable
   String get actualTableName => $name;
   static const String $name = 'db_todo_table';
   @override
-  VerificationContext validateIntegrity(Insertable<DbTodo> instance,
-      {bool isInserting = false}) {
+  VerificationContext validateIntegrity(
+    Insertable<DbTodo> instance, {
+    bool isInserting = false,
+  }) {
     final context = VerificationContext();
     final data = instance.toColumns(true);
     if (data.containsKey('id')) {
@@ -49,13 +64,17 @@ class $DbTodoTableTable extends DbTodoTable
     }
     if (data.containsKey('title')) {
       context.handle(
-          _titleMeta, title.isAcceptableOrUnknown(data['title']!, _titleMeta));
+        _titleMeta,
+        title.isAcceptableOrUnknown(data['title']!, _titleMeta),
+      );
     } else if (isInserting) {
       context.missing(_titleMeta);
     }
     if (data.containsKey('completed')) {
-      context.handle(_completedMeta,
-          completed.isAcceptableOrUnknown(data['completed']!, _completedMeta));
+      context.handle(
+        _completedMeta,
+        completed.isAcceptableOrUnknown(data['completed']!, _completedMeta),
+      );
     } else if (isInserting) {
       context.missing(_completedMeta);
     }
@@ -68,12 +87,18 @@ class $DbTodoTableTable extends DbTodoTable
   DbTodo map(Map<String, dynamic> data, {String? tablePrefix}) {
     final effectivePrefix = tablePrefix != null ? '$tablePrefix.' : '';
     return DbTodo(
-      id: attachedDatabase.typeMapping
-          .read(DriftSqlType.int, data['${effectivePrefix}id'])!,
-      title: attachedDatabase.typeMapping
-          .read(DriftSqlType.string, data['${effectivePrefix}title'])!,
-      completed: attachedDatabase.typeMapping
-          .read(DriftSqlType.bool, data['${effectivePrefix}completed'])!,
+      id: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}id'],
+      )!,
+      title: attachedDatabase.typeMapping.read(
+        DriftSqlType.string,
+        data['${effectivePrefix}title'],
+      )!,
+      completed: attachedDatabase.typeMapping.read(
+        DriftSqlType.bool,
+        data['${effectivePrefix}completed'],
+      )!,
     );
   }
 
@@ -87,8 +112,11 @@ class DbTodo extends DataClass implements Insertable<DbTodo> {
   final int id;
   final String title;
   final bool completed;
-  const DbTodo(
-      {required this.id, required this.title, required this.completed});
+  const DbTodo({
+    required this.id,
+    required this.title,
+    required this.completed,
+  });
   @override
   Map<String, Expression> toColumns(bool nullToAbsent) {
     final map = <String, Expression>{};
@@ -106,8 +134,10 @@ class DbTodo extends DataClass implements Insertable<DbTodo> {
     );
   }
 
-  factory DbTodo.fromJson(Map<String, dynamic> json,
-      {ValueSerializer? serializer}) {
+  factory DbTodo.fromJson(
+    Map<String, dynamic> json, {
+    ValueSerializer? serializer,
+  }) {
     serializer ??= driftRuntimeOptions.defaultSerializer;
     return DbTodo(
       id: serializer.fromJson<int>(json['id']),
@@ -126,10 +156,10 @@ class DbTodo extends DataClass implements Insertable<DbTodo> {
   }
 
   DbTodo copyWith({int? id, String? title, bool? completed}) => DbTodo(
-        id: id ?? this.id,
-        title: title ?? this.title,
-        completed: completed ?? this.completed,
-      );
+    id: id ?? this.id,
+    title: title ?? this.title,
+    completed: completed ?? this.completed,
+  );
   DbTodo copyWithCompanion(DbTodoTableCompanion data) {
     return DbTodo(
       id: data.id.present ? data.id.value : this.id,
@@ -172,8 +202,8 @@ class DbTodoTableCompanion extends UpdateCompanion<DbTodo> {
     this.id = const Value.absent(),
     required String title,
     required bool completed,
-  })  : title = Value(title),
-        completed = Value(completed);
+  }) : title = Value(title),
+       completed = Value(completed);
   static Insertable<DbTodo> custom({
     Expression<int>? id,
     Expression<String>? title,
@@ -186,8 +216,11 @@ class DbTodoTableCompanion extends UpdateCompanion<DbTodo> {
     });
   }
 
-  DbTodoTableCompanion copyWith(
-      {Value<int>? id, Value<String>? title, Value<bool>? completed}) {
+  DbTodoTableCompanion copyWith({
+    Value<int>? id,
+    Value<String>? title,
+    Value<bool>? completed,
+  }) {
     return DbTodoTableCompanion(
       id: id ?? this.id,
       title: title ?? this.title,
@@ -233,18 +266,18 @@ abstract class _$FlutterTemplateDatabase extends GeneratedDatabase {
   List<DatabaseSchemaEntity> get allSchemaEntities => [dbTodoTable];
 }
 
-typedef $$DbTodoTableTableCreateCompanionBuilder = DbTodoTableCompanion
-    Function({
-  Value<int> id,
-  required String title,
-  required bool completed,
-});
-typedef $$DbTodoTableTableUpdateCompanionBuilder = DbTodoTableCompanion
-    Function({
-  Value<int> id,
-  Value<String> title,
-  Value<bool> completed,
-});
+typedef $$DbTodoTableTableCreateCompanionBuilder =
+    DbTodoTableCompanion Function({
+      Value<int> id,
+      required String title,
+      required bool completed,
+    });
+typedef $$DbTodoTableTableUpdateCompanionBuilder =
+    DbTodoTableCompanion Function({
+      Value<int> id,
+      Value<String> title,
+      Value<bool> completed,
+    });
 
 class $$DbTodoTableTableFilterComposer
     extends Composer<_$FlutterTemplateDatabase, $DbTodoTableTable> {
@@ -256,13 +289,19 @@ class $$DbTodoTableTableFilterComposer
     super.$removeJoinBuilderFromRootComposer,
   });
   ColumnFilters<int> get id => $composableBuilder(
-      column: $table.id, builder: (column) => ColumnFilters(column));
+    column: $table.id,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<String> get title => $composableBuilder(
-      column: $table.title, builder: (column) => ColumnFilters(column));
+    column: $table.title,
+    builder: (column) => ColumnFilters(column),
+  );
 
   ColumnFilters<bool> get completed => $composableBuilder(
-      column: $table.completed, builder: (column) => ColumnFilters(column));
+    column: $table.completed,
+    builder: (column) => ColumnFilters(column),
+  );
 }
 
 class $$DbTodoTableTableOrderingComposer
@@ -275,13 +314,19 @@ class $$DbTodoTableTableOrderingComposer
     super.$removeJoinBuilderFromRootComposer,
   });
   ColumnOrderings<int> get id => $composableBuilder(
-      column: $table.id, builder: (column) => ColumnOrderings(column));
+    column: $table.id,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<String> get title => $composableBuilder(
-      column: $table.title, builder: (column) => ColumnOrderings(column));
+    column: $table.title,
+    builder: (column) => ColumnOrderings(column),
+  );
 
   ColumnOrderings<bool> get completed => $composableBuilder(
-      column: $table.completed, builder: (column) => ColumnOrderings(column));
+    column: $table.completed,
+    builder: (column) => ColumnOrderings(column),
+  );
 }
 
 class $$DbTodoTableTableAnnotationComposer
@@ -303,24 +348,33 @@ class $$DbTodoTableTableAnnotationComposer
       $composableBuilder(column: $table.completed, builder: (column) => column);
 }
 
-class $$DbTodoTableTableTableManager extends RootTableManager<
-    _$FlutterTemplateDatabase,
-    $DbTodoTableTable,
-    DbTodo,
-    $$DbTodoTableTableFilterComposer,
-    $$DbTodoTableTableOrderingComposer,
-    $$DbTodoTableTableAnnotationComposer,
-    $$DbTodoTableTableCreateCompanionBuilder,
-    $$DbTodoTableTableUpdateCompanionBuilder,
-    (
-      DbTodo,
-      BaseReferences<_$FlutterTemplateDatabase, $DbTodoTableTable, DbTodo>
-    ),
-    DbTodo,
-    PrefetchHooks Function()> {
+class $$DbTodoTableTableTableManager
+    extends
+        RootTableManager<
+          _$FlutterTemplateDatabase,
+          $DbTodoTableTable,
+          DbTodo,
+          $$DbTodoTableTableFilterComposer,
+          $$DbTodoTableTableOrderingComposer,
+          $$DbTodoTableTableAnnotationComposer,
+          $$DbTodoTableTableCreateCompanionBuilder,
+          $$DbTodoTableTableUpdateCompanionBuilder,
+          (
+            DbTodo,
+            BaseReferences<
+              _$FlutterTemplateDatabase,
+              $DbTodoTableTable,
+              DbTodo
+            >,
+          ),
+          DbTodo,
+          PrefetchHooks Function()
+        > {
   $$DbTodoTableTableTableManager(
-      _$FlutterTemplateDatabase db, $DbTodoTableTable table)
-      : super(TableManagerState(
+    _$FlutterTemplateDatabase db,
+    $DbTodoTableTable table,
+  ) : super(
+        TableManagerState(
           db: db,
           table: table,
           createFilteringComposer: () =>
@@ -329,48 +383,60 @@ class $$DbTodoTableTableTableManager extends RootTableManager<
               $$DbTodoTableTableOrderingComposer($db: db, $table: table),
           createComputedFieldComposer: () =>
               $$DbTodoTableTableAnnotationComposer($db: db, $table: table),
-          updateCompanionCallback: ({
-            Value<int> id = const Value.absent(),
-            Value<String> title = const Value.absent(),
-            Value<bool> completed = const Value.absent(),
-          }) =>
-              DbTodoTableCompanion(
-            id: id,
-            title: title,
-            completed: completed,
-          ),
-          createCompanionCallback: ({
-            Value<int> id = const Value.absent(),
-            required String title,
-            required bool completed,
-          }) =>
-              DbTodoTableCompanion.insert(
-            id: id,
-            title: title,
-            completed: completed,
-          ),
+          updateCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                Value<String> title = const Value.absent(),
+                Value<bool> completed = const Value.absent(),
+              }) => DbTodoTableCompanion(
+                id: id,
+                title: title,
+                completed: completed,
+              ),
+          createCompanionCallback:
+              ({
+                Value<int> id = const Value.absent(),
+                required String title,
+                required bool completed,
+              }) => DbTodoTableCompanion.insert(
+                id: id,
+                title: title,
+                completed: completed,
+              ),
           withReferenceMapper: (p0) => p0
-              .map((e) => (e.readTable(table), BaseReferences(db, table, e)))
+              .map(
+                (e) => (
+                  e.readTable<$DbTodoTableTable, DbTodo>(table),
+                  BaseReferences<
+                    _$FlutterTemplateDatabase,
+                    $DbTodoTableTable,
+                    DbTodo
+                  >(db, table, e),
+                ),
+              )
               .toList(),
           prefetchHooksCallback: null,
-        ));
+        ),
+      );
 }
 
-typedef $$DbTodoTableTableProcessedTableManager = ProcessedTableManager<
-    _$FlutterTemplateDatabase,
-    $DbTodoTableTable,
-    DbTodo,
-    $$DbTodoTableTableFilterComposer,
-    $$DbTodoTableTableOrderingComposer,
-    $$DbTodoTableTableAnnotationComposer,
-    $$DbTodoTableTableCreateCompanionBuilder,
-    $$DbTodoTableTableUpdateCompanionBuilder,
-    (
+typedef $$DbTodoTableTableProcessedTableManager =
+    ProcessedTableManager<
+      _$FlutterTemplateDatabase,
+      $DbTodoTableTable,
       DbTodo,
-      BaseReferences<_$FlutterTemplateDatabase, $DbTodoTableTable, DbTodo>
-    ),
-    DbTodo,
-    PrefetchHooks Function()>;
+      $$DbTodoTableTableFilterComposer,
+      $$DbTodoTableTableOrderingComposer,
+      $$DbTodoTableTableAnnotationComposer,
+      $$DbTodoTableTableCreateCompanionBuilder,
+      $$DbTodoTableTableUpdateCompanionBuilder,
+      (
+        DbTodo,
+        BaseReferences<_$FlutterTemplateDatabase, $DbTodoTableTable, DbTodo>,
+      ),
+      DbTodo,
+      PrefetchHooks Function()
+    >;
 
 class $FlutterTemplateDatabaseManager {
   final _$FlutterTemplateDatabase _db;

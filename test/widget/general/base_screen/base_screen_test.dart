@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_template/util/locale/localization_keys.dart';
 import 'package:flutter_template/widget/general/base_screen/base_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../../util/test_util.dart';
 
@@ -30,7 +30,7 @@ void main() {
 
     final tappableNodes = find.semantics.byAction(SemanticsAction.tap);
     expect(tappableNodes, findsOne);
-    expect(tappableNodes.evaluate().single, containsSemantics(label: LocalizationKeys.semanticBack, isButton: true));
+    expect(tappableNodes.evaluate().single, isSemantics(label: LocalizationKeys.semanticBack, isButton: true));
   });
 
   testWidgets('BaseScreen removes the focus when tapping outside the input field', (tester) async {
