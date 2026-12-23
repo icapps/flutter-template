@@ -20,37 +20,39 @@ class DebugRowSwitchItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return DataProviderWidget(childBuilderTheme: (context, theme) {
-      return TouchFeedBack(
-        onTapped: () => onChanged(!value),
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            children: [
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: theme.bodyNeutralDefault.paragraphM,
-                    ),
-                    if (subTitle != null)
+    return DataProviderWidget(
+      childBuilderTheme: (context, theme) => MergeSemantics(
+        child: TouchFeedBack(
+          onTapped: () => onChanged(!value),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
                       Text(
-                        subTitle!,
-                        style: theme.bodyNeutralDefault.paragraphS,
+                        title,
+                        style: theme.bodyNeutralDefault.paragraphM,
                       ),
-                  ],
+                      if (subTitle != null)
+                        Text(
+                          subTitle!,
+                          style: theme.bodyNeutralDefault.paragraphS,
+                        ),
+                    ],
+                  ),
                 ),
-              ),
-              FlutterTemplateSwitch(
-                value: value,
-                onChanged: onChanged,
-              )
-            ],
+                FlutterTemplateSwitch(
+                  value: value,
+                  onChanged: onChanged,
+                ),
+              ],
+            ),
           ),
         ),
-      );
-    });
+      ),
+    );
   }
 }

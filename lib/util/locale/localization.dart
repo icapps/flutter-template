@@ -421,6 +421,41 @@ class Localization {
   /// en:  **'Reset analytics permission'**
   String get debugPermissionResetAnalytics => _t(LocalizationKeys.debugPermissionResetAnalytics);
 
+  /// Translations:
+  ///
+  /// nl:  **'Analytics permissie'**
+  ///
+  /// en:  **'Analytics permission'**
+  String get semanticAnalyticsScreenImage => _t(LocalizationKeys.semanticAnalyticsScreenImage);
+
+  /// Translations:
+  ///
+  /// nl:  **'Download todo's'**
+  ///
+  /// en:  **'Download todos'**
+  String get semanticTodoListScreenDownloadAction => _t(LocalizationKeys.semanticTodoListScreenDownloadAction);
+
+  /// Translations:
+  ///
+  /// nl:  **'Voeg todo toe'**
+  ///
+  /// en:  **'Add todo'**
+  String get semanticTodoListScreenAddAction => _t(LocalizationKeys.semanticTodoListScreenAddAction);
+
+  /// Translations:
+  ///
+  /// nl:  **'Navigatie-item %1$s'**
+  ///
+  /// en:  **'Bottom navigation item %1$s'**
+  String semanticBottomNavigationItem(String arg1) => _t(LocalizationKeys.semanticBottomNavigationItem, args: <dynamic>[arg1]);
+
+  /// Translations:
+  ///
+  /// nl:  **'Terug'**
+  ///
+  /// en:  **'Back'**
+  String get semanticBack => _t(LocalizationKeys.semanticBack);
+
   String getTranslation(String key, {List<dynamic>? args}) => _t(key, args: args ?? <dynamic>[]);
 
 }

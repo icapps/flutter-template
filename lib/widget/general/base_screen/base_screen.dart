@@ -107,7 +107,8 @@ class BaseScreen extends StatelessWidget {
         child: Scaffold(
           backgroundColor: background ?? theme.level1,
           body: GestureDetector(
-            onTap: FocusManager.instance.primaryFocus?.unfocus,
+            onTap: () => FocusManager.instance.primaryFocus?.unfocus(),
+            excludeFromSemantics: true,
             child: SafeArea(
               top: !showHeader,
               bottom: hasBottomSafeSpace,

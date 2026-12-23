@@ -22,15 +22,18 @@ class TextActionItem extends StatelessWidget {
   Widget build(BuildContext context) {
     return DataProviderWidget(
       childBuilderTheme: (context, theme) => Center(
-        child: TouchFeedBack(
-          borderRadius: BorderRadius.circular(4),
-          onTapped: enabled ? onClick : null,
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-            child: AnimatedDefaultTextStyle(
-              style: style ?? theme.pureWhite.labelS,
-              duration: ThemeDurations.shortAnimationDuration,
-              child: Text(text),
+        child: Semantics(
+          enabled: enabled,
+          child: TouchFeedBack(
+            borderRadius: BorderRadius.circular(4),
+            onTapped: enabled ? onClick : null,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: AnimatedDefaultTextStyle(
+                style: style ?? theme.pureWhite.labelS,
+                duration: ThemeDurations.shortAnimationDuration,
+                child: Text(text),
+              ),
             ),
           ),
         ),

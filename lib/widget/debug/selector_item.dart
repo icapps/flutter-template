@@ -19,36 +19,39 @@ class SelectorItem extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return DataProviderWidget(
-      childBuilderTheme: (context, theme) => TouchFeedBack(
-        onTapped: onClick,
-        borderRadius: BorderRadius.circular(12),
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            color: selected ? theme.systemInformative : theme.canvas,
-            border: Border.all(
-              color: selected ? theme.accentThink : theme.canvas,
-              width: 1,
+      childBuilderTheme: (context, theme) => Semantics(
+        selected: selected,
+        child: TouchFeedBack(
+          onTapped: onClick,
+          borderRadius: BorderRadius.circular(12),
+          child: Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              color: selected ? theme.systemInformative : theme.canvas,
+              border: Border.all(
+                color: selected ? theme.accentThink : theme.canvas,
+                width: 1,
+              ),
             ),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: Row(
-              children: [
-                Expanded(
-                  child: Text(
-                    title,
-                    style: theme.bodyNeutralDefault.paragraphM,
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      title,
+                      style: theme.bodyNeutralDefault.paragraphM,
+                    ),
                   ),
-                ),
-                Opacity(
-                  opacity: selected ? 1 : 0,
-                  child: Icon(
-                    IcappsIcons.checkmark,
-                    color: theme.accentThink,
+                  Opacity(
+                    opacity: selected ? 1 : 0,
+                    child: Icon(
+                      IcappsIcons.checkmark,
+                      color: theme.accentThink,
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
         ),

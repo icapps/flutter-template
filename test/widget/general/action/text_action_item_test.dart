@@ -56,4 +56,22 @@ void main() {
     await tester.pumpAndSettle();
     expect(clicked, false);
   });
+
+  group('Semantics', () {
+    for (final enabled in [true, false]) {
+      testWidgets('TextActionItem announces enabled: $enabled', (tester) async {
+        final sut = TextActionItem(
+          text: 'Text',
+          enabled: enabled,
+          onClick: () {},
+        );
+
+        await TestUtil.loadWidgetWithText(tester, sut);
+        expect(
+          tester.getSemantics(find.bySemanticsLabel('Text')),
+          containsSemantics(label: 'Text', isButton: true, hasEnabledState: true, isEnabled: enabled),
+        );
+      });
+    }
+  });
 }

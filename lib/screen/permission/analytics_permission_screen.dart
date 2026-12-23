@@ -30,6 +30,7 @@ class AnalyticsPermissionScreen extends StatelessWidget {
                     flex: 5,
                     child: SvgPicture.asset(
                       ThemeAssets.analyticsImage,
+                      semanticsLabel: localization.semanticAnalyticsScreenImage,
                       alignment: Alignment.center,
                       fit: BoxFit.scaleDown,
                     ),

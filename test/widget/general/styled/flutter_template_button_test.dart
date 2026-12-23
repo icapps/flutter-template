@@ -168,4 +168,27 @@ void main() {
       });
     });
   });
+
+  group('Semantics', () {
+    for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
+      for (final isEnabled in [true, false]) {
+        testWidgets('FlutterTemplateButton on ${platform.name} announces enabled: $isEnabled', (tester) async {
+          final sut = Theme(
+            data: ThemeData(platform: platform),
+            child: FlutterTemplateButton(
+              text: 'Text',
+              isEnabled: isEnabled,
+              onClick: () {},
+            ),
+          );
+
+          await TestUtil.loadWidgetWithText(tester, sut);
+          expect(
+            tester.getSemantics(find.bySemanticsLabel('Text')),
+            containsSemantics(label: 'Text', isButton: true, hasEnabledState: true, isEnabled: isEnabled),
+          );
+        });
+      }
+    }
+  });
 }

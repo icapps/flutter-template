@@ -367,4 +367,39 @@ class LocalizationKeys {
   /// en:  **'Reset analytics permission'**
   static const debugPermissionResetAnalytics = 'debug_permission_reset_analytics';
 
+  /// Translations:
+  ///
+  /// nl:  **'Analytics permissie'**
+  ///
+  /// en:  **'Analytics permission'**
+  static const semanticAnalyticsScreenImage = 'semantic_analytics_screen_image';
+
+  /// Translations:
+  ///
+  /// nl:  **'Download todo's'**
+  ///
+  /// en:  **'Download todos'**
+  static const semanticTodoListScreenDownloadAction = 'semantic_todo_list_screen_download_action';
+
+  /// Translations:
+  ///
+  /// nl:  **'Voeg todo toe'**
+  ///
+  /// en:  **'Add todo'**
+  static const semanticTodoListScreenAddAction = 'semantic_todo_list_screen_add_action';
+
+  /// Translations:
+  ///
+  /// nl:  **'Navigatie-item %1$s'**
+  ///
+  /// en:  **'Bottom navigation item %1$s'**
+  static const semanticBottomNavigationItem = 'semantic_bottom_navigation_item';
+
+  /// Translations:
+  ///
+  /// nl:  **'Terug'**
+  ///
+  /// en:  **'Back'**
+  static const semanticBack = 'semantic_back';
+
 }
