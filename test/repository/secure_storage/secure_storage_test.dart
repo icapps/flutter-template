@@ -28,6 +28,12 @@ void main() {
     verifyNoMoreInteractions(secureStorage);
   });
 
+  test('SecureStorage keeps the values on this device', () {
+    sut.write(key: 'Key', value: 'Value');
+    final options = verify(secureStorage.write(key: anyNamed('key'), value: anyNamed('value'), iOptions: captureAnyNamed('iOptions'))).captured.single as IOSOptions;
+    expect(options.toMap()['accessibility'], KeychainAccessibility.unlocked_this_device.name);
+  });
+
   test('SecureStorage should read', () {
     sut.read(key: 'key');
     verify(secureStorage.read(key: anyNamed('key'), iOptions: anyNamed('iOptions'))).calledOnce();
@@ -50,5 +56,18 @@ void main() {
     sut.containsKey(key: 'KEY');
     verify(secureStorage.containsKey(key: 'KEY', iOptions: anyNamed('iOptions'))).calledOnce();
     verifyNoMoreInteractions(secureStorage);
+  });
+
+  test('SecureStorage as key value storage', () async {
+    when(secureStorage.read(key: 'key', iOptions: anyNamed('iOptions'))).thenAnswer((_) async => 'value');
+    when(secureStorage.containsKey(key: 'key', iOptions: anyNamed('iOptions'))).thenAnswer((_) async => true);
+
+    await sut.setValue(key: 'key', value: 'value');
+    verify(secureStorage.write(key: 'key', value: 'value', iOptions: anyNamed('iOptions'))).calledOnce();
+    expect(await sut.getValue(key: 'key'), 'value');
+    expect(await sut.hasValue(key: 'key'), true);
+
+    await sut.removeValue(key: 'key');
+    verify(secureStorage.delete(key: 'key', iOptions: anyNamed('iOptions'))).calledOnce();
   });
 }

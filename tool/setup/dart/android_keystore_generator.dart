@@ -1,44 +1,19 @@
 import 'dart:io';
 
+/// Fills the alias and password of the generated keystore into the signing config in android/app/build.gradle.
 void main(List<String> args) {
   final type = args[0];
   final alias = args[1];
   final password = args[2];
-  final originalContent = '''    $type {
-      storeFile file("../keystore/$type.keystore")
-      storePassword "your-store-alias"
-      keyAlias "your-key-alias"
-      keyPassword "your-key-password"
-    }''';
-  final newContent = '''    $type {
-      storeFile file("../keystore/$type.keystore")
-      storePassword "$password"
-      keyAlias "$alias"
-      keyPassword "$password"
-    }''';
-  _replaceInFile('android/app/build.gradle', originalContent, newContent);
-}
 
-/// ==============
-/// UTIL FUNCTIONS
-/// ==============
-void _replaceInFile(String path, String originalString, String newString) {
-  final file = File(path);
-  if (!file.existsSync()) {
-    Logger.error('❌❌❌ $path does not exist');
-    return;
-  }
+  final file = File('android/app/build.gradle');
   final original = file.readAsStringSync();
-  final newContent = original.replaceAll(originalString, newString);
-  file.writeAsStringSync(newContent);
-}
+  final signingConfig = RegExp('    $type \\{\\s+storeFile[^}]*\\}').stringMatch(original);
+  if (signingConfig == null || !signingConfig.contains('your-key-alias')) {
+    stderr.writeln('❌❌❌ ${file.path} does not contain a $type signing config with the template values');
+    exit(1);
+  }
 
-class Logger {
-  Logger._();
-
-  static void debug(Object value) => print(value); // ignore: avoid_print
-
-  static void info(Object value) => print(value); // ignore: avoid_print
-
-  static void error(Object value) => print(value); // ignore: avoid_print
+  final newSigningConfig = signingConfig.replaceAll('your-store-alias', password).replaceAll('your-key-alias', alias).replaceAll('your-key-password', password);
+  file.writeAsStringSync(original.replaceAll(signingConfig, newSigningConfig));
 }

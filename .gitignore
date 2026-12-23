@@ -30,6 +30,9 @@
 .pub/
 /build/
 
+# Local dependency overrides
+pubspec_overrides.yaml
+
 # Android related
 **/android/**/gradle-wrapper.jar
 **/android/.gradle
@@ -61,6 +64,7 @@
 **/ios/Flutter/Flutter.framework
 **/ios/Flutter/Flutter.podspec
 **/ios/Flutter/Generated.xcconfig
+**/ios/Flutter/ephemeral/
 **/ios/Flutter/app.flx
 **/ios/Flutter/app.zip
 **/ios/Flutter/flutter_assets/
@@ -79,7 +83,7 @@
 
 # Test Coverage
 /coverage/lcov.info
-/coverage/coverage.xml
+/coverage/diff-coverage.info
 /coverage/html/**
 
 # Test Golden files
@@ -90,7 +94,21 @@
 
 #Fastlane
 Gemfile.lock
+fastlane/report.xml
+AndroidSymbols.zip
+iOSSymbols.zip
+
+# Downloaded from 1Password
+**credentials.json
+**google_playstore_api.json
 
 # Fvm
 .fvm/
+
+# Maestro
+/maestro/tools/
+/maestro/output/
+/maestro/junit.xml
+
+# Generated before the tests, so the coverage counts the files that no test imports
 /test/coverage_helper_test.dart

@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_navigation_generator_annotations/flutter_navigation_generator_annotations.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:flutter_template/di/injectable.dart';
@@ -8,6 +7,7 @@ import 'package:flutter_template/viewmodel/permission/analytics_permission_viewm
 import 'package:flutter_template/widget/general/base_screen/base_screen.dart';
 import 'package:flutter_template/widget/library/flutter_template_button.dart';
 import 'package:flutter_template/widget/provider/provider_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 @flutterRoute
 class AnalyticsPermissionScreen extends StatelessWidget {

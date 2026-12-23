@@ -1,0 +1,37 @@
+appId: ${APP_ID}
+name: Add a todo
+tags:
+  - smoke
+  - todo
+env:
+  TODO: "Water the plants"
+---
+- runFlow: ../../subflows/auth/ensure_authenticated_home.yaml
+- extendedWaitUntil:
+    visible: "No data added to your database.*"
+    timeout: 10000
+
+- tapOn: "Add todo"
+- extendedWaitUntil:
+    visible: "Enter your todo"
+    timeout: 10000
+- tapOn: "Enter your todo"
+- inputText: ${TODO}
+- runFlow: ../../subflows/common/hide_keyboard.yaml
+- tapOn:
+    text: "Save"
+    enabled: true
+
+- runFlow: ../../subflows/assertions/assert_home.yaml
+- extendedWaitUntil:
+    visible: ${TODO}
+    timeout: 10000
+- assertNotVisible: "No data added to your database.*"
+
+# Check it off
+- tapOn: ${TODO}
+- extendedWaitUntil:
+    visible:
+      text: ${TODO}
+      checked: true
+    timeout: 10000

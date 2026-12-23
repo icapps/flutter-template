@@ -1,10 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_template/di/injectable.dart';
 import 'package:flutter_template/screen/login/login_screen.dart';
 import 'package:flutter_template/util/keys.dart';
 import 'package:flutter_template/viewmodel/login/login_viewmodel.dart';
 import 'package:flutter_template/widget/library/flutter_template_button.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 
@@ -29,6 +29,14 @@ void main() {
     verifyLoginViewModel();
     await getIt.reset();
   });
+
+  for (final themeMode in [ThemeMode.light, ThemeMode.dark]) {
+    testWidgets('meets the accessibility guidelines in ${themeMode.name} mode', (tester) async {
+      await TestUtil.loadScreen(tester, const LoginScreen(), themeMode: themeMode);
+
+      await TestUtil.expectMeetsAccessibilityGuidelines(tester);
+    });
+  }
 
   testWidgets('Test login screen initial state', (tester) async {
     const sut = LoginScreen();

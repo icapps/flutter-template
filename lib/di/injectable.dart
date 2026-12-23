@@ -92,12 +92,11 @@ abstract class RegisterModule {
     NetworkAuthInterceptor authInterceptor,
     NetworkErrorInterceptor errorInterceptor,
     NetworkRefreshInterceptor refreshInterceptor,
-  ) =>
-      CombiningSmartInterceptor()
-        ..addInterceptor(authInterceptor)
-        ..addInterceptor(refreshInterceptor)
-        ..addInterceptor(errorInterceptor)
-        ..addInterceptor(logInterceptor);
+  ) => CombiningSmartInterceptor()
+    ..addInterceptor(authInterceptor)
+    ..addInterceptor(refreshInterceptor)
+    ..addInterceptor(errorInterceptor)
+    ..addInterceptor(logInterceptor);
 
   @lazySingleton
   Dio provideDio(CombiningSmartInterceptor interceptor) {

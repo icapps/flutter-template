@@ -24,9 +24,11 @@ void main() {
 
     testWidgets('FlutterTemplateBackButton dark click', (tester) async {
       var clicked = false;
-      final sut = FlutterTemplateBackButton.dark(onClick: () {
-        clicked = true;
-      });
+      final sut = FlutterTemplateBackButton.dark(
+        onClick: () {
+          clicked = true;
+        },
+      );
 
       await TestUtil.loadWidgetWithText(tester, sut);
       final finder = find.byType(FlutterTemplateBackButton);
@@ -57,9 +59,11 @@ void main() {
 
     testWidgets('FlutterTemplateBackButton light click', (tester) async {
       var clicked = false;
-      final sut = FlutterTemplateBackButton.light(onClick: () {
-        clicked = true;
-      });
+      final sut = FlutterTemplateBackButton.light(
+        onClick: () {
+          clicked = true;
+        },
+      );
 
       await TestUtil.loadWidgetWithText(tester, sut);
       final finder = find.byType(FlutterTemplateBackButton);

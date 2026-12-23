@@ -1,0 +1,4 @@
+appId: ${APP_ID}
+---
+- runFlow: clean_launch_to_consent.yaml
+- runFlow: ../onboarding/answer_analytics_consent.yaml

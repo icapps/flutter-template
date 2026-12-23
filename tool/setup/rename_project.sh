@@ -1,3 +1,4 @@
 #!/bin/bash
+set -e
 
-fvm flutter pub run tool/setup/dart/rename_project.dart
+fvm dart run tool/setup/dart/rename_project.dart

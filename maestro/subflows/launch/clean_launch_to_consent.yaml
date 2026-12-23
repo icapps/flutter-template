@@ -1,0 +1,6 @@
+appId: ${APP_ID}
+---
+- launchApp:
+    clearState: true
+    clearKeychain: true
+- runFlow: ../assertions/assert_consent.yaml

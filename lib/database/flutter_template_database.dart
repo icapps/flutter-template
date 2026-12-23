@@ -3,9 +3,11 @@ import 'package:flutter_template/model/database/todo/db_todo_table.dart';
 
 part 'flutter_template_database.g.dart';
 
-@DriftDatabase(tables: [
-  DbTodoTable,
-])
+@DriftDatabase(
+  tables: [
+    DbTodoTable,
+  ],
+)
 class FlutterTemplateDatabase extends _$FlutterTemplateDatabase {
   FlutterTemplateDatabase(super.db);
 

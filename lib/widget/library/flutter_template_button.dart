@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_template/styles/theme_data.dart';
 import 'package:flutter_template/styles/theme_durations.dart';
 import 'package:flutter_template/widget/provider/data_provider_widget.dart';
 import 'package:icapps_architecture/icapps_architecture.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum ButtonType {
   regular,
@@ -39,7 +39,7 @@ class FlutterTemplateButton extends StatelessWidget {
       case ButtonType.regular:
         return theme.pureWhite.labelS;
       case ButtonType.text:
-        return theme.accentThink.labelS;
+        return theme.actionDefault.labelS;
     }
   }
 
@@ -74,25 +74,28 @@ class FlutterTemplateButton extends StatelessWidget {
   Widget build(BuildContext context) {
     return DataProviderWidget(
       childBuilderTheme: (context, theme) {
-        final content = Row(
-          mainAxisSize: isExpanded ? MainAxisSize.max : MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(
-                vertical: 16,
-                horizontal: 24,
-              ),
-              child: AnimatedDefaultTextStyle(
-                style: isEnabled ? _enabledTextStyle(theme) : _disabledTextStyle(theme),
-                duration: ThemeDurations.shortAnimationDuration,
-                child: Semantics(
-                  enabled: isEnabled,
-                  child: Text(text),
+        final content = ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: kMinInteractiveDimension),
+          child: Row(
+            mainAxisSize: isExpanded ? MainAxisSize.max : MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  vertical: 16,
+                  horizontal: 24,
+                ),
+                child: AnimatedDefaultTextStyle(
+                  style: isEnabled ? _enabledTextStyle(theme) : _disabledTextStyle(theme),
+                  duration: ThemeDurations.shortAnimationDuration,
+                  child: Semantics(
+                    enabled: isEnabled,
+                    child: Text(text),
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         );
         if (context.isIOSTheme) {
           return TouchFeedBack(

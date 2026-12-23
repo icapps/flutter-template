@@ -84,9 +84,11 @@ void main() {
       when(globalViewModel.isLanguageSelected('nl')).thenAnswer((_) => false);
       when(globalViewModel.isLanguageSelected(null)).thenAnswer((_) => false);
       bool? clicked;
-      final widget = SelectLanguageDialog(goBack: () {
-        clicked = true;
-      });
+      final widget = SelectLanguageDialog(
+        goBack: () {
+          clicked = true;
+        },
+      );
 
       await TestUtil.loadScreen(tester, widget);
       final finder = find.text('English');
@@ -103,9 +105,11 @@ void main() {
       when(globalViewModel.isLanguageSelected('nl')).thenAnswer((_) => true);
       when(globalViewModel.isLanguageSelected(null)).thenAnswer((_) => false);
       bool? clicked;
-      final widget = SelectLanguageDialog(goBack: () {
-        clicked = true;
-      });
+      final widget = SelectLanguageDialog(
+        goBack: () {
+          clicked = true;
+        },
+      );
 
       await TestUtil.loadScreen(tester, widget);
       final finder = find.text('Nederlands');
@@ -122,9 +126,11 @@ void main() {
       when(globalViewModel.isLanguageSelected('nl')).thenAnswer((_) => false);
       when(globalViewModel.isLanguageSelected(null)).thenAnswer((_) => true);
       bool? clicked;
-      final widget = SelectLanguageDialog(goBack: () {
-        clicked = true;
-      });
+      final widget = SelectLanguageDialog(
+        goBack: () {
+          clicked = true;
+        },
+      );
 
       await TestUtil.loadScreen(tester, widget);
       final finder = TextFinder(LocalizationKeys.generalLabelSystemDefault, substring: true);
@@ -142,9 +148,11 @@ void main() {
       when(globalViewModel.isLanguageSelected('nl')).thenAnswer((_) => false);
       when(globalViewModel.isLanguageSelected(null)).thenAnswer((_) => false);
       bool? clicked;
-      final widget = SelectLanguageDialog(goBack: () {
-        clicked = true;
-      });
+      final widget = SelectLanguageDialog(
+        goBack: () {
+          clicked = true;
+        },
+      );
 
       await TestUtil.loadScreen(tester, widget);
       final finder = find.text('English');
@@ -161,9 +169,11 @@ void main() {
       when(globalViewModel.isLanguageSelected('nl')).thenAnswer((_) => false);
       when(globalViewModel.isLanguageSelected(null)).thenAnswer((_) => false);
       bool? clicked;
-      final widget = SelectLanguageDialog(goBack: () {
-        clicked = true;
-      });
+      final widget = SelectLanguageDialog(
+        goBack: () {
+          clicked = true;
+        },
+      );
 
       await TestUtil.loadScreen(tester, widget);
       final finder = find.text('Nederlands');
@@ -180,9 +190,11 @@ void main() {
       when(globalViewModel.isLanguageSelected('nl')).thenAnswer((_) => false);
       when(globalViewModel.isLanguageSelected(null)).thenAnswer((_) => false);
       bool? clicked;
-      final widget = SelectLanguageDialog(goBack: () {
-        clicked = true;
-      });
+      final widget = SelectLanguageDialog(
+        goBack: () {
+          clicked = true;
+        },
+      );
 
       await TestUtil.loadScreen(tester, widget);
       final finder = TextFinder(LocalizationKeys.generalLabelSystemDefault, substring: true);

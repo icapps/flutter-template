@@ -1,0 +1,8 @@
+appId: ${APP_ID}
+---
+- extendedWaitUntil:
+    visible:
+      text: "Bottom navigation item Settings"
+      selected: true
+    timeout: 10000
+- assertVisible: ".*Select your language.*"

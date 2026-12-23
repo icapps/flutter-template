@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_template/util/env/flavor_config.dart';
 import 'package:flutter_template/widget/provider/data_provider_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FlutterTemplateProgressIndicator extends StatelessWidget {
   final bool dark;
@@ -23,9 +23,11 @@ class FlutterTemplateProgressIndicator extends StatelessWidget {
             color: theme.accentThink,
             height: 50,
             width: 50,
-            child: const Text(
-              'CircularProgressIndicator',
-              style: TextStyle(fontSize: 8),
+            child: const ExcludeSemantics(
+              child: Text(
+                'CircularProgressIndicator',
+                style: TextStyle(fontSize: 8),
+              ),
             ),
           );
         }

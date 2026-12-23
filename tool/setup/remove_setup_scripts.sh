@@ -1,8 +1,8 @@
 #!/bin/bash
+set -e
 
-echo "Removing github workflows"
+echo "Removing the GitHub workflows, they test the template itself"
 rm -rf .github
-rm -rf tool/github
 
-echo "Removing setup scripts"
+echo "Removing the setup scripts"
 rm -rf tool/setup

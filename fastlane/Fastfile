@@ -1,46 +1,49 @@
-fastlane_version “2.195.0”
-
 # Don't generate README files.
 skip_docs
-
-# Select specific xcode
-xcode_path = ""
-if is_ci
-  #xcode_select(xcode_path)
-end
-
-# Install provisioning pro
-install_provisioning_profiles
-
-# Make sure all changes are committed.
-before_all do |lane|
- clean_build_artifacts
-end
-
-keychain_password = ENV[‘JENKINS_KEYCHAIN_PASSWORD’]
-unlock_keychain(path: ‘login.keychain’, password: keychain_password) if is_ci? && keychain_password
 
 #####################
 ### CONFIGURATION ###
 #####################
-# AppStore Configuration
+# Keep this in sync with the xcode_version in jenkins/build and jenkins/e2e.
+XCODE_PATH = '/Applications/Xcode27.2.app'
+WORKSPACE = 'ios/Runner.xcworkspace'
+
+# App Store Connect. prod_ios only builds the app until the Apple id of the app is filled in.
 APP_STORE_USERNAME = ''
 APP_STORE_TEAM_NAME = ''
 APP_STORE_TEAM_ID = ''
+APPLE_ID_PROD = ''
 
-# iOS Configuration
-WORKSPACE = 'ios/Runner.xcworkspace'
+# Set this to true when the app exists in the Play Console. Until then prod_android only builds the app.
+PLAY_STORE_ENABLED = false
 
-#Build Configuration
-BUMP_BUILD_NR = 10
-BUILD_NR = ENV["BUILD_NUMBER"] || ''
+# Firebase console > Project settings > Your apps > App ID
+FIREBASE_APP_IDS = {
+  'alpha_android' => '',
+  'beta_android' => '',
+  'alpha_ios' => '',
+  'beta_ios' => ''
+}
 
-if BUILD_NR == ''
-  BUILD_NR = 1
-  sh("echo","No build nr set, USING DEFAULT (1)")
-else
-  BUILD_NR = Integer(BUILD_NR) + BUMP_BUILD_NR
-  sh("echo","New build nr: #{BUILD_NR}")
+# The documents in 1Password that hold the service accounts to upload builds.
+ONE_PASSWORD_VAULT = 'Certificates'
+ONE_PASSWORD_FIREBASE_DOCUMENT = 'FlutterTemplateFirebaseUploadCredentials'
+ONE_PASSWORD_PLAY_STORE_DOCUMENT = 'FlutterTemplateGooglePlayUploadCredentials'
+
+# The names are the same as PROVISIONING_PROFILE_SPECIFIER in ios/Configuration/<flavor>.xcconfig.
+PROVISIONING_PROFILES = {
+  'com.icapps.fluttertemplate.dev' => 'Flutter Template Dev',
+  'com.icapps.fluttertemplate.alpha' => 'Flutter Template Alpha',
+  'com.icapps.fluttertemplate.beta' => 'Flutter Template Beta',
+  'com.icapps.fluttertemplate' => 'Flutter Template'
+}
+
+# The build number of a new Jenkins job starts at 1. Raise this when the stores already have higher build numbers.
+BUMP_BUILD_NR = 0
+BUILD_NR = Integer(ENV['BUILD_NUMBER'].to_s.empty? ? '1' : ENV['BUILD_NUMBER']) + BUMP_BUILD_NR
+
+before_all do
+  clean_build_artifacts
 end
 
 ####################
@@ -48,282 +51,249 @@ end
 ####################
 lane :pr do
   installFvmVersion
+  checkFormat
   checkCompilationAndAnalyzer
-  Dir.chdir ".." do
-    sh("fvm", "flutter", "test")
-    sh("fvm", "flutter", "test", "--coverage")
-    sh("fvm", "dart", "--version")
-    sh("fvm", "dart", "coverage/test_coverage_filter.dart")
-    sh("cobertura", "convert", "-i", "coverage/lcov.info", "-o", "coverage/coverage.xml")
-  end
+  runTestsAndCoverage
   git_reset
 end
 
-lane :ci_alpha do
-    ensure_git_status_clean
-    pr
-    git_reset
-    alpha_android
-    alpha_ios_build
-    git_reset
-end
-
-lane :ci_beta do
-    ensure_git_status_clean
-    pr
-    git_reset
-    beta_android
-    beta_ios_build
-    git_reset
-end
-
-lane :ci_prod do
-    ensure_git_status_clean
-    pr
-    git_reset
-    prod_android
-    prod_ios_build
-    git_reset
-end
-
-lane :alpha_android do
-  ensure_git_status_clean # Make sure the repository is clean before starting with the beta deployment process.
+# Used by jenkins/e2e
+lane :e2e_build_ios do
   installFvmVersion
+  prepareBuild
+  selectXcode
+  Dir.chdir ".." do
+    sh("fvm", "flutter", "build", "ios", "--simulator", "--debug", "--flavor", "dev", "-t", "lib/main.dart", "--build-number=999999")
+  end
+end
 
+### ANDROID LANES ###
+lane :alpha_android do
+  ensure_git_status_clean # Make sure the repository is clean before starting with the deployment process.
+  checkFirebaseAppId(app: 'alpha_android')
+  pr
   prepareBuild
   buildAppAndroid(flavor: 'alpha')
-  uploadToFirebase(app: "{appId}", android_path: "build/app/outputs/apk/alpha/release/app-alpha-release.apk")
+  uploadToFirebase(app: 'alpha_android', android_path: "build/app/outputs/flutter-apk/app-alpha-release.apk")
   git_reset
 end
 
 lane :beta_android do
-  ensure_git_status_clean # Make sure the repository is clean before starting with the beta deployment process.
-  installFvmVersion
-
+  ensure_git_status_clean
+  checkFirebaseAppId(app: 'beta_android')
+  pr
   prepareBuild
-  uploadToFirebase(app: "{appId}", android_path: "build/app/outputs/apk/beta/release/app-beta-release.apk")
+  buildAppAndroid(flavor: 'beta')
+  uploadToFirebase(app: 'beta_android', android_path: "build/app/outputs/flutter-apk/app-beta-release.apk")
   git_reset
 end
 
 lane :prod_android do
-  ensure_git_status_clean # Make sure the repository is clean before starting with the beta deployment process.
-  installFvmVersion
-
+  ensure_git_status_clean
+  pr
   prepareBuild
   buildAppBundleAndroid(flavor: 'prod')
-  sh("echo","Uploading to Google Play is disabled.")
-  #deployToPlayStore(flavor: 'prod', package_name: 'com.icapps.fluttertemplate')
-  add_tag                 # Add tag
+  if PLAY_STORE_ENABLED
+    deployToPlayStore(flavor: 'prod', package_name: 'com.icapps.fluttertemplate')
+  else
+    UI.important("Not uploaded to Google Play: set PLAY_STORE_ENABLED in the Fastfile")
+  end
+  add_tag
   git_reset
 end
 
+### IOS LANES ###
 lane :alpha_ios do
-  ensure_git_status_clean # Make sure the repository is clean before starting with the beta deployment process.
-  installFvmVersion
-
+  ensure_git_status_clean
+  checkFirebaseAppId(app: 'alpha_ios')
+  pr
   prepareBuild
-  alpha_ios_build
+  buildAppIOS(flavor: 'alpha')
+  signAppIOS(flavor: 'alpha', method: 'enterprise')
+  uploadToFirebase(app: 'alpha_ios')
   git_reset
 end
 
 lane :beta_ios do
-  ensure_git_status_clean # Make sure the repository is clean before starting with the beta deployment process.
-  installFvmVersion
-
+  ensure_git_status_clean
+  checkFirebaseAppId(app: 'beta_ios')
+  pr
   prepareBuild
-  beta_ios_build
+  buildAppIOS(flavor: 'beta')
+  signAppIOS(flavor: 'beta', method: 'enterprise')
+  uploadToFirebase(app: 'beta_ios')
   git_reset
 end
 
 lane :prod_ios do
-  ensure_git_status_clean # Make sure the repository is clean before starting with the beta deployment process.
-  installFvmVersion
-
+  ensure_git_status_clean
+  pr
   prepareBuild
-  prod_ios_build
-  add_tag                 # Add tag
+  buildAppIOS(flavor: 'prod')
+  if APPLE_ID_PROD.empty?
+    UI.important("Not signed and not uploaded to App Store Connect: fill in APPLE_ID_PROD in the Fastfile")
+  else
+    signAppIOS(flavor: 'prod', method: 'app-store')
+    deployToAppStore(flavor: 'prod', identifier: 'com.icapps.fluttertemplate', apple_id: APPLE_ID_PROD)
+  end
+  add_tag
   git_reset
 end
 
 ########################
 ###   PRIVATE LANES  ###
 ########################
-
-private_lane :alpha_ios_build do
-  buildAppIOSOnly(flavor: 'alpha')
-  uploadToFirebase(app: "{appId}")
+private_lane :installFvmVersion do
+  Dir.chdir ".." do
+    sh("bash", "./tool/install_fvm.sh")
+  end
 end
 
-private_lane :beta_ios_build do
-  buildAppIOSOnly(flavor: 'beta')
-  uploadToFirebase(app: "{appid}")
+private_lane :checkFormat do
+  Dir.chdir ".." do
+    sh("./tool/format.sh", "--check")
+  end
 end
 
-private_lane :prod_ios_build do
-  buildAppIOSOnly(flavor: 'prod')
-  sh("echo","Enter `apple_id` in the prod_ios_build lane")
-  #buildAndDeployToAppStore(flavor: 'prod', configuration: 'Release-prod', identifier: 'com.icapps.fluttertemplate', apple_id: '')
-end
-
-## The analysis_options_all_files is used to check that all files can compile. even the once ignored in the original analysis_options.yaml
-## We first check for full compilation. After that we check the rules of the original analysis_options.yaml
+## fastlane/analysis_options_check_compilation.yaml checks that all files compile, also the ones that analysis_options.yaml excludes.
+## After that we check the rules of the original analysis_options.yaml
 private_lane :checkCompilationAndAnalyzer do
-    Dir.chdir ".." do
+  Dir.chdir ".." do
+    begin
       sh("mv", "analysis_options.yaml", "fastlane/analysis_options_original.yaml")
       sh("cp", "fastlane/analysis_options_check_compilation.yaml", "analysis_options.yaml")
       sh("fvm", "flutter", "analyze")
+    ensure
       sh("mv", "fastlane/analysis_options_original.yaml", "analysis_options.yaml")
-      sh("fvm", "flutter", "analyze")
     end
+    sh("fvm", "flutter", "analyze")
+  end
 end
-private_lane :installFvmVersion do
-    Dir.chdir ".." do
-      sh("bash", "./tool/install_fvm.sh")
+
+private_lane :runTestsAndCoverage do
+  Dir.chdir ".." do
+    if Dir.exist?("test")
+      sh("fvm", "dart", "coverage/test_coverage_create_helper.dart")
+      sh("fvm", "flutter", "test", "--coverage")
+      sh("fvm", "dart", "coverage/test_coverage_filter.dart")
+    else
+      UI.important("This project has no tests")
     end
+  end
 end
 
 private_lane :prepareBuild do
-    Dir.chdir ".." do
-      sh("fvm", "flutter", "packages", "get")
-      sh("fvm", "flutter", "clean")
-    end
-end
-
-private_lane :buildAppAndroid do |options|
-    Dir.chdir ".." do
-      sh("fvm", "flutter", "build", "apk", "--release", "--flavor", options[:flavor], "-t" "lib/main_#{options[:flavor]}.dart", "--obfuscate", "--split-debug-info=./build/debug-info/#{options[:flavor]}", "--build-number=#{BUILD_NR}")    # Build the application (APK)
-    end
-    upload_artifacts_to_s3(flavor: options[:flavor])
-end
-
-private_lane :buildAppBundleAndroid do |options|
-    Dir.chdir ".." do
-      sh("fvm", "flutter", "build", "appbundle", "--release", "--flavor", options[:flavor], "-t" "lib/main_#{options[:flavor]}.dart", "--obfuscate", "--split-debug-info=./build/debug-info/#{options[:flavor]}", "--build-number=#{BUILD_NR}")    # Build the application (AAB)
-    end
-    upload_artifacts_to_s3(flavor: options[:flavor])
-end
-
-private_lane :buildAppIOSOnly do |options|
-    Dir.chdir ".." do
-      podRepoUpdate
-      sh("fvm", "flutter", "build", "ipa", "--release", "--flavor", options[:flavor], "-t" "lib/main_#{options[:flavor]}.dart", "--no-codesign", "--obfuscate", "--split-debug-info=./build/debug-info/#{options[:flavor]}", "--build-number=#{BUILD_NR}", "--export-options-plist ios/Runner/ExportOptions.plist")    # Build the application
-    end
-    Dir.chdir "../build" do
-      zip(
-        path: "./",
-        include: ["**/debug-info/#{options[:flavor]}/app.ios-*", "**/ios/Release-#{options[:flavor]}-iphoneos/Runner.app.dSYM/*"],
-        output_path: "iOSSymbols.zip"
-      )
-    end
-    upload_artifacts_to_s3(flavor: options[:flavor])
-end
-
-private_lane :podRepoUpdate do |options|
-      Dir.chdir "ios" do
-        sh("pod", "repo", "update")
-      end
-end
-
-private_lane :convertAppToIpa do |options|
-     Dir.chdir "ios" do
-        gym(
-            workspace: WORKSPACE,
-            scheme: options[:flavor],
-            configuration: "Release-#{options[:flavor]}",
-            export_options: {
-                method: "enterprise",
-                provisioningProfiles: {
-                    "com.icapps.fluttertemplate.dev" => "Flutter Template Debug",
-                    "com.icapps.fluttertemplate.alpha" => "Flutter Template Alpha",
-                    "com.icapps.fluttertemplate.beta" => "Flutter Template Beta",
-                    "com.icapps.fluttertemplate" => "Flutter Template Production"
-                }
-            }
-        )
-    end
-end
-
-private_lane :uploadToFirebase do |options|
-  firebase_app_distribution(
-    android_artifact_type: "APK",
-    android_artifact_path: options[:android_path],
-    app: options[:app],
-    testers_file: "fastlane/firebase_distribution/testers.txt",
-    release_notes_file: "fastlane/firebase_distribution/release-notes.txt",
-    service_credentials_file: "fastlane/firebase_distribution/credentials.json"
-  )
+  Dir.chdir ".." do
+    sh("fvm", "flutter", "clean")
+    sh("fvm", "flutter", "pub", "get")
+  end
 end
 
 private_lane :add_tag do
   add_git_tag(build_number: BUILD_NR)
 end
 
+# Only on Jenkins, a local run would lose the changes that are not committed.
 private_lane :git_reset do
-  sh("git", "reset", "--hard")
+  sh("git", "reset", "--hard") if is_ci
 end
 
-private_lane :buildAndDeployToAppStore do |options|
-  buildIosAppStore options
-  deployToAppStore options
+### ANDROID BUILD LANES ###
+private_lane :buildAppAndroid do |options|
+  Dir.chdir ".." do
+    sh("fvm", "flutter", "build", "apk", "--release", "--flavor", options[:flavor], "-t", "lib/main_#{options[:flavor]}.dart", "--obfuscate", "--split-debug-info=./build/debug-info/#{options[:flavor]}", "--build-number=#{BUILD_NR}")
+  end
+  zip(path: "build/debug-info/#{options[:flavor]}", output_path: "AndroidSymbols.zip")
 end
 
-private_lane :buildIosAppStore do |options|
-    gym(
-      workspace:     WORKSPACE,
-      scheme:        options[:flavor],
-      configuration: options[:configuration],
-      clean:         true,
-      export_options: {
-        method: 'app-store',
-        provisioningProfiles: {
-            "com.icapps.fluttertemplate.dev" => "Flutter Template Debug",
-            "com.icapps.fluttertemplate.alpha" => "Flutter Template Alpha",
-            "com.icapps.fluttertemplate.beta" => "Flutter Template Beta",
-            "com.icapps.fluttertemplate" => "Flutter Template Production"
-        }
-      }
-    )
+private_lane :buildAppBundleAndroid do |options|
+  Dir.chdir ".." do
+    sh("fvm", "flutter", "build", "appbundle", "--release", "--flavor", options[:flavor], "-t", "lib/main_#{options[:flavor]}.dart", "--obfuscate", "--split-debug-info=./build/debug-info/#{options[:flavor]}", "--build-number=#{BUILD_NR}")
+  end
+  zip(path: "build/debug-info/#{options[:flavor]}", output_path: "AndroidSymbols.zip")
+end
+
+### IOS BUILD LANES ###
+private_lane :selectXcode do
+  xcode_select(XCODE_PATH) if is_ci
+end
+
+private_lane :buildAppIOS do |options|
+  selectXcode
+  Dir.chdir ".." do
+    sh("fvm", "flutter", "build", "ios", "--release", "--flavor", options[:flavor], "-t", "lib/main_#{options[:flavor]}.dart", "--no-codesign", "--obfuscate", "--split-debug-info=./build/debug-info/#{options[:flavor]}", "--build-number=#{BUILD_NR}")
+  end
+  zip(path: "build/debug-info/#{options[:flavor]}", output_path: "iOSSymbols.zip")
+end
+
+private_lane :signAppIOS do |options|
+  keychain_password = ENV['JENKINS_KEYCHAIN_PASSWORD']
+  unlock_keychain(path: 'login.keychain', password: keychain_password) if is_ci && keychain_password
+  install_provisioning_profiles
+  gym(
+    workspace: WORKSPACE,
+    scheme: options[:flavor],
+    configuration: "Release-#{options[:flavor]}",
+    export_options: {
+      method: options[:method],
+      provisioningProfiles: PROVISIONING_PROFILES
+    }
+  )
+end
+
+### UPLOAD BUILD LANES ###
+private_lane :checkFirebaseAppId do |options|
+  UI.user_error!("Fill in '#{options[:app]}' in the FIREBASE_APP_IDS of the Fastfile") if FIREBASE_APP_IDS[options[:app]].empty?
+end
+
+private_lane :uploadToFirebase do |options|
+  credentials = "firebase_distribution/credentials.json"
+  sh("firebase_distribution/prepare_one_password.sh", ONE_PASSWORD_FIREBASE_DOCUMENT, ONE_PASSWORD_VAULT, credentials)
+  firebase_app_distribution(
+    android_artifact_type: "APK",
+    android_artifact_path: options[:android_path],
+    app: FIREBASE_APP_IDS[options[:app]],
+    testers_file: "fastlane/firebase_distribution/testers.txt",
+    release_notes_file: "fastlane/firebase_distribution/release-notes.txt",
+    service_credentials_file: "fastlane/#{credentials}"
+  )
 end
 
 private_lane :deployToAppStore do |options|
   pilot(
-    username:                          APP_STORE_USERNAME,
-    team_name:                         APP_STORE_TEAM_NAME,
-    team_id:                           APP_STORE_TEAM_ID,
-    app_identifier:                    options[:identifier],
-    apple_id:                          options[:apple_id],
-    skip_submission:                   true,
-    skip_waiting_for_build_processing: true,
+    username: APP_STORE_USERNAME,
+    team_name: APP_STORE_TEAM_NAME,
+    team_id: APP_STORE_TEAM_ID,
+    app_identifier: options[:identifier],
+    apple_id: options[:apple_id],
+    skip_submission: true,
+    skip_waiting_for_build_processing: true
   )
   uploadIOSSymbols(flavor: options[:flavor])
 end
 
 private_lane :deployToPlayStore do |options|
+  credentials = "firebase_distribution/google_playstore_api.json"
+  sh("firebase_distribution/prepare_one_password.sh", ONE_PASSWORD_PLAY_STORE_DOCUMENT, ONE_PASSWORD_VAULT, credentials)
   upload_to_play_store(
     package_name: options[:package_name],
     track: 'internal',
-    release_status: 'draft', #completed
-    aab: "./build/app/outputs/bundle/#{options[:flavor]}Release/app-#{options[:flavor]}-release.aab",
-    json_key: 'google_playstore_api.json'
+    release_status: 'draft', # completed
+    aab: "build/app/outputs/bundle/#{options[:flavor]}Release/app-#{options[:flavor]}-release.aab",
+    json_key: "fastlane/#{credentials}"
   )
   uploadAndroidSymbols(flavor: options[:flavor])
 end
 
+### SYMBOLS UPLOAD LANES ###
 private_lane :uploadIOSSymbols do |options|
-   Dir.chdir ".." do
-     sh("dart", "run", "./tool/dart_tool/firebase/firebase_uploader.dart", "ios", "#{options[:flavor]}")
-   end
+  Dir.chdir ".." do
+    sh("fvm", "dart", "run", "./tool/firebase/firebase_uploader.dart", "ios", options[:flavor])
+  end
 end
 
 private_lane :uploadAndroidSymbols do |options|
-   Dir.chdir ".." do
-     sh("dart", "run", "./tool/dart_tool/firebase/firebase_uploader.dart", "android", "#{options[:flavor]}", "build/debug-info/#{options[:flavor]}")
-   end
-end
-
-private_lane :upload_artifacts_to_s3 do |options|
-  Dir.chdir "../tool/s3/dart_s3_executor/" do
-      sh("./tool/packages_get.sh")
+  Dir.chdir ".." do
+    sh("fvm", "dart", "run", "./tool/firebase/firebase_uploader.dart", "android", options[:flavor], "build/debug-info/#{options[:flavor]}")
   end
-  sh("fvm", "dart", "run", "../tool/s3/dart_s3_executor/bin/main.dart", "#{BUILD_NR}", options[:flavor], "../tool/s3/s3.sh", "fluttertemplate")
 end

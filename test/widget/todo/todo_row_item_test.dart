@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_template/widget/todo/todo_row_item.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../../util/test_util.dart';
 
@@ -86,7 +86,7 @@ void main() {
           expect(tappableNodes, findsOne);
           expect(
             tappableNodes.evaluate().single,
-            containsSemantics(label: 'Title', hasCheckedState: true, isChecked: value, hasTapAction: true),
+            isSemantics(label: 'Title', hasCheckedState: true, isChecked: value, hasTapAction: true),
           );
 
           tester.semantics.tap(tappableNodes);

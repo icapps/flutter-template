@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter_template/di/injectable.dart';
 import 'package:flutter_template/styles/theme_colors.dart';
 import 'package:flutter_template/styles/theme_fonts.dart';
 import 'package:flutter_template/util/theme/theme_config.dart';
 import 'package:icapps_architecture/icapps_architecture.dart';
+import 'package:material_ui/material_ui.dart';
 
 class FlutterTemplateThemeData {
   FlutterTemplateThemeData._();
@@ -65,79 +66,79 @@ class FlutterTemplateThemeEffects {
   });
 
   List<BoxShadow> get elevation1 => [
-        BoxShadow(
-          offset: const Offset(0, 4),
-          spreadRadius: 0,
-          blurRadius: 8,
-          color: elevationDefault2,
-        ),
-        BoxShadow(
-          offset: const Offset(0, 2),
-          spreadRadius: 0,
-          blurRadius: 4,
-          color: elevationDefault1,
-        ),
-      ];
+    BoxShadow(
+      offset: const Offset(0, 4),
+      spreadRadius: 0,
+      blurRadius: 8,
+      color: elevationDefault2,
+    ),
+    BoxShadow(
+      offset: const Offset(0, 2),
+      spreadRadius: 0,
+      blurRadius: 4,
+      color: elevationDefault1,
+    ),
+  ];
 
   List<BoxShadow> get elevation2 => [
-        BoxShadow(
-          offset: const Offset(0, 8),
-          spreadRadius: 0,
-          blurRadius: 16,
-          color: elevationDefault2,
-        ),
-        BoxShadow(
-          offset: const Offset(0, 4),
-          spreadRadius: 0,
-          blurRadius: 8,
-          color: elevationDefault1,
-        ),
-      ];
+    BoxShadow(
+      offset: const Offset(0, 8),
+      spreadRadius: 0,
+      blurRadius: 16,
+      color: elevationDefault2,
+    ),
+    BoxShadow(
+      offset: const Offset(0, 4),
+      spreadRadius: 0,
+      blurRadius: 8,
+      color: elevationDefault1,
+    ),
+  ];
 
   List<BoxShadow> get elevation3 => [
-        BoxShadow(
-          offset: const Offset(0, 12),
-          spreadRadius: 0,
-          blurRadius: 24,
-          color: elevationDefault2,
-        ),
-        BoxShadow(
-          offset: const Offset(0, 8),
-          spreadRadius: 0,
-          blurRadius: 16,
-          color: elevationDefault1,
-        ),
-      ];
+    BoxShadow(
+      offset: const Offset(0, 12),
+      spreadRadius: 0,
+      blurRadius: 24,
+      color: elevationDefault2,
+    ),
+    BoxShadow(
+      offset: const Offset(0, 8),
+      spreadRadius: 0,
+      blurRadius: 16,
+      color: elevationDefault1,
+    ),
+  ];
 
   List<BoxShadow> get elevation4 => [
-        BoxShadow(
-          offset: const Offset(0, 16),
-          spreadRadius: 0,
-          blurRadius: 32,
-          color: elevationDefault3,
-        ),
-        BoxShadow(
-          offset: const Offset(0, 12),
-          spreadRadius: 0,
-          blurRadius: 24,
-          color: elevationDefault1,
-        ),
-      ];
+    BoxShadow(
+      offset: const Offset(0, 16),
+      spreadRadius: 0,
+      blurRadius: 32,
+      color: elevationDefault3,
+    ),
+    BoxShadow(
+      offset: const Offset(0, 12),
+      spreadRadius: 0,
+      blurRadius: 24,
+      color: elevationDefault1,
+    ),
+  ];
 
   List<BoxShadow> get elevation5 => [
-        BoxShadow(
-          offset: const Offset(0, 24),
-          spreadRadius: 0,
-          blurRadius: 48,
-          color: elevationDefault3,
-        ),
-        BoxShadow(
-          offset: const Offset(0, 16),
-          spreadRadius: 0,
-          blurRadius: 32,
-          color: elevationDefault2,
-        ),
-      ];
+    BoxShadow(
+      offset: const Offset(0, 24),
+      spreadRadius: 0,
+      blurRadius: 48,
+      color: elevationDefault3,
+    ),
+    BoxShadow(
+      offset: const Offset(0, 16),
+      spreadRadius: 0,
+      blurRadius: 32,
+      color: elevationDefault2,
+    ),
+  ];
 }
 
 class FlutterTemplateTheme {
@@ -260,8 +261,8 @@ class FlutterTemplateTheme {
     bodySystemInformativeDark: ThemeColors.systemInfo24,
     bodyNeutralDefault: ThemeColors.neutral20,
     bodyNeutralSubtle: ThemeColors.neutral36,
-    bodyNeutralFaded: ThemeColors.neutral48,
-    actionDefault: ThemeColors.accentThink32,
+    bodyNeutralFaded: ThemeColors.neutral44,
+    actionDefault: ThemeColors.accentThink28,
     effects: FlutterTemplateThemeEffects(
       elevationDefault1: ThemeColors.main16.withValues(alpha: 0.04),
       elevationDefault2: ThemeColors.main16.withValues(alpha: 0.08),
@@ -315,8 +316,8 @@ class FlutterTemplateTheme {
     bodySystemInformativeDark: ThemeColors.systemInfo24,
     bodyNeutralDefault: ThemeColors.neutral20,
     bodyNeutralSubtle: ThemeColors.neutral36,
-    bodyNeutralFaded: ThemeColors.neutral48,
-    actionDefault: ThemeColors.accentThink32,
+    bodyNeutralFaded: ThemeColors.neutral44,
+    actionDefault: ThemeColors.accentThink28,
     effects: FlutterTemplateThemeEffects(
       elevationDefault1: ThemeColors.main16.withValues(alpha: 0.04),
       elevationDefault2: ThemeColors.main16.withValues(alpha: 0.08),

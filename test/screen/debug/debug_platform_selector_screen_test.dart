@@ -1,9 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_template/di/injectable.dart';
 import 'package:flutter_template/screen/debug/debug_platform_selector_screen.dart';
 import 'package:flutter_template/util/locale/localization_keys.dart';
 import 'package:flutter_template/viewmodel/debug/debug_platform_selector_viewmodel.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mockito/annotations.dart';
 import 'package:mockito/mockito.dart';
 
@@ -26,6 +26,15 @@ void main() {
   tearDown(() async {
     await getIt.reset();
   });
+
+  for (final themeMode in [ThemeMode.light, ThemeMode.dark]) {
+    testWidgets('meets the accessibility guidelines in ${themeMode.name} mode', (tester) async {
+      when(platformViewModel.selectedPlatform).thenReturn(TargetPlatform.android);
+      await TestUtil.loadScreen(tester, const DebugPlatformSelectorScreen(), themeMode: themeMode);
+
+      await TestUtil.expectMeetsAccessibilityGuidelines(tester);
+    });
+  }
 
   testWidgets('Test debug select platform screen initial state light mode', (tester) async {
     when(platformViewModel.selectedPlatform).thenReturn(TargetPlatform.android);

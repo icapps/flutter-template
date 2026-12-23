@@ -69,7 +69,7 @@ void main() {
         await TestUtil.loadWidgetWithText(tester, sut);
         expect(
           tester.getSemantics(find.bySemanticsLabel('Text')),
-          containsSemantics(label: 'Text', isButton: true, hasEnabledState: true, isEnabled: enabled),
+          isSemantics(label: 'Text', isButton: true, hasEnabledState: true, isEnabled: enabled),
         );
       });
     }

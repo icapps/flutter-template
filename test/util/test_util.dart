@@ -1,8 +1,5 @@
-import 'dart:io';
-
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_localizations/flutter_localizations.dart' as sdk show GlobalMaterialLocalizations; // ignore: deprecated_member_use
+import 'package:flutter_localizations/flutter_localizations.dart' show GlobalWidgetsLocalizations;
 import 'package:flutter_template/app.dart';
 import 'package:flutter_template/architecture.dart';
 import 'package:flutter_template/di/injectable.dart';
@@ -18,6 +15,7 @@ import 'package:flutter_template/util/theme/theme_config.dart';
 import 'package:flutter_template/viewmodel/global/global_viewmodel.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:icapps_architecture/icapps_architecture.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mockito/annotations.dart';
 
 import '../mocks/mocked_network_images.dart';
@@ -50,6 +48,8 @@ class TestUtil {
         localizationsDelegates: [
           LocalizationDelegate(showLocalizationKeys: true),
           ...GlobalMaterialLocalizations.delegates,
+          // Packages still on the SDK's Material need its localizations.
+          ...sdk.GlobalMaterialLocalizations.delegates, // ignore: deprecated_member_use
           GlobalWidgetsLocalizations.delegate,
           FallbackCupertinoLocalisationsDelegate.delegate,
         ],
@@ -99,7 +99,6 @@ class TestUtil {
     localizationLookup = _getLocale;
     themeLookup = _getTheme;
     _configureTheme(themeMode);
-    await _loadFonts();
     final testWidget = TestWrapper(child: widget);
     await provideMockedNetworkImages(() async {
       await tester.pumpWidget(testWidget);
@@ -131,29 +130,24 @@ class TestUtil {
     );
   }
 
+  // Checks tap target sizes, tap target labels and text contrast. Load the screen before calling this.
+  static Future<void> expectMeetsAccessibilityGuidelines(WidgetTester tester) async {
+    tester.view.physicalSize = ScreenType.iPhone11.size;
+    addTearDown(tester.view.resetPhysicalSize);
+    final semantics = tester.ensureSemantics();
+    try {
+      await tester.pumpAndSettle();
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(iOSTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(textContrastGuideline));
+    } finally {
+      semantics.dispose();
+    }
+  }
+
   static Future<void> pumpAndSettleWithDuration(WidgetTester tester) async {
     await tester.pumpAndSettle(const Duration(seconds: 2));
-  }
-
-  static Future<void> _loadFonts() async {
-    await _loadFont('assets/fonts/aeonik_pro/AeonikPro-Bold.otf', ThemeFonts.body);
-    await _loadFont('assets/fonts/aeonik_pro/AeonikPro-Light.otf', ThemeFonts.body);
-    await _loadFont('assets/fonts/aeonik_pro/AeonikPro-Medium.otf', ThemeFonts.body);
-    await _loadFont('assets/fonts/aeonik_pro/AeonikPro-Regular.otf', ThemeFonts.body);
-  }
-
-  static Future<void> _loadFont(String fontPath, String fontName) async {
-    File fontFile;
-    //Thanks android studio to run the tests from root instead of /test
-    if (Directory.current.path.endsWith('test')) {
-      fontFile = File('../$fontPath');
-    } else {
-      fontFile = File(fontPath);
-    }
-    final bytes = fontFile.readAsBytesSync();
-    final fontData = ByteData.view(bytes.buffer);
-    final fontLoader = FontLoader(fontName)..addFont(Future.value(fontData));
-    await fontLoader.load();
   }
 
   static String getVariableString() {

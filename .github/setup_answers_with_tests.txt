@@ -1,0 +1,9 @@
+Test Project
+A project to test the setup
+test_project
+TestProject
+com.test.project
+git@bitbucket.org:workspace/test_project.git
+jenkins-credentials
+yes
+yes

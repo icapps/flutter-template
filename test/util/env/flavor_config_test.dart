@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_template/util/env/flavor_config.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../test_util.dart';
 

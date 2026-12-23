@@ -1,0 +1,53 @@
+appId: ${APP_ID}
+name: Add a todo, edge cases
+tags:
+  - todo
+env:
+  DISCARDED: "Not saved"
+  LONG_TODO: "Buy flowers, bread, cheese, tomatoes, apples and coffee, and pick up the parcel at the post office before it closes"
+---
+- runFlow: ../../subflows/auth/ensure_authenticated_home.yaml
+- tapOn: "Add todo"
+- extendedWaitUntil:
+    visible: "Enter your todo"
+    timeout: 10000
+
+# An empty todo can not be saved
+- assertVisible:
+    text: "Save"
+    enabled: false
+- tapOn: "Enter your todo"
+- inputText: ${DISCARDED}
+- assertVisible:
+    text: "Save"
+    enabled: true
+- eraseText
+- extendedWaitUntil:
+    visible:
+      text: "Save"
+      enabled: false
+    timeout: 10000
+
+# Back does not save the text
+- inputText: ${DISCARDED}
+- runFlow: ../../subflows/common/hide_keyboard.yaml
+- tapOn: "Back"
+- runFlow: ../../subflows/assertions/assert_home.yaml
+- assertVisible: "No data added to your database.*"
+- assertNotVisible: ${DISCARDED}
+
+# A long todo stays readable
+- tapOn: "Add todo"
+- extendedWaitUntil:
+    visible: "Enter your todo"
+    timeout: 10000
+- tapOn: "Enter your todo"
+- inputText: ${LONG_TODO}
+- runFlow: ../../subflows/common/hide_keyboard.yaml
+- tapOn:
+    text: "Save"
+    enabled: true
+- runFlow: ../../subflows/assertions/assert_home.yaml
+- extendedWaitUntil:
+    visible: ${LONG_TODO}
+    timeout: 10000

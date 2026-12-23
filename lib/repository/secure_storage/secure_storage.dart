@@ -21,7 +21,8 @@ abstract class SecureStorage implements SimpleKeyValueStorage {
 class _SecureStorage implements SecureStorage {
   final FlutterSecureStorage _storage;
 
-  final iOSOptions = const IOSOptions(accessibility: KeychainAccessibility.unlocked);
+  // This device only: a token never moves to another phone in a backup.
+  final iOSOptions = const IOSOptions(accessibility: KeychainAccessibility.unlocked_this_device);
 
   _SecureStorage(this._storage);
 

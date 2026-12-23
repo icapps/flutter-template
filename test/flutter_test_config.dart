@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'local_file_comparator_with_threshold.dart';
+import 'util/test_fonts.dart';
 
 /// Customise your threshold here
 /// For example, the error threshold here is 0.1%
@@ -10,6 +11,10 @@ import 'local_file_comparator_with_threshold.dart';
 const _kGoldenTestsThreshold = 0.1 / 100;
 
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  // Loading a font relayouts all text. Doing it here, before a widget exists, keeps that out of the tests.
+  await loadTestFonts();
+
   if (goldenFileComparator is LocalFileComparator) {
     final testUrl = (goldenFileComparator as LocalFileComparator).basedir;
 

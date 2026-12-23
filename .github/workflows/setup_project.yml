@@ -1,0 +1,48 @@
+name: Setup project
+
+on:
+  push:
+    branches: [ "master" ]
+  pull_request:
+    branches: [ "master" ]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  with_tests:
+    # The goldens are made on macOS 27, and another version draws text slightly differently. This machine runs macOS 27.
+    runs-on: xcode-27
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - run: ./tool/setup/setup.sh < .github/setup_answers_with_tests.txt
+      - run: ./tool/format.sh --check
+      - run: fvm flutter analyze
+      - run: fvm flutter test
+      # The setup removes .github, and GitHub needs this action again to finish the job
+      - if: always()
+        run: git checkout -- .github/actions
+
+  without_tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: ./.github/actions/setup
+      - run: ./tool/setup/setup.sh < .github/setup_answers_without_tests.txt
+      - run: ./tool/format.sh --check
+      - run: fvm flutter analyze
+      - run: fvm flutter build apk --debug --flavor dev -t lib/main.dart
+      # The setup removes .github, and GitHub needs this action again to finish the job
+      - if: always()
+        run: git checkout -- .github/actions

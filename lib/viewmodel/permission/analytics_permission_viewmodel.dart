@@ -14,17 +14,23 @@ class AnalyticsPermissionViewModel with ChangeNotifierEx {
 
   final LocalStorage _localStorage;
 
+  final FirebaseAnalytics _firebaseAnalytics;
+
+  final FirebaseCrashlytics _firebaseCrashlytics;
+
   AnalyticsPermissionViewModel(
     this._onboardingNavigator,
     this._localStorage,
+    this._firebaseAnalytics,
+    this._firebaseCrashlytics,
   );
 
   Future<void> init() async {}
 
   Future<void> onAcceptClicked() async {
     await _localStorage.updateHasAnalyticsPermission(true);
-    await FirebaseAnalytics.instance.setAnalyticsCollectionEnabled(true);
-    await FirebaseCrashlytics.instance.setCrashlyticsCollectionEnabled(true);
+    await _firebaseAnalytics.setAnalyticsCollectionEnabled(true);
+    await _firebaseCrashlytics.setCrashlyticsCollectionEnabled(true);
     await _onboardingNavigator.goToNextScreen();
   }
 

@@ -60,8 +60,8 @@ class SentryLogger {
   }
 
   static void captureException(dynamic error, {StackTrace? stackTrace, String? message}) => Sentry.captureException(
-        error,
-        stackTrace: stackTrace,
-        message: message != null ? SentryMessage(message) : null,
-      );
+    error,
+    stackTrace: stackTrace,
+    message: message != null ? SentryMessage(message) : null,
+  );
 }

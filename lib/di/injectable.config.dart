@@ -1,5 +1,5 @@
-// dart format width=80
 // GENERATED CODE - DO NOT MODIFY BY HAND
+// dart format width=80
 
 // **************************************************************************
 // InjectableConfigGenerator
@@ -9,6 +9,7 @@
 // coverage:ignore-file
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
+
 import 'package:dio/dio.dart' as _i361;
 import 'package:drift/drift.dart' as _i500;
 import 'package:firebase_analytics/firebase_analytics.dart' as _i398;
@@ -99,180 +100,233 @@ const String _dev = 'dev';
 const String _prod = 'prod';
 
 extension GetItInjectableX on _i174.GetIt {
-// initializes the registration of main-scope dependencies inside of GetIt
+  // initializes the registration of main-scope dependencies inside of GetIt
   Future<_i174.GetIt> initGetIt({
     String? environment,
     _i526.EnvironmentFilter? environmentFilter,
   }) async {
-    final gh = _i526.GetItHelper(
-      this,
-      environment,
-      environmentFilter,
-    );
+    final gh = _i526.GetItHelper(this, environment, environmentFilter);
     final registerModule = _$RegisterModule();
     await gh.singletonAsync<_i460.SharedPreferences>(
       () => registerModule.prefs(),
       preResolve: true,
     );
     gh.singleton<_i556.ConnectivityHelper>(
-        () => registerModule.connectivityHelper());
+      () => registerModule.connectivityHelper(),
+    );
     await gh.singletonAsync<_i500.DatabaseConnection>(
       () => registerModule.provideDatabaseConnection(),
       preResolve: true,
     );
     gh.singleton<_i1069.NetworkLogInterceptor>(
-        () => _i1069.NetworkLogInterceptor());
-    gh.lazySingleton<_i379.RemoteConfig>(() => _i379.RemoteConfig());
+      () => _i1069.NetworkLogInterceptor(),
+    );
     gh.lazySingleton<_i398.FirebaseAnalytics>(
-        () => registerModule.provideFirebaseAnalytics());
+      () => registerModule.provideFirebaseAnalytics(),
+    );
     gh.lazySingleton<_i141.FirebaseCrashlytics>(
-        () => registerModule.provideFirebaseCrashlytics());
+      () => registerModule.provideFirebaseCrashlytics(),
+    );
     gh.lazySingleton<_i457.FirebaseStorage>(
-        () => registerModule.provideFirebaseStorage());
+      () => registerModule.provideFirebaseStorage(),
+    );
     gh.lazySingleton<_i558.FlutterSecureStorage>(
-        () => registerModule.storage());
+      () => registerModule.storage(),
+    );
     gh.lazySingleton<_i627.FirebaseRemoteConfig>(
-        () => registerModule.provideFirebaseRemoteConfig());
+      () => registerModule.provideFirebaseRemoteConfig(),
+    );
+    gh.lazySingleton<_i379.RemoteConfig>(() => _i379.RemoteConfig());
+    gh.lazySingleton<_i1012.SentryPerformanceLogger>(
+      () => _i1012.SentryPerformanceLogger(),
+    );
     gh.lazySingleton<_i235.ErrorUtil>(() => _i235.ErrorUtil());
     gh.lazySingleton<_i437.ThemeConfigUtil>(() => _i437.ThemeConfigUtil());
-    gh.lazySingleton<_i1012.SentryPerformanceLogger>(
-        () => _i1012.SentryPerformanceLogger());
-    gh.lazySingleton<_i44.RemoteConfigRepository>(
-        () => _i44.RemoteConfigRepository(gh<_i627.FirebaseRemoteConfig>()));
     gh.singleton<_i40.CacheControlling>(() => _i979.CacheController());
-    gh.lazySingleton<_i192.FireBaseAnalyticsRepository>(
-        () => _i192.FireBaseAnalyticsRepository(gh<_i398.FirebaseAnalytics>()));
+    gh.lazySingleton<_i658.SecureStorage>(
+      () => _i658.SecureStorage(gh<_i558.FlutterSecureStorage>()),
+    );
     gh.singleton<_i481.NetworkErrorInterceptor>(
-        () => _i481.NetworkErrorInterceptor(gh<_i556.ConnectivityHelper>()));
-    gh.lazySingleton<_i556.SharedPreferenceStorage>(
-        () => registerModule.sharedPreferences(gh<_i460.SharedPreferences>()));
+      () => _i481.NetworkErrorInterceptor(gh<_i556.ConnectivityHelper>()),
+    );
     gh.singleton<_i738.TodoService>(
       () => _i698.TodoDummyService(),
       registerFor: {_dummy},
     );
-    gh.lazySingleton<_i587.LocaleRepository>(
-        () => _i587.LocaleRepository(gh<_i556.SharedPreferenceStorage>()));
-    gh.lazySingleton<_i613.LocalizationOverrides>(
-        () => _i908.LocalizationOverridesImpl());
-    gh.lazySingleton<_i380.DebugRepository>(
-        () => _i380.DebugRepository(gh<_i556.SharedPreferenceStorage>()));
-    gh.lazySingleton<_i327.FlutterTemplateDatabase>(() => registerModule
-        .provideFlutterTemplateDatabase(gh<_i500.DatabaseConnection>()));
-    gh.lazySingleton<_i658.SecureStorage>(
-        () => _i658.SecureStorage(gh<_i558.FlutterSecureStorage>()));
     gh.lazySingleton<_i861.MainNavigator>(
-        () => _i861.MainNavigator(gh<_i235.ErrorUtil>()));
-    gh.lazySingleton<_i175.SecureLogStorage>(() =>
-        registerModule.provideSecureLogStorage(gh<_i658.SecureStorage>()));
-    gh.lazySingleton<_i182.LoggingRepository>(() => _i182.LoggingRepository(
-          gh<_i457.FirebaseStorage>(),
-          gh<_i175.SecureLogStorage>(),
-        ));
-    gh.factory<_i114.LogDetailViewModel>(() => _i114.LogDetailViewModel(
-          gh<_i175.SecureLogStorage>(),
-          gh<_i182.LoggingRepository>(),
-        ));
+      () => _i861.MainNavigator(gh<_i235.ErrorUtil>()),
+    );
+    gh.lazySingleton<_i44.RemoteConfigRepository>(
+      () => _i44.RemoteConfigRepository(gh<_i627.FirebaseRemoteConfig>()),
+    );
+    gh.lazySingleton<_i556.SharedPreferenceStorage>(
+      () => registerModule.sharedPreferences(gh<_i460.SharedPreferences>()),
+    );
+    gh.lazySingleton<_i175.SecureLogStorage>(
+      () => registerModule.provideSecureLogStorage(gh<_i658.SecureStorage>()),
+    );
+    gh.lazySingleton<_i613.LocalizationOverrides>(
+      () => _i908.LocalizationOverridesImpl(),
+    );
+    gh.lazySingleton<_i587.LocaleRepository>(
+      () => _i587.LocaleRepository(gh<_i556.SharedPreferenceStorage>()),
+    );
+    gh.lazySingleton<_i192.FireBaseAnalyticsRepository>(
+      () => _i192.FireBaseAnalyticsRepository(gh<_i398.FirebaseAnalytics>()),
+    );
+    gh.factory<_i310.LogsViewModel>(
+      () => _i310.LogsViewModel(
+        gh<_i861.MainNavigator>(),
+        gh<_i175.SecureLogStorage>(),
+      ),
+    );
     gh.factory<_i880.LicenseViewModel>(
-        () => _i880.LicenseViewModel(gh<_i861.MainNavigator>()));
-    gh.factory<_i310.LogsViewModel>(() => _i310.LogsViewModel(
-          gh<_i861.MainNavigator>(),
-          gh<_i175.SecureLogStorage>(),
-        ));
+      () => _i880.LicenseViewModel(gh<_i861.MainNavigator>()),
+    );
+    gh.lazySingleton<_i380.DebugRepository>(
+      () => _i380.DebugRepository(gh<_i556.SharedPreferenceStorage>()),
+    );
+    gh.lazySingleton<_i182.LoggingRepository>(
+      () => _i182.LoggingRepository(
+        gh<_i457.FirebaseStorage>(),
+        gh<_i175.SecureLogStorage>(),
+      ),
+    );
+    gh.lazySingleton<_i327.FlutterTemplateDatabase>(
+      () => registerModule.provideFlutterTemplateDatabase(
+        gh<_i500.DatabaseConnection>(),
+      ),
+    );
     gh.lazySingleton<_i556.SimpleKeyValueStorage>(
-        () => registerModule.keyValueStorage(
-              gh<_i556.SharedPreferenceStorage>(),
-              gh<_i658.SecureStorage>(),
-            ));
-    gh.lazySingleton<_i559.AuthStorage>(
-        () => _i559.AuthStorage(gh<_i556.SimpleKeyValueStorage>()));
+      () => registerModule.keyValueStorage(
+        gh<_i556.SharedPreferenceStorage>(),
+        gh<_i658.SecureStorage>(),
+      ),
+    );
+    gh.factory<_i114.LogDetailViewModel>(
+      () => _i114.LogDetailViewModel(
+        gh<_i175.SecureLogStorage>(),
+        gh<_i182.LoggingRepository>(),
+      ),
+    );
     gh.lazySingleton<_i661.TodoDaoStorage>(
-        () => _i661.TodoDaoStorage(gh<_i327.FlutterTemplateDatabase>()));
-    gh.lazySingleton<_i529.RefreshRepository>(
-        () => _i529.RefreshRepository(gh<_i559.AuthStorage>()));
+      () => _i661.TodoDaoStorage(gh<_i327.FlutterTemplateDatabase>()),
+    );
+    gh.lazySingleton<_i559.AuthStorage>(
+      () => _i559.AuthStorage(gh<_i556.SimpleKeyValueStorage>()),
+    );
     gh.lazySingleton<_i726.LoginRepository>(
-        () => _i726.LoginRepository(gh<_i559.AuthStorage>()));
-    gh.lazySingleton<_i855.LocalStorage>(() => _i855.LocalStorage(
-          gh<_i559.AuthStorage>(),
-          gh<_i556.SharedPreferenceStorage>(),
-        ));
-    gh.singleton<_i765.NetworkRefreshInterceptor>(
-        () => _i765.NetworkRefreshInterceptor(
-              gh<_i559.AuthStorage>(),
-              gh<_i529.RefreshRepository>(),
-            ));
-    gh.lazySingleton<_i955.TodoRepository>(() => _i955.TodoRepository(
-          gh<_i738.TodoService>(),
-          gh<_i661.TodoDaoStorage>(),
-        ));
-    gh.lazySingleton<_i76.OnboardingNavigator>(() => _i76.OnboardingNavigator(
-          gh<_i861.MainNavigator>(),
-          gh<_i855.LocalStorage>(),
-          gh<_i726.LoginRepository>(),
-        ));
+      () => _i726.LoginRepository(gh<_i559.AuthStorage>()),
+    );
+    gh.lazySingleton<_i529.RefreshRepository>(
+      () => _i529.RefreshRepository(gh<_i559.AuthStorage>()),
+    );
     gh.singleton<_i1011.NetworkAuthInterceptor>(
-        () => _i1011.NetworkAuthInterceptor(gh<_i559.AuthStorage>()));
-    gh.factory<_i317.DebugViewModel>(() => _i317.DebugViewModel(
-          gh<_i380.DebugRepository>(),
-          gh<_i861.MainNavigator>(),
-          gh<_i327.FlutterTemplateDatabase>(),
-          gh<_i855.LocalStorage>(),
-        ));
-    gh.factory<_i532.SplashViewModel>(() => _i532.SplashViewModel(
-          gh<_i855.LocalStorage>(),
-          gh<_i76.OnboardingNavigator>(),
-          gh<_i44.RemoteConfigRepository>(),
-          gh<_i1012.SentryPerformanceLogger>(),
-        ));
-    gh.lazySingleton<_i836.GlobalViewModel>(() => _i836.GlobalViewModel(
-          gh<_i587.LocaleRepository>(),
-          gh<_i380.DebugRepository>(),
-          gh<_i855.LocalStorage>(),
-          gh<_i437.ThemeConfigUtil>(),
-          gh<_i613.LocalizationOverrides>(),
-        ));
-    gh.factory<_i527.AnalyticsPermissionViewModel>(
-        () => _i527.AnalyticsPermissionViewModel(
-              gh<_i76.OnboardingNavigator>(),
-              gh<_i855.LocalStorage>(),
-            ));
-    gh.factory<_i772.TodoListViewModel>(() => _i772.TodoListViewModel(
-          gh<_i955.TodoRepository>(),
-          gh<_i861.MainNavigator>(),
-        ));
-    gh.factory<_i200.TodoAddViewModel>(() => _i200.TodoAddViewModel(
-          gh<_i955.TodoRepository>(),
-          gh<_i861.MainNavigator>(),
-        ));
-    gh.factory<_i844.DebugThemeSelectorViewModel>(
-        () => _i844.DebugThemeSelectorViewModel(
-              gh<_i861.MainNavigator>(),
-              gh<_i836.GlobalViewModel>(),
-            ));
+      () => _i1011.NetworkAuthInterceptor(gh<_i559.AuthStorage>()),
+    );
+    gh.singleton<_i765.NetworkRefreshInterceptor>(
+      () => _i765.NetworkRefreshInterceptor(
+        gh<_i559.AuthStorage>(),
+        gh<_i529.RefreshRepository>(),
+      ),
+    );
+    gh.lazySingleton<_i855.LocalStorage>(
+      () => _i855.LocalStorage(
+        gh<_i559.AuthStorage>(),
+        gh<_i556.SharedPreferenceStorage>(),
+      ),
+    );
+    gh.lazySingleton<_i76.OnboardingNavigator>(
+      () => _i76.OnboardingNavigator(
+        gh<_i861.MainNavigator>(),
+        gh<_i855.LocalStorage>(),
+        gh<_i726.LoginRepository>(),
+      ),
+    );
+    gh.factory<_i317.DebugViewModel>(
+      () => _i317.DebugViewModel(
+        gh<_i380.DebugRepository>(),
+        gh<_i861.MainNavigator>(),
+        gh<_i327.FlutterTemplateDatabase>(),
+        gh<_i855.LocalStorage>(),
+      ),
+    );
     gh.lazySingleton<_i556.CombiningSmartInterceptor>(
-        () => registerModule.provideCombiningSmartInterceptor(
-              gh<_i1069.NetworkLogInterceptor>(),
-              gh<_i1011.NetworkAuthInterceptor>(),
-              gh<_i481.NetworkErrorInterceptor>(),
-              gh<_i765.NetworkRefreshInterceptor>(),
-            ));
-    gh.factory<_i681.LoginViewModel>(() => _i681.LoginViewModel(
-          gh<_i726.LoginRepository>(),
-          gh<_i861.MainNavigator>(),
-          gh<_i76.OnboardingNavigator>(),
-        ));
+      () => registerModule.provideCombiningSmartInterceptor(
+        gh<_i1069.NetworkLogInterceptor>(),
+        gh<_i1011.NetworkAuthInterceptor>(),
+        gh<_i481.NetworkErrorInterceptor>(),
+        gh<_i765.NetworkRefreshInterceptor>(),
+      ),
+    );
     gh.lazySingleton<_i361.Dio>(
-        () => registerModule.provideDio(gh<_i556.CombiningSmartInterceptor>()));
-    gh.factory<_i1050.DebugPlatformSelectorViewModel>(
-        () => _i1050.DebugPlatformSelectorViewModel(
-              gh<_i836.GlobalViewModel>(),
-              gh<_i861.MainNavigator>(),
-            ));
+      () => registerModule.provideDio(gh<_i556.CombiningSmartInterceptor>()),
+    );
+    gh.lazySingleton<_i836.GlobalViewModel>(
+      () => _i836.GlobalViewModel(
+        gh<_i587.LocaleRepository>(),
+        gh<_i380.DebugRepository>(),
+        gh<_i855.LocalStorage>(),
+        gh<_i437.ThemeConfigUtil>(),
+        gh<_i613.LocalizationOverrides>(),
+      ),
+    );
+    gh.factory<_i532.SplashViewModel>(
+      () => _i532.SplashViewModel(
+        gh<_i855.LocalStorage>(),
+        gh<_i76.OnboardingNavigator>(),
+        gh<_i44.RemoteConfigRepository>(),
+        gh<_i1012.SentryPerformanceLogger>(),
+      ),
+    );
+    gh.factory<_i681.LoginViewModel>(
+      () => _i681.LoginViewModel(
+        gh<_i726.LoginRepository>(),
+        gh<_i861.MainNavigator>(),
+        gh<_i76.OnboardingNavigator>(),
+      ),
+    );
+    gh.factory<_i527.AnalyticsPermissionViewModel>(
+      () => _i527.AnalyticsPermissionViewModel(
+        gh<_i76.OnboardingNavigator>(),
+        gh<_i855.LocalStorage>(),
+        gh<_i398.FirebaseAnalytics>(),
+        gh<_i141.FirebaseCrashlytics>(),
+      ),
+    );
     gh.singleton<_i738.TodoService>(
       () => _i100.TodoWebService(gh<_i361.Dio>()),
-      registerFor: {
-        _dev,
-        _prod,
-      },
+      registerFor: {_dev, _prod},
+    );
+    gh.lazySingleton<_i955.TodoRepository>(
+      () => _i955.TodoRepository(
+        gh<_i738.TodoService>(),
+        gh<_i661.TodoDaoStorage>(),
+      ),
+    );
+    gh.factory<_i844.DebugThemeSelectorViewModel>(
+      () => _i844.DebugThemeSelectorViewModel(
+        gh<_i861.MainNavigator>(),
+        gh<_i836.GlobalViewModel>(),
+      ),
+    );
+    gh.factory<_i1050.DebugPlatformSelectorViewModel>(
+      () => _i1050.DebugPlatformSelectorViewModel(
+        gh<_i836.GlobalViewModel>(),
+        gh<_i861.MainNavigator>(),
+      ),
+    );
+    gh.factory<_i200.TodoAddViewModel>(
+      () => _i200.TodoAddViewModel(
+        gh<_i955.TodoRepository>(),
+        gh<_i861.MainNavigator>(),
+      ),
+    );
+    gh.factory<_i772.TodoListViewModel>(
+      () => _i772.TodoListViewModel(
+        gh<_i955.TodoRepository>(),
+        gh<_i861.MainNavigator>(),
+      ),
     );
     return this;
   }

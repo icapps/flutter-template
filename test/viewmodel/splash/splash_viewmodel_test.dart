@@ -28,7 +28,7 @@ void main() {
     localStorage = MockLocalStorage();
     remoteConfigRepository = MockRemoteConfigRepository();
     sentryPerformanceLogger = MockSentryPerformanceLogger();
-    
+
     sut = SplashViewModel(
       localStorage,
       onboardingNavigator,

@@ -1,0 +1,6 @@
+appId: ${APP_ID}
+---
+- extendedWaitUntil:
+    visible: "Help us improve"
+    timeout: 30000
+- assertVisible: "Accept"

@@ -7,10 +7,7 @@ part of 'todo.dart';
 // **************************************************************************
 
 Todo _$TodoFromJson(Map<String, dynamic> json) {
-  $checkKeys(
-    json,
-    requiredKeys: const ['title', 'completed'],
-  );
+  $checkKeys(json, requiredKeys: const ['title', 'completed']);
   return Todo(
     title: json['title'] as String,
     completed: json['completed'] as bool,
@@ -19,7 +16,7 @@ Todo _$TodoFromJson(Map<String, dynamic> json) {
 }
 
 Map<String, dynamic> _$TodoToJson(Todo instance) => <String, dynamic>{
-      'title': instance.title,
-      'completed': instance.completed,
-      if (instance.id case final value?) 'id': value,
-    };
+  'title': instance.title,
+  'completed': instance.completed,
+  'id': ?instance.id,
+};

@@ -116,7 +116,7 @@ const excludedEndsWithFiles = [
   '_storing.dart',
 ];
 
-void printMessage(String message){
+void printMessage(String message) {
   // ignore: avoid_print
   print(message);
 }

@@ -1,8 +1,8 @@
 import 'package:firebase_analytics/firebase_analytics.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_template/repository/analytics/analytics.dart';
 import 'package:injectable/injectable.dart';
+import 'package:material_ui/material_ui.dart';
 
 @lazySingleton
 abstract class FireBaseAnalyticsRepository implements Analytics {
@@ -16,7 +16,7 @@ class _FireBaseAnalyticsRepository with WidgetsBindingObserver implements FireBa
   final FirebaseAnalytics _analytics;
 
   @override
-  RouteObserver<Route> get routeObserver => FirebaseAnalyticsObserver(analytics: _analytics);
+  RouteObserver<Route<dynamic>> get routeObserver => FirebaseAnalyticsObserver(analytics: _analytics);
 
   _FireBaseAnalyticsRepository(this._analytics);
 
@@ -28,9 +28,9 @@ class _FireBaseAnalyticsRepository with WidgetsBindingObserver implements FireBa
 
   @override
   void trackEvent(String name, {Map<String, Object?>? arguments}) => _analytics.logEvent(
-        name: name,
-        parameters: _parseParameters(arguments),
-      );
+    name: name,
+    parameters: _parseParameters(arguments),
+  );
 
   Map<String, Object>? _parseParameters(Map<String, Object?>? options) {
     if (options == null) return null;

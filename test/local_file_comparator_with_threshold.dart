@@ -13,9 +13,7 @@ class LocalFileComparatorWithThreshold extends LocalFileComparator {
   final double threshold;
 
   // ignore: use_super_parameters
-  LocalFileComparatorWithThreshold(Uri testFile, this.threshold)
-      : assert(threshold >= 0 && threshold <= 1),
-        super(testFile);
+  LocalFileComparatorWithThreshold(Uri testFile, this.threshold) : assert(threshold >= 0 && threshold <= 1), super(testFile);
 
   /// Copy of [LocalFileComparator]'s [compare] method, except for the fact that
   /// it checks if the [ComparisonResult.diffPercent] is not greater than
@@ -30,8 +28,7 @@ class LocalFileComparatorWithThreshold extends LocalFileComparator {
 
     // Fast path: exact match. Skip compareLists so we only run the expensive
     // pixel diff when there is an actual difference.
-    if (imageBytes.length == goldenBytes.length &&
-        listEquals(imageBytes, goldenBytes)) {
+    if (imageBytes.length == goldenBytes.length && listEquals(imageBytes, goldenBytes)) {
       return true;
     }
 

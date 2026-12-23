@@ -1,0 +1,4 @@
+appId: ${APP_ID}
+---
+- tapOn: "Accept"
+- runFlow: ../assertions/assert_login.yaml

@@ -1,0 +1,14 @@
+appId: ${APP_ID}
+name: First launch
+tags:
+  - smoke
+  - onboarding
+---
+- runFlow: ../../subflows/launch/clean_launch_to_consent.yaml
+- assertVisible: "More info"
+- runFlow: ../../subflows/onboarding/answer_analytics_consent.yaml
+# The app asks only once
+- stopApp
+- launchApp
+- runFlow: ../../subflows/assertions/assert_login.yaml
+- assertNotVisible: "Help us improve"

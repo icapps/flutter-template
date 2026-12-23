@@ -10,6 +10,9 @@ const _bundleIdsForFlavors = {
   'prod': 'com.icapps.fluttertemplate',
 };
 
+/// `flutter build ios` lets Swift Package Manager check the Firebase iOS SDK out here.
+const _uploadSymbolsPath = 'build/ios/SourcePackages/checkouts/firebase-ios-sdk/Crashlytics/upload-symbols';
+
 Future<void> uploadIosSymbols(String bundleIdOrFlavor, String? package) async {
   final dsymFile = File("Runner.app.dSYM.zip");
   if (!(await dsymFile.exists())) throw Exception('${dsymFile.path} not found. So it is not possible to upload dsym/symbol files to Firebase');
@@ -38,8 +41,9 @@ Future<void> _uploadIosSymbolsForBundleId(String bundleId, File dsymFile) async 
   if (correctClient.bundleId != bundleId) throw Exception('The bundleId in the ${googleServicePlistFile.path} file does not match the one provided: $bundleId');
   final appId = correctClient.appId;
   print('AppId found for $bundleId in ${googleServicePlistFile.path}: $appId');
+  if (!(await File(_uploadSymbolsPath).exists())) throw Exception('No `upload-symbols` found at `$_uploadSymbolsPath`. Run `flutter build ios` first');
   print('Uploading the symbols to Firebase:...');
-  await runProcess("ios/Pods/FirebaseCrashlytics/upload-symbols", ["-gsp", googleServicePlistFile.path, "-p", "ios", dsymFile.path]);
+  await runProcess(_uploadSymbolsPath, ["-gsp", googleServicePlistFile.path, "-p", "ios", dsymFile.path]);
 }
 
 class IosGoogleServiceData {
@@ -52,9 +56,9 @@ class IosGoogleServiceData {
   });
 
   static IosGoogleServiceData parseGoogleServicePlist(String jsonData) => IosGoogleServiceData._(
-        appId: _getStringValue('GOOGLE_APP_ID', jsonData),
-        bundleId: _getStringValue('BUNDLE_ID', jsonData),
-      );
+    appId: _getStringValue('GOOGLE_APP_ID', jsonData),
+    bundleId: _getStringValue('BUNDLE_ID', jsonData),
+  );
 
   static String _getStringValue(String key, String input) {
     final regex = RegExp('<key>$key</key>\\n.*<string>(.*)</string>');

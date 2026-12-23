@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_navigation_generator_annotations/flutter_navigation_generator_annotations.dart';
 import 'package:flutter_template/di/injectable.dart';
 import 'package:flutter_template/styles/theme_data.dart';
@@ -9,6 +8,7 @@ import 'package:flutter_template/widget/library/flutter_template_button.dart';
 import 'package:flutter_template/widget/library/flutter_template_input_field.dart';
 import 'package:flutter_template/widget/library/flutter_template_progress_indicator.dart';
 import 'package:flutter_template/widget/provider/provider_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 @FlutterRoute(
   navigationType: NavigationType.pushAndReplaceAll,

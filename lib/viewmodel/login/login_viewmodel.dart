@@ -45,7 +45,7 @@ class LoginViewModel with ChangeNotifierEx {
       _isLoading = true;
       await _loginRepo.login(email: _email, password: _password);
       TextInput.finishAutofillContext();
-      return _onboardingNavigator.goToNextScreen();
+      await _onboardingNavigator.goToNextScreen();
     } catch (e, stack) {
       FlutterTemplateLogger.logError('Failed to login', error: e, stackTrace: stack, type: LogType.login);
       if (e is LocalizedError) {

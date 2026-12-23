@@ -1,0 +1,4 @@
+pipelines:
+  custom:
+    vuln-scanners:
+      import: shared_pipelines:main:vuln-scanners

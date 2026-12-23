@@ -7,11 +7,7 @@ part of 'localized_message.dart';
 // **************************************************************************
 
 LocalizedMessage _$LocalizedMessageFromJson(Map<String, dynamic> json) =>
-    LocalizedMessage(
-      en: json['en'] as String?,
-    );
+    LocalizedMessage(en: json['en'] as String?);
 
 Map<String, dynamic> _$LocalizedMessageToJson(LocalizedMessage instance) =>
-    <String, dynamic>{
-      if (instance.en case final value?) 'en': value,
-    };
+    <String, dynamic>{'en': ?instance.en};

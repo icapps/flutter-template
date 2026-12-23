@@ -7,4 +7,4 @@ then
   cd ..
 fi
 
-fvm flutter packages run model_generator
+fvm dart run model_generator

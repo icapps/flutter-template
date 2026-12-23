@@ -7,7 +7,7 @@ analyzer:
     todo: ignore
   language:
     strict-casts: true
-    strict-raw-types: false
+    strict-raw-types: true
   exclude:
     - '**.g.dart'
     - '**.config.dart'
@@ -15,8 +15,13 @@ analyzer:
     - '**.mocks.dart'
     - 'lib/util/license.dart'
     - 'test/coverage_helper_test.dart'
+    - 'test/database/schema_versions/'
     - 'tool/'
     - 'widgetbook/'
+    - 'build/**'
+    - 'android/**'
+    - 'ios/**'
+    - 'web/**'
 
 linter:
   rules:
@@ -26,3 +31,7 @@ linter:
     - prefer_final_in_for_each
     - prefer_final_fields
     - prefer_final_locals
+
+formatter:
+  page_width: 180
+  trailing_commas: preserve

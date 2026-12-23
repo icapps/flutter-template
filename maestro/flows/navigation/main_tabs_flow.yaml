@@ -1,0 +1,11 @@
+appId: ${APP_ID}
+name: Main tabs
+tags:
+  - smoke
+  - navigation
+---
+- runFlow: ../../subflows/auth/ensure_authenticated_home.yaml
+- tapOn: "Bottom navigation item Settings"
+- runFlow: ../../subflows/assertions/assert_settings.yaml
+- tapOn: "Bottom navigation item Todo"
+- runFlow: ../../subflows/assertions/assert_home.yaml

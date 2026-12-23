@@ -7,4 +7,4 @@ then
   cd ..
 fi
 
-fvm flutter packages pub run build_runner build --delete-conflicting-outputs
+fvm dart run build_runner build

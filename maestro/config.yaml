@@ -1,0 +1,4 @@
+flows:
+  - "flows/**"
+# Relative to the working directory. Run Maestro from the root of the project.
+testOutputDir: "maestro/output/tests"

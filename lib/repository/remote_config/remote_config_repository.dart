@@ -30,8 +30,7 @@ class RemoteConfigRepository extends BaseRemoteConfigRepo {
 
   @override
   String? getOptionalValue(String key) {
-    final remoteConfig = FirebaseRemoteConfig.instance;
-    if (remoteConfig.getAll().containsKey(key)) return remoteConfig.getValue(key).asString();
+    if (_remoteConfig.getAll().containsKey(key)) return _remoteConfig.getValue(key).asString();
     return null;
   }
 }

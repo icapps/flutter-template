@@ -1,5 +1,21 @@
 import 'dart:io';
 
+/// Screens and widgets are covered by golden tests, so they don't count for the coverage.
+const _ignoredFolders = [
+  'lib/screen/',
+  'lib/util/locale/',
+  'lib/vendor/',
+  'lib/widget/',
+  'lib/widgetbook/',
+];
+
+const _ignoredSuffixes = [
+  '.config.dart',
+  '.g.dart',
+  '.navigator.dart',
+  'dummy_service.dart',
+];
+
 void main() {
   printMessage('Start filtering the lcov.info file');
   final file = File('coverage/lcov.info');
@@ -48,7 +64,11 @@ class LcovSection {
     final file = File(filePathTmp);
     final content = file.readAsLinesSync();
     final sb = StringBuffer();
-    getFilteredBody(body, content).forEach((item) => sb..write(item)..write('\n'));
+    getFilteredBody(body, content).forEach(
+      (item) => sb
+        ..write(item)
+        ..write('\n'),
+    );
     return sb.toString();
   }
 
@@ -60,20 +80,9 @@ class LcovSection {
 
 List<LcovSection> getFilteredSections(List<LcovSection> sections) {
   return sections.where((section) {
-    final header = section.header;
-    if (header == null) return false;
-    if (header.endsWith('.g.dart')) {
-      return false;
-    } else if (header.endsWith('dummy_service.dart')) {
-      return false;
-    } else if (header.startsWith('SF:lib/vendor/')) {
-      return false;
-    } else if (header.startsWith('SF:lib/util/locale')) {
-      return false;
-    } else if (header.contains('widgetbook/')) {
-      return false;
-    }
-    return true;
+    final filePath = section.filePath;
+    if (filePath == null) return false;
+    return !_ignoredFolders.any(filePath.startsWith) && !_ignoredSuffixes.any(filePath.endsWith);
   }).toList();
 }
 

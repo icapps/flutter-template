@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_template/di/injectable.dart';
 import 'package:flutter_template/viewmodel/global/global_viewmodel.dart';
 import 'package:flutter_template/widget/provider/data_provider_widget.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:mockito/annotations.dart';
 
 import '../../screen/seed.dart';
@@ -46,7 +46,7 @@ void main() {
 
   testWidgets('DataProviderWidget should build with theme and localization', (tester) async {
     final sut = DataProviderWidget(
-      childBuilder: (context, _, __) => const Material(child: Text('Test')),
+      childBuilder: (context, _, _) => const Material(child: Text('Test')),
     );
     await TestUtil.loadWidgetWithText(tester, sut);
     await TestUtil.takeScreenshot(tester, 'data_provider_widget_theme_and_localization');

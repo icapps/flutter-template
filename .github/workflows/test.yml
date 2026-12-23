@@ -6,21 +6,40 @@ on:
   pull_request:
     branches: [ "master" ]
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   test:
-    runs-on: macos-latest
+    # The goldens are made on macOS 27, and another version draws text slightly differently. This machine runs macOS 27.
+    runs-on: xcode-27
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
-      - uses: subosito/flutter-action@v2.8.0
         with:
-          channel: 'stable'
-      - run: ./tool/install_fvm.sh
-      - run: fvm flutter packages get
-      - run: fvm dart run ./tool/github/test_coverage_create_helper.dart
+          # The coverage of the changed files needs the target branch
+          fetch-depth: 0
+      - uses: ./.github/actions/setup
+      - run: fvm dart coverage/test_coverage_create_helper.dart
       - run: fvm flutter test --coverage
-      - run: fvm dart run ./tool/github/test_coverage_filter.dart
-      - run: fvm dart run ./tool/github/test_coverage_validate_percentage.dart
+      - run: fvm dart coverage/test_coverage_filter.dart
+      - name: At least 80% of the changed files is covered
+        if: github.event_name == 'pull_request'
+        run: ./coverage/diff_coverage.sh "origin/$TARGET" 80
+        env:
+          TARGET: ${{ github.base_ref }}
       - name: Coveralls
-        uses: coverallsapp/github-action@master
+        uses: coverallsapp/github-action@v2
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
+      - name: Upload the golden differences
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: golden-failures
+          path: test/**/failures/
+          if-no-files-found: ignore

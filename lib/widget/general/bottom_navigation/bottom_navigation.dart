@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_template/model/bottom_navigation/bottom_navigation_tab.dart';
 import 'package:flutter_template/widget/general/bottom_navigation/bottom_navigation_item.dart';
 import 'package:flutter_template/widget/provider/data_provider_widget.dart';
+import 'package:material_ui/material_ui.dart';
 
 class BottomNavigation extends StatelessWidget {
   final BottomNavigationTab selectedTab;
@@ -30,13 +30,15 @@ class BottomNavigation extends StatelessWidget {
                 top: false,
                 child: Row(
                   children: BottomNavigationTab.values
-                      .map((tab) => BottomNavigationItem(
-                            isSelected: selectedTab == tab,
-                            iconActive: tab.iconActive,
-                            iconInactive: tab.iconInactive,
-                            labelKey: tab.labelKey,
-                            onTap: () => onItemTapped(tab),
-                          ))
+                      .map(
+                        (tab) => BottomNavigationItem(
+                          isSelected: selectedTab == tab,
+                          iconActive: tab.iconActive,
+                          iconInactive: tab.iconInactive,
+                          labelKey: tab.labelKey,
+                          onTap: () => onItemTapped(tab),
+                        ),
+                      )
                       .toList(),
                 ),
               ),

@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_navigation_generator_annotations/flutter_navigation_generator_annotations.dart';
 import 'package:flutter_template/di/injectable.dart';
 import 'package:flutter_template/styles/theme_data.dart';
@@ -9,6 +8,7 @@ import 'package:flutter_template/widget/library/flutter_template_button.dart';
 import 'package:flutter_template/widget/provider/provider_widget.dart';
 import 'package:icapps_architecture/icapps_architecture.dart';
 import 'package:icapps_icons/icapps_icons.dart';
+import 'package:material_ui/material_ui.dart';
 
 @flutterRoute
 class LogsScreen extends StatefulWidget {
@@ -52,7 +52,7 @@ class LogsScreenState extends State<LogsScreen> {
                           Icon(
                             IcappsIcons.chevronRight,
                             color: theme.bodyNeutralFaded,
-                          )
+                          ),
                         ],
                       ),
                     ),

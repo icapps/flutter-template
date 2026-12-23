@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 enum Flavor {
   test,
@@ -12,13 +12,13 @@ enum Flavor {
   prod;
 
   String get name => switch (this) {
-        Flavor.dev => 'development',
-        Flavor.alpha => 'alpha',
-        Flavor.beta => 'beta',
-        Flavor.prod => 'production',
-        Flavor.test => 'test',
-        Flavor.dummy => 'dummy',
-      };
+    Flavor.dev => 'development',
+    Flavor.alpha => 'alpha',
+    Flavor.beta => 'beta',
+    Flavor.prod => 'production',
+    Flavor.test => 'test',
+    Flavor.dummy => 'dummy',
+  };
 }
 
 class FlavorValues {
@@ -48,8 +48,7 @@ class FlavorConfig {
     required String name,
     required Color color,
     required FlavorValues values,
-  }) =>
-      _instance = FlavorConfig._internal(flavor, name, color, values);
+  }) => _instance = FlavorConfig._internal(flavor, name, color, values);
 
   FlavorConfig._internal(this.flavor, this.name, this.color, this.values);
 

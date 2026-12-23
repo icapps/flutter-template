@@ -149,7 +149,7 @@ void main() {
         expect(tappableNodes, findsOne);
         expect(
           tappableNodes.evaluate().single,
-          containsSemantics(
+          isSemantics(
             label: 'Title\nSubTitle',
             hasToggledState: true,
             isToggled: value,

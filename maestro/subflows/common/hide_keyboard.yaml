@@ -1,0 +1,4 @@
+appId: ${APP_ID}
+---
+# hideKeyboard fails when the keyboard is already closed. Enter closes the keyboard of a field with one line on both platforms.
+- pressKey: Enter
