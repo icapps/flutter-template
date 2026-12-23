@@ -72,7 +72,7 @@ fvm flutter analyze
 fvm flutter test
 ```
 
-- **Goldens**: the images in the tests are made on macOS, and other systems draw text differently. Update them with `fvm flutter test --update-goldens`, and look at the changed images before you commit them.
+- **Goldens**: the images in the tests are made on macOS. Another system, or another major version of macOS, draws text slightly differently, so CI needs the same version. Update them with `fvm flutter test --update-goldens`, and look at the changed images before you commit them.
 - **Coverage**: at least 80% of the changed lines must be tested. Screens and widgets don't count, because the goldens cover them. The list is in `coverage/test_coverage_filter.dart`.
 - **Accessibility**: the screen tests check the size of tap targets, labels and contrast.
 - **End-to-end tests**: see [maestro/README.md](maestro/README.md).

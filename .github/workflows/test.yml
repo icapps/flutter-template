@@ -15,8 +15,8 @@ concurrency:
 
 jobs:
   test:
-    # The goldens are made on macOS
-    runs-on: macos-latest
+    # The goldens are made on macOS 27, and another version draws text slightly differently. This machine runs macOS 27.
+    runs-on: xcode-27
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
