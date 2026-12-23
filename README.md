@@ -1,196 +1,110 @@
 # Flutter Template
 
-[![Build Status](https://app.travis-ci.com/icapps/flutter-template.svg?branch=master)](https://app.travis-ci.com/icapps/flutter-template)
+[![Test](https://github.com/icapps/flutter-template/actions/workflows/test.yml/badge.svg?branch=master)](https://github.com/icapps/flutter-template/actions/workflows/test.yml)
 [![Coverage Status](https://coveralls.io/repos/github/icapps/flutter-template/badge.svg)](https://coveralls.io/github/icapps/flutter-template)
 [![MIT license](https://img.shields.io/badge/License-MIT-blue.svg)](https://lbesson.mit-license.org/)
 
-- dependency injection (injectable/get it)
-- network layer (dio)
-- network logging (niddler, dio)
-- viewmodels (provider)
-- translations (icapps translations)
-- json serialization (json_serializable)
-- different environments
-- themes
-- navigator
-- linting (flutter analyze)
+The starting point for a new Flutter project at icapps. It contains:
 
-## Update the translations
+- dependency injection (injectable, get_it), view models (provider) and generated navigation
+- networking (dio, retrofit), with [Niddler](https://github.com/icapps/niddler) to follow the calls in Android Studio
+- a database (drift) and secure storage
+- translations (icapps_translations), themes and a Widgetbook
+- four flavors: dev, alpha, beta and production
+- Firebase Analytics and Crashlytics, and Sentry
+- unit, golden, accessibility and end-to-end tests
+- CI on Jenkins
 
-A custom dart program is used for updating the translations
+## Start a new project
 
-https://pub.dev/packages/icapps_translations
+1. Copy this template to a new repository, and commit it.
+2. Install Flutter and the packages: `./tool/install_fvm.sh`
+3. Run the setup: `./tool/setup/setup.sh`
 
-Update your config in the pubspec.yaml
-```
-icapps_translations:
-  api_key: 'enter-your-api-key'
-  default_language: 'nl'
-  languages: ['en', 'nl']
-```
+   It asks for the names, the app id and the Jenkins details. Then it renames the project, removes the example code, creates the Android keystores, and removes itself. It also asks whether to keep the tests and whether to replace this README.
+4. Fill in what the setup can't know:
 
-Add your locale folder to your flutter config
-```
-flutter:
-  assets:
-    - assets/locale/
-```
+   - [ ] **Firebase**: create a project with 8 apps, one per flavor for Android and iOS.
+     - iOS: save each `GoogleService-Info.plist` as `ios/Configuration/GoogleService/GoogleService-Info-<flavor>.plist`. The build copies the right one.
+     - Android: download `google-services.json` after adding the last app, so it holds all four. Save it as `android/app/google-services.json` and remove the one in `android/app/src/dev/`.
+   - [ ] **iOS signing**: set `DEVELOPMENT_TEAM` in `ios/Configuration/Shared.xcconfig`, and add the provisioning profiles to `ios/provisioning/`. Their names are in `ios/Configuration/<flavor>.xcconfig`.
+   - [ ] **Uploads**: fill in the configuration at the top of `fastlane/Fastfile`, and add the service accounts to 1Password.
+   - [ ] **Sentry**: fill in the DSN per flavor.
+   - [ ] **Translations**: set the `api_key` and `project_id` in `pubspec.yaml`, and the languages in Xcode.
+   - [ ] **Icons**: replace `assets_launcher_icons/` and run `./tool/generate_icons.sh`.
+   - [ ] **Jenkins**: create a job for each file in `jenkins/`, and enable Pipelines in Bitbucket. Fill in the placeholders between `{ }` if the setup left any.
 
-Command to run to update the translations
-```
-fvm flutter packages pub run icapps_translations
-```
+## Run the app
 
-## Json Serializable & Kiwi
+The Flutter version is in `.fvmrc`. This installs it, together with the packages:
 
-```
-fvm flutter packages pub run build_runner build --delete-conflicting-outputs
-fvm flutter packages pub run build_runner watch
-```
-## Environments
-
-`--release` is not available for emulators. Performance will be better
-
-### Dev, Debug
-```
-fvm flutter run --flavor dev -t lib/main.dart
-
-fvm flutter run --release --flavor dev -t lib/main.dart
+```sh
+./tool/install_fvm.sh
 ```
 
-### Dummy
+| Flavor | Command |
+|---|---|
+| Dev | `fvm flutter run --flavor dev -t lib/main.dart` |
+| Dev with dummy data | `fvm flutter run --flavor dev -t lib/main_dummy.dart` |
+| Alpha | `fvm flutter run --flavor alpha -t lib/main_alpha.dart` |
+| Beta | `fvm flutter run --flavor beta -t lib/main_beta.dart` |
+| Production | `fvm flutter run --flavor prod -t lib/main_prod.dart` |
 
-Note: a hot reload is required after launch to use the correct launch file.
+Add `--release` on a real device for the real performance. iOS simulators only run debug builds.
 
-```
-fvm flutter run --flavor dev -t lib/main_dummy.dart
+"No flavor provided" means that your run configuration has no flavor, see [this issue](https://github.com/icapps/flutter-template/issues/3).
 
-fvm flutter run --release --flavor dev -t lib/main_dummy.dart
-```
+## Generate code
 
-### Alpha
-```
-fvm flutter run --flavor alpha -t lib/main_alpha.dart
+| Command | Use it after |
+|---|---|
+| `./tool/build_runner_build.sh` | changing a model, web service, database table, injectable or route |
+| `./tool/model_generator.sh` | changing `model_generator/config.yaml` |
+| `./tool/translations.sh` | changing the translations. Set the `api_key` and `project_id` of your project under `icapps_translations` in `pubspec.yaml` first |
+| `./tool/save_database_schema.sh` | raising the version of the database |
+| `./tool/generate_icons.sh` | replacing the icons in `assets_launcher_icons/`. The background color is in `flutter_launcher_icons-<flavor>.yaml` |
 
-fvm flutter run --release --flavor alpha -t lib/main_alpha.dart
-```
+## Check your code
 
-### Beta
-```
-fvm flutter run --flavor beta -t lib/main_beta.dart
-
-fvm flutter run --release --flavor beta -t lib/main_beta.dart
-```
-
-### Prod, Release
-```
-fvm flutter run --flavor prod -t lib/main_prod.dart
-
-fvm flutter run --release --flavor prod -t lib/main_prod.dart
-```
-
-## Niddler
-
-https://github.com/Chimerapps/niddler_dart
-
-Niddler is a network tracing tool written by Nicola Verbeeck.
-An Android Studio and Intelij plugin is available to download in the plugin store. (https://plugins.jetbrains.com/plugin/10347-niddler - https://github.com/Chimerapps/niddler-ui)
-Niddler is also available for Android & Java (OkHttp: https://github.com/icapps/niddler)
-
-## Linting
-
-To check your code matches our linting. The `analysis_options.yaml` contains all our code checks.
-
-```
-flutter analyze
-```
-
-## Testing
-
-In order to run our test we need to run
-
-```
+```sh
+./tool/format.sh
+fvm flutter analyze
 fvm flutter test
 ```
 
-If we want to update our golden files we need to run
+- **Goldens**: the images in the tests are made on macOS, and other systems draw text differently. Update them with `fvm flutter test --update-goldens`, and look at the changed images before you commit them.
+- **Coverage**: at least 80% of the changed lines must be tested. Screens and widgets don't count, because the goldens cover them. The list is in `coverage/test_coverage_filter.dart`.
+- **Accessibility**: the screen tests check the size of tap targets, labels and contrast.
+- **End-to-end tests**: see [maestro/README.md](maestro/README.md).
 
-```
-fvm flutter test --update-goldens
-```
+To check the coverage of your branch yourself:
 
-## Fastlane
-
-Fastlane is used for building iOS and Android
-
-## Transform this template project
-
-#### Rename this project
-
-This script will run a dart script. The dart script itself will ask you some input to complete the full rename 
-```
-./tool/rename_project.sh
+```sh
+fvm dart run coverage/test_coverage_create_helper.dart
+fvm flutter test --coverage
+fvm dart run coverage/test_coverage_filter.dart
+./coverage/diff_coverage.sh origin/master
 ```
 
-#### Add provisioning files
+## CI
 
-Add the provisioning profiles in the ios/provisioning/ folder. The naming of the files should be the same as provided in the `ios/Configuration/{flavor}.xcconfig` files (underscore will be replaced with a space in the configuration files)
+| File | What it does |
+|---|---|
+| `jenkins/pr/Jenkinsfile` | Checks every pull request: format, analyze, tests and coverage |
+| `jenkins/build/Jenkinsfile` | Builds alpha, beta and production for Android and iOS |
+| `jenkins/e2e/Jenkinsfile` | Runs the Maestro flows on an iOS simulator |
+| `bitbucket-pipelines.yml` | Scans the packages for known vulnerabilities |
 
-#### Firebase
+Jenkins runs the lanes of `fastlane/Fastfile`. Release builds are obfuscated. Jenkins keeps the symbols, and `./tool/deobfuscate.sh <stack trace> <symbols file>` makes a stack trace readable again.
 
-To setup firebase you will need to create a new firebase project with 8 new apps, 1 for each flavor on both iOS and Android. 
+The files in `jenkins/` are for new projects, with placeholders that the setup fills in. The template itself is tested by GitHub Actions, which also runs the setup with and without tests.
 
-When creating the iOS apps on firebase you will be able to download a `GoogleService-Info.plist` file which you will need to rename according to the flavor you just created an app for e.g.: You just created the iOS App for the Dev flavor so your file should be named `GoogleService-Info-dev.plist`. 
-Each `.plist` file you download from firebase needs to be placed in the ios/Configuration/GoogleService/ folder. Whenever the project is run with a different flavor from the currently active flavor, it will automatically copy the correct `GoogleService-Info-{flavor}.plist` file into the ios/Runner/ folder.
+To run the template itself on Android, create the keystores first with `./tool/setup/android_keystore_generator.sh`. Don't commit the change it makes in `android/app/build.gradle`.
 
-When creating the Android apps you will be able to download a `google-services.json` file, you only need to download this file once at the end of the last Android app setup on firebase. This `.json` file contains all the configurations for the 4 Android apps which you just created. Add the `.json` file in the android/app/src/ folder.
+## Update the published Widgetbook
 
-#### Languages
+`./tool/deploy_widget_book.sh` builds it into `widgetbook/`. Commit the result.
 
-```
-Configure the required languages in Xcode
-```
-
-### icapps Translations
-
-```
-Update the translations.py file (edit the todos)
-```
-
-### Obfuscation
-
-Obfuscation is enabled by default when using fastlane for building. The symbol files are stored in
-`./build/debug-info/#{options[:flavor]}`
-
-**Important**: Add the following regex to jenkins configuration to also archive the symbol files
-```
-**/*.symbols
-```
-
-### Icons
-
-Replace the files in the `assets_launcher_icons/**` folder.
-
-You can also change the adaptive_icon_background in the `flutter_launcher_icons-{flavor}.yaml` (currently "#CB2E63") (only available for Android 8.0 devices and above)
-
-After this, run the following command
-
-```
-fvm flutter pub run flutter_launcher_icons:main -f flutter_launcher_icons-dev.yaml
-```
-
-### Common issues
-
-```
-No flavor provided
-```
-
-Add a flavor to your configuration. Extra info can be found in this issue -> https://github.com/icapps/flutter-template/issues/3
-
-### Questions?
+## Questions?
 
 For question contact William Verhaeghe
-
-### Finish
-
-When you have completed this readme. Replace it with the readme for your project.
